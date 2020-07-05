@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29728.190
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoxTax", "StoxTax\StoxTax.csproj", "{F8C72DBF-30EC-4654-990D-05F3A8ED9093}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.UserInterface", "Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj", "{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F8C72DBF-30EC-4654-990D-05F3A8ED9093}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F8C72DBF-30EC-4654-990D-05F3A8ED9093}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F8C72DBF-30EC-4654-990D-05F3A8ED9093}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F8C72DBF-30EC-4654-990D-05F3A8ED9093}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {34B6022F-BB60-4941-A46E-25B20586AF03}
+	EndGlobalSection
+EndGlobal
