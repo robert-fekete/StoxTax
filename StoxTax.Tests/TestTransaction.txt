@@ -1,0 +1,18 @@
+﻿Hovedordrenr.	20200609033016
+Køb / Salg	Køb
+Konto	6292 749 005
+Depot	275712
+Navn	Norwegian Air Shuttle
+Symbol	-
+ISIN kode	NO0010196140
+Børs	Oslo Bors
+Stk. / Nom.	639
+Handelstidspunkt	09-06-2020 09:58:52
+Valørdato	11-06-2020
+Kurs	4,363
+Valutakurs	0,710500
+- heraf terminstillæg/fradrag	0,0000
+Kursværdi	2.787,88 NOK (1.980,79 DKK)
+Kurtage	40,82 NOK (29,00 DKK)
+Andre omkostninger	-
+Afregningsbeløb	2.828,70 NOK (2.009,79 DKK)

@@ -1,11 +1,9 @@
 ﻿using Common.UserInterface.Log;
 using Microsoft.Extensions.DependencyInjection;
+using StoxTax.Core.Import;
+using StoxTax.View.Import;
 using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows;
 
 namespace StoxTax
@@ -43,6 +41,9 @@ namespace StoxTax
 
             services.AddSingleton<Window, MainWindow>();
             services.AddSingleton<MainWindowViewModel>();
+            services.AddSingleton<ImportViewModel>();
+            services.AddSingleton<ITransactionParser, NordeaTransactionParser>();
+            services.AddSingleton(CultureInfo.GetCultureInfo("da-DK"));
         }
     }
 }

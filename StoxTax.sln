@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoxTax", "StoxTax\StoxTax.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.UserInterface", "Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj", "{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoxTax.Tests", "StoxTax.Tests\StoxTax.Tests.csproj", "{0FB36581-AAC3-44A6-9F2D-248B4543C573}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E4D1E17-A86C-4757-91AD-7CB9E1FFC589}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FB36581-AAC3-44A6-9F2D-248B4543C573}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FB36581-AAC3-44A6-9F2D-248B4543C573}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FB36581-AAC3-44A6-9F2D-248B4543C573}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FB36581-AAC3-44A6-9F2D-248B4543C573}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

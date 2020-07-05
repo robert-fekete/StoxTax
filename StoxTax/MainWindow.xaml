@@ -8,6 +8,7 @@
         xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
         xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
         mc:Ignorable="d"
+        x:ClassModifier="internal"
         Title="Tax tracker"
         Height="700" 
         Width="1100"

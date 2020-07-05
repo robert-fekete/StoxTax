@@ -8,17 +8,62 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+        <ResourceDictionary Source="..\TransactionTemplates\TransactionDataTemplate.xaml"/>
 
         <ResourceDictionary>
             <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
             <SolidColorBrush x:Key="HighlightForegroundBrush" Color="{StaticResource HighlightForegroundColor}"/>
             <SolidColorBrush x:Key="HighlightBackgroundBrush" Color="{StaticResource ThemeColor}"/>
+            <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
+            
+            <Style x:Key="SeparatorStyle" TargetType="{x:Type Separator}">
+                <Setter Property="Background" Value="{StaticResource SeparatorColorBrush}"/>
+                <Setter Property="Height" Value="10"/>
+                <Setter Property="Margin" Value="20, 0"/>
+            </Style>
         </ResourceDictionary>
+
     </ResourceDictionary.MergedDictionaries>
 
 
     <DataTemplate x:Key="ImportDataTemplate">
         <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0"
+                        Orientation="Horizontal"
+                        Margin="30,0">
+                <Button Content="Paste"
+                        Width="70"
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Command="{Binding PasteCommand}"/>
+                <Button Content="Import"
+                        Width="70"
+                        Style="{StaticResource DefaultButtonStyle}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1"
+                        Orientation="Vertical">
+                <Separator Style="{StaticResource SeparatorStyle}">
+                    <Separator.RenderTransform>
+                        <ScaleTransform ScaleY="2" />
+                    </Separator.RenderTransform>
+                </Separator>
+                <ContentControl Content="{Binding Transaction}"
+                                ContentTemplate="{StaticResource TransactionDataTemplate}"
+                                Margin="30, 0">
+                    <ContentControl.Style>
+                        <Style TargetType="{x:Type ContentControl}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=Content}" Value="{x:Null}">
+                                    <Setter Property="ContentControl.Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+            </StackPanel>
         </Grid>
     </DataTemplate>
 </ResourceDictionary>
