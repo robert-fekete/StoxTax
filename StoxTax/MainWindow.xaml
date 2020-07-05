@@ -4,9 +4,47 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StoxTax"
+        xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
+        xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
+        xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Tax tracker"
+        Height="700" 
+        Width="1100"
+        Top="65"
+        Left="1981">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <themes:ThemeResourceDictionary CurrentTheme="Dark" ThemeColor="#990099"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Log/LogViewDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/Import/ImportDataTemplate.xaml"/>
+                <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
+
+                <ResourceDictionary>
+                    <SolidColorBrush x:Key="MessageBoxBorderBrush" Color="{StaticResource ThemeColor}"/>
+                    <SolidColorBrush x:Key="MessageBoxBackgroundBrush" Color="{StaticResource BaseColor3}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+
+
+            <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
+                                            ImportTemplate="{StaticResource ImportDataTemplate}"
+                                            LogMessageTemplate="{StaticResource LogViewDataTemplate}"/>
+
+            <converters:BoolToVisibilityConverter x:Key="TrueVisibleConverter" TrueVisibility="Visible" FalseVisibility="Collapsed" />
+            <converters:BoolToVisibilityConverter x:Key="FalseVisibleConverter" TrueVisibility="Collapsed" FalseVisibility="Visible" />
+        </ResourceDictionary>
+    </Window.Resources>
     <Grid>
+        <ListView ItemsSource="{Binding MenuItems}"
+                  Style="{StaticResource DefaultMainMenuStyle}"
+                  HorizontalAlignment="Stretch"
+                  menus:MenuDependencyProperties.ContentTemplateSelector="{StaticResource MainMenuTemplateSelector}"/>
+
+        <!--<async:BlockingOperationMessageBox DataContext="{Binding BlockingOperation}" />-->
 
     </Grid>
 </Window>
