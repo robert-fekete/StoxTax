@@ -3,7 +3,7 @@ Køb / Salg	Køb
 Konto	6292 749 005
 Depot	275712
 Navn	Norwegian Air Shuttle
-Symbol	-
+Symbol	NORR
 ISIN kode	NO0010196140
 Børs	Oslo Bors
 Stk. / Nom.	639

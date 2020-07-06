@@ -1,0 +1,18 @@
+﻿Hovedordrenr.	20200514071553
+Køb / Salg	Udbytte
+Konto	6292 749 005
+Depot	275712
+Navn	Apple Inc
+Symbol	AAPL
+ISIN kode	US0378331005
+Børs	Nasdaq
+Stk. / Nom.	8
+Handelstidspunkt	09-05-2020 09:25:00
+Valørdato	14-05-2020
+Kurs	0,82
+Valutakurs	6,862300
+- heraf terminstillæg/fradrag	0,0000
+Afregningsbeløb	38,29 DKK
+Vedhængende rente	6,56 USD (45,02 DKK)
+Antal rentedage	0 dage
+Afregningsbeløb	5,58 USD (38,29 DKK)
