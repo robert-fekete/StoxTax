@@ -43,7 +43,7 @@ namespace StoxTax.Core.Import
                 }
                 else if (parts[0] == "Konto")
                 {
-                    dto.AccountNumber = parts[1];
+                    dto.AccountNumber = parts[1].Replace(" ", "");
                 }
                 else if (parts[0] == "Depot")
                 {
@@ -91,7 +91,7 @@ namespace StoxTax.Core.Import
                 }
                 else if (parts[0] == "Kursværdi")
                 {
-                    var values = parts[1].Split('('); 
+                    var values = parts[1].Split('(');
                     var originalValues = values[0].Trim().Split(' ');
                     dto.OriginalCurrency = originalValues[1];
                     dto.MarketValueOriginalCurrency = decimal.Parse(originalValues[0], parsingCulture);
@@ -110,12 +110,36 @@ namespace StoxTax.Core.Import
                 }
                 else if (parts[0] == "Afregningsbeløb")
                 {
+                    if (!parts[1].Contains('('))
+                    {
+                        // For dividends, there are two Afregningsbeløb with the same value. We skip the first instance, 
+                        // since that doesn't contain the original currency
+                        continue;
+                    }
                     var values = parts[1].Split('(');
                     var originalValue = values[0].Trim().Split(' ')[0];
                     dto.TotalPriceOriginalCurrency = decimal.Parse(originalValue, parsingCulture);
 
                     var localValue = values[1].Split(' ')[0];
                     dto.TotalPrice = decimal.Parse(localValue, parsingCulture);
+                }
+                else if (parts[0] == "Vedhængende rente")
+                {
+                    var values = parts[1].Split('(');
+                    var originalValues = values[0].Trim().Split(' ');
+                    dto.OriginalCurrency = originalValues[1];
+                    dto.InterestRateOriginalCurrency = decimal.Parse(originalValues[0], parsingCulture);
+
+                    var localValue = values[1].Split(' ')[0];
+                    dto.InterestRate = decimal.Parse(localValue, parsingCulture);
+
+                    // We also set the Brokerage to 0 (brokerage is not present in the table in this case)
+                    dto.Brokerage = 0;
+                }
+                else if (parts[0] == "Antal rentedage")
+                {
+                    var value = parts[1].Split(' ')[0];
+                    dto.TotalInterestDays = int.Parse(value, parsingCulture);
                 }
                 else
                 {

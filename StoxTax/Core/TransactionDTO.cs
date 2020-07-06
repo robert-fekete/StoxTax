@@ -29,30 +29,67 @@ namespace StoxTax.Core
         public decimal TotalPriceOriginalCurrency { get; set; }
         public string OriginalCurrency { get; set; } = string.Empty;
         public string OtherExpenses { get; set; } = string.Empty;
+        public decimal InterestRate { get; set; }
+        public decimal InterestRateOriginalCurrency { get; set; }
+        public int TotalInterestDays { get; set; }
 
         internal Transaction ToTransaction()
         {
-            return new Transaction(Name,
-                                   OrderNumber,
-                                   Type,
-                                   AccountNumber,
-                                   DepotNumber,
-                                   Symbol,
-                                   IsinCode,
-                                   StockExchange,
-                                   Amount,
-                                   TradingTime,
-                                   SettlementDate,
-                                   StockPrice,
-                                   ExchangeRate,
-                                   Deductions,
-                                   MarketValue,
-                                   Brokerage,
-                                   TotalPrice,
-                                   MarketValueOriginalCurrency,
-                                   TotalPriceOriginalCurrency,
-                                   OriginalCurrency,
-                                   OtherExpenses);
+            if (Type == TransactionType.Buy || Type == TransactionType.Sale)
+            {
+                return new Transaction(Name,
+                                       OrderNumber,
+                                       Type,
+                                       AccountNumber,
+                                       DepotNumber,
+                                       Symbol,
+                                       IsinCode,
+                                       StockExchange,
+                                       Amount,
+                                       TradingTime,
+                                       SettlementDate,
+                                       StockPrice,
+                                       ExchangeRate,
+                                       Deductions,
+                                       MarketValue,
+                                       Brokerage,
+                                       TotalPrice,
+                                       MarketValueOriginalCurrency,
+                                       TotalPriceOriginalCurrency,
+                                       OriginalCurrency,
+                                       OtherExpenses);
+            }
+            else if(Type == TransactionType.Dividend)
+            {
+                return new DividendTransaction(Name,
+                                               OrderNumber,
+                                               Type,
+                                               AccountNumber,
+                                               DepotNumber,
+                                               Symbol,
+                                               IsinCode,
+                                               StockExchange,
+                                               Amount,
+                                               TradingTime,
+                                               SettlementDate,
+                                               StockPrice,
+                                               ExchangeRate,
+                                               Deductions,
+                                               MarketValue,
+                                               Brokerage,
+                                               TotalPrice,
+                                               MarketValueOriginalCurrency,
+                                               TotalPriceOriginalCurrency,
+                                               OriginalCurrency,
+                                               OtherExpenses,
+                                               InterestRate,
+                                               InterestRateOriginalCurrency,
+                                               TotalInterestDays);
+            }
+            else
+            {
+                throw new InvalidOperationException($"Invalid transaction type {Type}");
+            }
         }
     }
 }
