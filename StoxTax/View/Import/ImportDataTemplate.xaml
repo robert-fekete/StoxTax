@@ -18,7 +18,6 @@
             
             <Style x:Key="SeparatorStyle" TargetType="{x:Type Separator}">
                 <Setter Property="Background" Value="{StaticResource SeparatorColorBrush}"/>
-                <Setter Property="Height" Value="10"/>
                 <Setter Property="Margin" Value="20, 0"/>
             </Style>
         </ResourceDictionary>
@@ -30,6 +29,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="50"/>
+                <RowDefinition Height="10"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="0"
@@ -43,13 +43,13 @@
                         Width="70"
                         Style="{StaticResource DefaultButtonStyle}"/>
             </StackPanel>
-            <StackPanel Grid.Row="1"
-                        Orientation="Vertical">
-                <Separator Style="{StaticResource SeparatorStyle}">
-                    <Separator.RenderTransform>
-                        <ScaleTransform ScaleY="2" />
-                    </Separator.RenderTransform>
-                </Separator>
+            <Separator Style="{StaticResource SeparatorStyle}"
+                       Grid.Row="1">
+                <Separator.RenderTransform>
+                    <ScaleTransform ScaleY="2" />
+                </Separator.RenderTransform>
+            </Separator>
+            <ScrollViewer Grid.Row="2">
                 <ContentControl Content="{Binding Transaction}"
                                 ContentTemplate="{StaticResource TransactionDataTemplate}"
                                 Margin="30, 0">
@@ -63,7 +63,7 @@
                         </Style>
                     </ContentControl.Style>
                 </ContentControl>
-            </StackPanel>
+            </ScrollViewer>
         </Grid>
     </DataTemplate>
 </ResourceDictionary>

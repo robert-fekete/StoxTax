@@ -3,27 +3,42 @@
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
-
+        
         <ResourceDictionary>
-            <Style x:Key="LabelStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource DefaultLabelStyle}">
-                <Setter Property="Width" Value="100"/>
-                <Setter Property="Margin" Value="5"/>
-            </Style>
-            <Style x:Key="ValueStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource DefaultLabelStyle}">
-                <Setter Property="FontStyle" Value="Italic"/>
-                <Setter Property="Width" Value="200"/>
-                <Setter Property="Height" Value="30"/>
-                <Setter Property="Margin" Value="5"/>
-            </Style>
+            <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
             
-            <DataTemplate x:Key="CurrencyTemplate">
+            <Style x:Key="BaseStyle" TargetType="{x:Type TextBox}">
+                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Margin" Value="5, 10"/>
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+            <Style x:Key="LabelStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource BaseStyle}">
+                <Setter Property="Width" Value="180"/>
+            </Style>
+            <Style x:Key="ValueStyle" TargetType="{x:Type TextBox}" BasedOn="{StaticResource BaseStyle}">
+                <Setter Property="Width" Value="200"/>
+                <Setter Property="FontStyle" Value="Italic"/>
+            </Style>
+
+            <ControlTemplate x:Key="CurrencyTemplate">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding}"/>
                     <TextBlock Text="DKK"
                                Margin="9, 0"/>
                 </StackPanel>
-            </DataTemplate>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="OriginalCurrencyTemplate">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding}"/>
+                    <TextBlock Text="{Binding Path=DataContext.OriginalCurrency, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=StackPanel, AncestorLevel=2}}"
+                               Margin="9, 0"/>
+                </StackPanel>
+            </ControlTemplate>
         </ResourceDictionary>
 
     </ResourceDictionary.MergedDictionaries>
@@ -33,24 +48,152 @@
         <StackPanel Orientation="Vertical"
                     Margin="0, 10">
             <StackPanel Orientation="Horizontal">
-                <Label Content="Name:"
-                       Style="{StaticResource LabelStyle}"/>
-                <Label Content="{Binding Name}"
-                       Style="{StaticResource ValueStyle}"/>
+                <TextBox Text="Order number:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding OrderNumber, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <Label Content="Market value:"
-                       Style="{StaticResource LabelStyle}"/>
-                <Label Content="{Binding TotalPrice}"
-                       ContentTemplate="{StaticResource CurrencyTemplate}"
-                       Style="{StaticResource ValueStyle}"/>
+                <TextBox Text="Name:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Name, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <Label Content="Total price:"
-                       Style="{StaticResource LabelStyle}"/>
-                <Label Content="{Binding MarketValue}"
-                       ContentTemplate="{StaticResource CurrencyTemplate}"
-                       Style="{StaticResource ValueStyle}"/>
+                <TextBox Text="Type:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Type, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Accout number:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding AccountNumber, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Depot number:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding DepotNumber, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Trading time:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding TradingTime, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Settlement date:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding SettlementDate, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Amount:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Amount, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Stock price:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding StockPrice, Mode=OneWay}"
+                         Template="{StaticResource OriginalCurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Brokerage:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding Brokerage, Mode=OneWay}"
+                         Template="{StaticResource CurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Market value:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding MarketValue, Mode=OneWay}"
+                         Template="{StaticResource CurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Total price:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding TotalPrice, Mode=OneWay}"
+                         Template="{StaticResource CurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Market value (orig. curr.):"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding MarketValueOriginalCurrency, Mode=OneWay}"
+                         Template="{StaticResource OriginalCurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Total price (orig. curr.):"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding TotalPriceOriginalCurrency, Mode=OneWay}"
+                         Template="{StaticResource OriginalCurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Original currency:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding OriginalCurrency, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Symbol:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding Symbol, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="ISIN code:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding IsinCode, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Stock exchange:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding StockExchange, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Exchange rate:"
+                         Style="{StaticResource LabelStyle}"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Text="{Binding ExchangeRate, Mode=OneWay}"
+                             Style="{StaticResource ValueStyle}"
+                             Width="auto"/>
+                    <TextBox Text="(DKK /"
+                             Style="{StaticResource ValueStyle}"
+                             Width="auto"
+                             Margin="0, 10"/>
+                    <TextBox Text="{Binding OriginalCurrency, Mode=OneWay}"
+                             Style="{StaticResource ValueStyle}"
+                             Width="auto"
+                             Margin="0, 10"/>
+                    <TextBox Text=")"
+                             Style="{StaticResource ValueStyle}"
+                             Width="auto"
+                             Margin="0, 10"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Deductions:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox DataContext="{Binding Deductions, Mode=OneWay}"
+                         Template="{StaticResource OriginalCurrencyTemplate}"
+                         Style="{StaticResource ValueStyle}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="Other expenses:"
+                         Style="{StaticResource LabelStyle}"/>
+                <TextBox Text="{Binding OtherExpenses, Mode=OneWay}"
+                         Style="{StaticResource ValueStyle}"/>
             </StackPanel>
         </StackPanel>
     </DataTemplate>

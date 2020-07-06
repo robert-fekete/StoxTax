@@ -15,30 +15,115 @@ namespace StoxTax.Core.Import
 
         public Transaction ParseTransaction(string rawTransaction)
         {
-            var lines = rawTransaction.Split("\n");
-            var name = string.Empty;
-            decimal marketValue = 0;
-            decimal totalPrice = 0;
+            var lines = rawTransaction.Trim().Split("\r\n");
+            var dto = new TransactionDTO();
             foreach(var line in lines)
             {
                 var parts = line.Split("\t");
-                if (parts[0] == "Navn")
+                if (parts[0] == "Hovedordrenr.")
                 {
-                    name = parts[1];
+                    dto.OrderNumber = parts[1];
+                }
+                else if (parts[0] == "Køb / Salg")
+                {
+                    switch (parts[1])
+                    {
+                        case "Salg":
+                            dto.Type = TransactionType.Sale;
+                            break;
+                        case "Køb":
+                            dto.Type = TransactionType.Buy;
+                            break;
+                        case "Udbytte":
+                            dto.Type = TransactionType.Dividend;
+                            break;
+                        default:
+                            throw new InvalidOperationException($"Invalid transaction type: '{parts[1]}'");
+                    }
+                }
+                else if (parts[0] == "Konto")
+                {
+                    dto.AccountNumber = parts[1];
+                }
+                else if (parts[0] == "Depot")
+                {
+                    dto.DepotNumber = parts[1];
+                }
+                else if (parts[0] == "Navn")
+                {
+                    dto.Name = parts[1];
+                }
+                else if (parts[0] == "Symbol")
+                {
+                    dto.Symbol = parts[1];
+                }
+                else if (parts[0] == "ISIN kode")
+                {
+                    dto.IsinCode = parts[1];
+                }
+                else if (parts[0] == "Børs")
+                {
+                    dto.StockExchange = parts[1];
+                }
+                else if (parts[0] == "Stk. / Nom.")
+                {
+                    dto.Amount = int.Parse(parts[1], parsingCulture);
+                }
+                else if (parts[0] == "Handelstidspunkt")
+                {
+                    dto.TradingTime = DateTime.Parse(parts[1], parsingCulture);
+                }
+                else if (parts[0] == "Valørdato")
+                {
+                    dto.SettlementDate = DateTime.Parse(parts[1], parsingCulture);
+                }
+                else if (parts[0] == "Kurs")
+                {
+                    dto.StockPrice = decimal.Parse(parts[1], parsingCulture);
+                }
+                else if (parts[0] == "Valutakurs")
+                {
+                    dto.ExchangeRate = decimal.Parse(parts[1], parsingCulture);
+                }
+                else if (parts[0] == "- heraf terminstillæg/fradrag")
+                {
+                    dto.Deductions = decimal.Parse(parts[1], parsingCulture);
                 }
                 else if (parts[0] == "Kursværdi")
                 {
+                    var values = parts[1].Split('('); 
+                    var originalValues = values[0].Trim().Split(' ');
+                    dto.OriginalCurrency = originalValues[1];
+                    dto.MarketValueOriginalCurrency = decimal.Parse(originalValues[0], parsingCulture);
+
+                    var localValue = values[1].Split(' ')[0];
+                    dto.MarketValue = decimal.Parse(localValue, parsingCulture);
+                }
+                else if (parts[0] == "Kurtage")
+                {
                     var value = parts[1].Split('(')[1].Split(' ')[0];
-                    marketValue = decimal.Parse(value, parsingCulture);
+                    dto.Brokerage = decimal.Parse(value, parsingCulture);
+                }
+                else if (parts[0] == "Andre omkostninger")
+                {
+                    dto.OtherExpenses = parts[1];
                 }
                 else if (parts[0] == "Afregningsbeløb")
                 {
-                    var value = parts[1].Split('(')[1].Split(' ')[0];
-                    totalPrice = decimal.Parse(value, parsingCulture);
+                    var values = parts[1].Split('(');
+                    var originalValue = values[0].Trim().Split(' ')[0];
+                    dto.TotalPriceOriginalCurrency = decimal.Parse(originalValue, parsingCulture);
+
+                    var localValue = values[1].Split(' ')[0];
+                    dto.TotalPrice = decimal.Parse(localValue, parsingCulture);
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Invalid property: '{line}'");
                 }
             }
 
-            return new Transaction(name, marketValue, totalPrice);
+            return dto.ToTransaction();
         }
     }
 }
