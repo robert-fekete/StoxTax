@@ -41,7 +41,8 @@
                         Command="{Binding PasteCommand}"/>
                 <Button Content="Import"
                         Width="70"
-                        Style="{StaticResource DefaultButtonStyle}"/>
+                        Style="{StaticResource DefaultButtonStyle}"
+                        Command="{Binding ImportCommand}"/>
             </StackPanel>
             <Separator Style="{StaticResource SeparatorStyle}"
                        Grid.Row="1">

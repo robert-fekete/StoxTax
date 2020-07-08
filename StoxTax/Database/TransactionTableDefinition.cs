@@ -8,8 +8,8 @@ namespace StoxTax.Database
     {
         public IReadOnlyCollection<(string Name, string Type)> Columns => new (string, string)[]
         {
-            ("Type", "VARCHAR(20)"),
-            ("BLOB", "VARCHAR(500)")
+            ("TYPE", "TEXT"),
+            ("BLOB", "TEXT")
         };
     }
 }

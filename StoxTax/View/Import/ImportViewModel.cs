@@ -1,8 +1,10 @@
-﻿using Common.UserInterface.Log;
+﻿using Common.Database;
+using Common.UserInterface.Log;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using System;
 using System.ComponentModel;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -12,17 +14,20 @@ namespace StoxTax.View.Import
     class ImportViewModel : INotifyPropertyChanged
     {
         private readonly ITransactionParser parser;
+        private readonly IDatabaseComponent<Transaction> databaseComponent;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ImportViewModel(ITransactionParser parser, Logger logger)
+        public ImportViewModel(ITransactionParser parser, IDatabaseComponent<Transaction> databaseComponent, Logger logger)
         {
             this.parser = parser;
-
+            this.databaseComponent = databaseComponent;
             PasteCommand = new CustomCommand(PasteTransactionAsync, logger);
+            ImportCommand = new CustomCommand(ImportTransactionAsync, _ => Transaction != null, logger);
         }
 
         public ICommand PasteCommand { get; }
+        public ICommand ImportCommand { get; }
         public Transaction? Transaction { get; set; }
 
 
@@ -34,6 +39,19 @@ namespace StoxTax.View.Import
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transaction)));
 
             return Task.CompletedTask;
+        }
+
+        private async Task ImportTransactionAsync(object arg)
+        {
+            if (Transaction is null)
+            {
+                return;
+            }
+
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+            {
+                await databaseComponent.CreateItemAsync(Transaction, tokenSource.Token);
+            }
         }
     }
 }
