@@ -1,3 +1,6 @@
 [submodule "Submodules/common.userinterface"]
 	path = Submodules/common.userinterface
 	url = git@bitbucket.org:robert-fekete/common.userinterface.git
+[submodule "Submodules/common.database"]
+	path = Submodules/common.database
+	url = ../common.database.git
