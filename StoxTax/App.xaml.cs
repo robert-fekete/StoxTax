@@ -1,4 +1,5 @@
 ﻿using Common.UserInterface.Log;
+using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StoxTax.Core.Import;
@@ -32,7 +33,7 @@ namespace StoxTax
 
             serviceProvider = serviceCollection.BuildServiceProvider();
 
-            var window = serviceProvider.GetRequiredService<Window>();
+            var window = serviceProvider.GetRequiredService<SplashWindow>();
             window.Show();
         }
 
@@ -42,6 +43,8 @@ namespace StoxTax
             services.AddSingleton<ILogger>(sp => sp.GetRequiredService<Logger>());
 
             services.AddSingleton<Window, MainWindow>();
+            services.AddSingleton<SplashWindow>();
+
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<ImportViewModel>();
             services.AddSingleton<ITransactionParser, NordeaTransactionParser>();
