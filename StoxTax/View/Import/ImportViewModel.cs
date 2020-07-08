@@ -15,13 +15,15 @@ namespace StoxTax.View.Import
     {
         private readonly ITransactionParser parser;
         private readonly IDatabaseComponent<Transaction> databaseComponent;
+        private readonly ILogger logger;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ImportViewModel(ITransactionParser parser, IDatabaseComponent<Transaction> databaseComponent, Logger logger)
+        public ImportViewModel(ITransactionParser parser, IDatabaseComponent<Transaction> databaseComponent, ILogger logger)
         {
             this.parser = parser;
             this.databaseComponent = databaseComponent;
+            this.logger = logger;
             PasteCommand = new CustomCommand(PasteTransactionAsync, logger);
             ImportCommand = new CustomCommand(ImportTransactionAsync, _ => Transaction != null, logger);
         }
@@ -48,9 +50,24 @@ namespace StoxTax.View.Import
                 return;
             }
 
-            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+            try
             {
-                await databaseComponent.CreateItemAsync(Transaction, tokenSource.Token);
+                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+                {
+                    await databaseComponent.CreateItemAsync(Transaction, tokenSource.Token);
+                }
+            }
+            catch (TaskCanceledException)
+            {
+                await logger.LogErrorAsync("Transaction import has timed out.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                await logger.LogWarningAsync("Duplicate transaction", ex);
+            }
+            catch(Exception ex)
+            {
+                await logger.LogErrorAsync("Error during import", ex);
             }
         }
     }
