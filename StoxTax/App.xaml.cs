@@ -1,9 +1,11 @@
 ﻿using Common.UserInterface.Log;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StoxTax.Core.Import;
 using StoxTax.View.Import;
 using System;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 
 namespace StoxTax
@@ -15,18 +17,18 @@ namespace StoxTax
     {
         private IServiceProvider? serviceProvider;
 
-        //private IConfigurationRoot? configuration;
+        private IConfigurationRoot? configuration;
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            //var builder = new ConfigurationBuilder()
-            //                 .SetBasePath(Directory.GetCurrentDirectory())
-            //                 .AddJsonFile("config.json", optional: false, reloadOnChange: true);
+            var builder = new ConfigurationBuilder()
+                             .SetBasePath(Directory.GetCurrentDirectory())
+                             .AddJsonFile("appconfig.json", optional: false, reloadOnChange: true);
 
-            //configuration = builder.Build();
+            configuration = builder.Build();
 
             var serviceCollection = new ServiceCollection();
-            ConfigureServices(serviceCollection);
+            ConfigureServices(serviceCollection, configuration!);
 
             serviceProvider = serviceCollection.BuildServiceProvider();
 
@@ -34,7 +36,7 @@ namespace StoxTax
             window.Show();
         }
 
-        private void ConfigureServices(IServiceCollection services)
+        private void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
             services.AddSingleton(sp => new Logger(@".\Application.log"));
             services.AddSingleton<ILogger>(sp => sp.GetRequiredService<Logger>());
