@@ -3,8 +3,9 @@
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
     <ResourceDictionary.MergedDictionaries>
-        <!--<themes:ThemeResourceDictionary/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <themes:ThemeResourceDictionary/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
+        <!-- <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
@@ -35,27 +36,26 @@
             </i:Interaction.Triggers>
 
             <DataGrid ItemsSource="{Binding Transactions}"
-                      AutoGenerateColumns="False"
                       CanUserAddRows="False">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Trading time"
                                         Binding="{Binding TradingTime}"
-                                        Width="140"/>
+                                        Width="190"/>
                     <DataGridTextColumn Header="Type"
                                         Binding="{Binding Type}"
-                                        Width="60"/>
+                                        Width="90"/>
                     <DataGridTextColumn Header="Name"
                                         Binding="{Binding Name}"
-                                        Width="150"/>
+                                        Width="190"/>
                     <DataGridTextColumn Header="Amount"
                                         Binding="{Binding Amount}"
-                                        Width="60"/>
+                                        Width="80"/>
                     <DataGridTextColumn Header="Price"
                                         Binding="{Binding StockPrice}"
-                                        Width="50"/>
+                                        Width="70"/>
                     <DataGridTextColumn Header="Total price"
                                         Binding="{Binding TotalPrice}"
-                                        Width="80"/>
+                                        Width="100"/>
                     <DataGridTextColumn Header="Depot"
                                         Binding="{Binding DepotNumber}"
                                         Width="100"/>
