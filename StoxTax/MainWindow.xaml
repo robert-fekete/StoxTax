@@ -22,6 +22,7 @@
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Log/LogViewDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Import/ImportDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/History/HistoryDataTemplate.xaml"/>
                 <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
 
                 <ResourceDictionary>
@@ -32,6 +33,7 @@
 
 
             <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
+                                            HistoryTemplate="{StaticResource HistoryDataTemplate}"
                                             ImportTemplate="{StaticResource ImportDataTemplate}"
                                             LogMessageTemplate="{StaticResource LogViewDataTemplate}"/>
 
