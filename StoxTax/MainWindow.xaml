@@ -11,9 +11,9 @@
         x:ClassModifier="internal"
         Title="Tax tracker"
         Height="700" 
-        Width="1100"
+        Width="1150"
         Top="65"
-        Left="1981">
+        Left="1931">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
