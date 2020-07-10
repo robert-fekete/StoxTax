@@ -21,7 +21,7 @@ namespace StoxTax.View.History
 
         private GroupingOption selectedGroupingOption;
         private string selectedDepot;
-
+        private Transaction? selectedTransaction;
         private readonly IDatabaseComponent<Transaction> transactionsComponent;
         private readonly ILogger logger;
 
@@ -31,19 +31,21 @@ namespace StoxTax.View.History
             this.logger = logger;
 
             Transactions = new CollectionViewSource().View;
-            
+
             selectedGroupingOption = GroupingOptions.First();
             selectedDepot = DepotOptions.First();
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
+            BackToHistoryCommand = new CustomCommand(BackToHistory, logger);
         }
 
+        public ICommand BackToHistoryCommand { get; }
         public ICommand LoadedCommand { get; }
         public ICollectionView Transactions { get; private set; }
 
         public List<string> DepotOptions { get; } = new List<string> { AllDepot };
-        public string SelectedDepot 
-        { 
+        public string SelectedDepot
+        {
             get => selectedDepot;
             set
             {
@@ -69,6 +71,16 @@ namespace StoxTax.View.History
             {
                 selectedGroupingOption = value;
                 RefreshGrouping();
+            }
+        }
+
+        public Transaction? SelectedTransaction
+        {
+            get => selectedTransaction;
+            set
+            { 
+                selectedTransaction = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedTransaction)));
             }
         }
 
@@ -140,6 +152,13 @@ namespace StoxTax.View.History
         private bool TransactionFilter(Transaction transaction)
         {
             return SelectedDepot == AllDepot || transaction.DepotNumber == SelectedDepot;
+        }
+
+        private Task BackToHistory(object arg)
+        {
+            SelectedTransaction = null;
+
+            return Task.CompletedTask;
         }
     }
 }
