@@ -103,11 +103,13 @@ namespace StoxTax.View.History
 
         private void RefreshCollectionView(IReadOnlyCollection<Transaction> transactions)
         {
+            // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
             Transactions = CollectionViewSource.GetDefaultView(transactions);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transactions)));
+
             Transactions.SortDescriptions.Add(new SortDescription("TradingTime", ListSortDirection.Descending));
             Transactions.Filter = TransactionFilter;
             Transactions.Refresh();
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transactions)));
         }
 
         private void RefreshGrouping()
