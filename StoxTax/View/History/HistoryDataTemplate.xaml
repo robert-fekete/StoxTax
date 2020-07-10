@@ -96,7 +96,7 @@
                     <DataGridTextColumn Header="Name"
                                         Binding="{Binding Name}"
                                         IsReadOnly="True"
-                                        Width="190"/>
+                                        Width="230"/>
                     <DataGridTextColumn Header="Amount"
                                         Binding="{Binding Amount}"
                                         IsReadOnly="True"
