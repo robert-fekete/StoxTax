@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace StoxTax.View.History
@@ -16,6 +17,11 @@ namespace StoxTax.View.History
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        private const string AllDepot = "All";
+
+        private GroupingOption selectedGroupingOption;
+        private string selectedDepot;
+
         private readonly IDatabaseComponent<Transaction> transactionsComponent;
         private readonly ILogger logger;
 
@@ -23,13 +29,52 @@ namespace StoxTax.View.History
         {
             this.transactionsComponent = transactionsComponent;
             this.logger = logger;
-            Transactions = new Transaction[0];
+
+            Transactions = new CollectionViewSource().View;
+            
+            selectedGroupingOption = GroupingOptions.First();
+            selectedDepot = DepotOptions.First();
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
-        public IReadOnlyCollection<Transaction> Transactions { get; private set; }
+        public ICollectionView Transactions { get; private set; }
+
+        public List<string> DepotOptions { get; } = new List<string> { AllDepot };
+        public string SelectedDepot 
+        { 
+            get => selectedDepot;
+            set
+            {
+                selectedDepot = value;
+                Transactions.Refresh();
+            }
+        }
+
+        public IEnumerable<GroupingOption> GroupingOptions { get; } = new[]
+        {
+            new GroupingOption("None"),
+            new GroupingOption("Depot", "DepotNumber", "TradingTime"),
+            new GroupingOption("Transaction type", "Type", "TradingTime"),
+            new GroupingOption("Name", "Name", "TradingTime"),
+        };
+        public GroupingOption SelectedGrouping
+        {
+            get
+            {
+                return selectedGroupingOption;
+            }
+            set
+            {
+                Transactions.GroupDescriptions.Clear();
+                selectedGroupingOption = value;
+                if (!selectedGroupingOption.NoGrouping)
+                {
+                    Transactions.GroupDescriptions.Add(selectedGroupingOption.GroupDescription);
+                }
+            }
+        }
 
         private async Task OnLoadAsync(object arg)
         {
@@ -37,8 +82,9 @@ namespace StoxTax.View.History
             {
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
                 {
-                    Transactions = await transactionsComponent.GetAllItemsAsync(tokenSource.Token);
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transactions)));
+                    var transactions = await transactionsComponent.GetAllItemsAsync(tokenSource.Token);
+                    RefreshCollectionView(transactions);
+                    RefrestDepots(transactions);
                 }
             }
             catch (TaskCanceledException)
@@ -49,6 +95,36 @@ namespace StoxTax.View.History
             {
                 await logger.LogErrorAsync("Error during querying transactions", ex);
             }
+        }
+
+        private void RefrestDepots(IReadOnlyCollection<Transaction> transactions)
+        {
+            DepotOptions.Clear();
+            DepotOptions.Add(AllDepot);
+            DepotOptions.AddRange(transactions.Select(t => t.DepotNumber).Distinct());
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DepotOptions)));
+        }
+
+        private void RefreshCollectionView(IReadOnlyCollection<Transaction> transactions)
+        {
+            Transactions = CollectionViewSource.GetDefaultView(transactions);
+            Transactions.SortDescriptions.Add(new SortDescription("TradingTime", ListSortDirection.Descending));
+            Transactions.Filter = TransactionFilter;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transactions)));
+        }
+
+        private bool TransactionFilter(object obj)
+        {
+            if (obj is Transaction transaction)
+            {
+                return TransactionFilter(transaction);
+            }
+            return true;
+        }
+
+        private bool TransactionFilter(Transaction transaction)
+        {
+            return SelectedDepot == AllDepot || transaction.DepotNumber == SelectedDepot;
         }
     }
 }

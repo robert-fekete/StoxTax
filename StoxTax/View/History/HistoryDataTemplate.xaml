@@ -5,103 +5,117 @@
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
-        <!-- <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
-        <ResourceDictionary Source="..\TransactionTemplates\TransactionDataTemplate.xaml"/>
-
+        
         <ResourceDictionary>
-            <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
-            <SolidColorBrush x:Key="HighlightForegroundBrush" Color="{StaticResource HighlightForegroundColor}"/>
-            <SolidColorBrush x:Key="HighlightBackgroundBrush" Color="{StaticResource ThemeColor}"/>
             <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
 
             <Style x:Key="SeparatorStyle" TargetType="{x:Type Separator}">
                 <Setter Property="Background" Value="{StaticResource SeparatorColorBrush}"/>
-                <Setter Property="Margin" Value="20, 0"/>
+                <Setter Property="Margin" Value="10, 0"/>
             </Style>
-        </ResourceDictionary>-->
+        </ResourceDictionary>
 
     </ResourceDictionary.MergedDictionaries>
 
 
     <DataTemplate x:Key="HistoryDataTemplate">
-        <Grid>
+        <Grid>            
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded" >
                     <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
                 </i:EventTrigger>
             </i:Interaction.Triggers>
-
-            <DataGrid ItemsSource="{Binding Transactions}"
-                      CanUserAddRows="False">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="Trading time"
-                                        Binding="{Binding TradingTime}"
-                                        Width="190"/>
-                    <DataGridTextColumn Header="Type"
-                                        Binding="{Binding Type}"
-                                        Width="90"/>
-                    <DataGridTextColumn Header="Name"
-                                        Binding="{Binding Name}"
-                                        Width="190"/>
-                    <DataGridTextColumn Header="Amount"
-                                        Binding="{Binding Amount}"
-                                        Width="80"/>
-                    <DataGridTextColumn Header="Price"
-                                        Binding="{Binding StockPrice}"
-                                        Width="70"/>
-                    <DataGridTextColumn Header="Total price"
-                                        Binding="{Binding TotalPrice}"
-                                        Width="100"/>
-                    <DataGridTextColumn Header="Depot"
-                                        Binding="{Binding DepotNumber}"
-                                        Width="100"/>
-                </DataGrid.Columns>
-            </DataGrid>
-        </Grid>
-        <!--<Grid>
+            
             <Grid.RowDefinitions>
-                <RowDefinition Height="50"/>
-                <RowDefinition Height="10"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="30"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0"
-                        Orientation="Horizontal"
-                        Margin="30,0">
-                <Button Content="Paste"
-                        Width="70"
-                        Style="{StaticResource DefaultButtonStyle}"
-                        Command="{Binding PasteCommand}"/>
-                <Button Content="Import"
-                        Width="70"
-                        Style="{StaticResource DefaultButtonStyle}"
-                        Command="{Binding ImportCommand}"/>
-            </StackPanel>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="50"/>
+                </Grid.RowDefinitions>
+
+                <Label Content="Group by"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       Style="{StaticResource DefaultLabelStyle}"/>
+                <ComboBox Grid.Row="0"
+                          Grid.Column="1"
+                          ItemsSource="{Binding GroupingOptions}" 
+                          SelectedItem="{Binding SelectedGrouping}"
+                          Margin="10"
+                          Width="250"
+                          HorizontalAlignment="Left"
+                          DisplayMemberPath="Name"
+                          Style="{StaticResource DefaultComboBoxStyle}"/>
+
+                <Label Content="Depot"
+                       Grid.Row="1"
+                       Grid.Column="0"
+                       Style="{StaticResource DefaultLabelStyle}"/>
+                <ComboBox Grid.Row="1"
+                          Grid.Column="1"
+                          ItemsSource="{Binding DepotOptions}" 
+                          SelectedItem="{Binding SelectedDepot}"
+                          Margin="10"
+                          Width="250"
+                          HorizontalAlignment="Left"
+                          Style="{StaticResource DefaultComboBoxStyle}"/>
+            </Grid>
+
             <Separator Style="{StaticResource SeparatorStyle}"
-                       Grid.Row="1">
+                       Grid.Row="1"
+                       VerticalAlignment="Center">
                 <Separator.RenderTransform>
                     <ScaleTransform ScaleY="2" />
                 </Separator.RenderTransform>
             </Separator>
-            <ScrollViewer Grid.Row="2">
-                <ContentControl Content="{Binding Transaction}"
-                                ContentTemplate="{StaticResource TransactionDataTemplate}"
-                                Margin="30, 0">
-                    <ContentControl.Style>
-                        <Style TargetType="{x:Type ContentControl}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding RelativeSource={x:Static RelativeSource.Self}, Path=Content}" Value="{x:Null}">
-                                    <Setter Property="ContentControl.Visibility" Value="Collapsed"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ContentControl.Style>
-                </ContentControl>
-            </ScrollViewer>
-        </Grid>-->
+            
+            <DataGrid ItemsSource="{Binding Transactions}"
+                      Grid.Row="2"
+                      CanUserAddRows="False"
+                      Style="{StaticResource DefaultTableStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Trading time"
+                                        Binding="{Binding TradingTime}"
+                                        IsReadOnly="True"
+                                        Width="190"/>
+                    <DataGridTextColumn Header="Type"
+                                        Binding="{Binding Type}"
+                                        IsReadOnly="True"
+                                        Width="90"/>
+                    <DataGridTextColumn Header="Name"
+                                        Binding="{Binding Name}"
+                                        IsReadOnly="True"
+                                        Width="190"/>
+                    <DataGridTextColumn Header="Amount"
+                                        Binding="{Binding Amount}"
+                                        IsReadOnly="True"
+                                        Width="80"/>
+                    <DataGridTextColumn Header="Price"
+                                        Binding="{Binding StockPrice}"
+                                        IsReadOnly="True"
+                                        Width="70"/>
+                    <DataGridTextColumn Header="Total price"
+                                        Binding="{Binding TotalPrice}"
+                                        IsReadOnly="True"
+                                        Width="100"/>
+                    <DataGridTextColumn Header="Depot"
+                                        Binding="{Binding DepotNumber}"
+                                        IsReadOnly="True"
+                                        Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
     </DataTemplate>
 
 </ResourceDictionary>
