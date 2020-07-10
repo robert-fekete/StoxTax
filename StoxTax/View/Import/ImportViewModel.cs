@@ -24,14 +24,23 @@ namespace StoxTax.View.Import
             this.parser = parser;
             this.databaseComponent = databaseComponent;
             this.logger = logger;
+            LoadedCommand = new CustomCommand(OnLoadAsync, logger);
             PasteCommand = new CustomCommand(PasteTransactionAsync, logger);
             ImportCommand = new CustomCommand(ImportTransactionAsync, _ => Transaction != null, logger);
         }
 
+        public ICommand LoadedCommand { get; }
         public ICommand PasteCommand { get; }
         public ICommand ImportCommand { get; }
         public Transaction? Transaction { get; set; }
+               
+        private Task OnLoadAsync(object arg)
+        {
+            Transaction = null;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transaction)));
 
+            return Task.CompletedTask;
+        }
 
         private Task PasteTransactionAsync(object arg)
         {
@@ -55,6 +64,8 @@ namespace StoxTax.View.Import
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
                 {
                     await databaseComponent.CreateItemAsync(Transaction, tokenSource.Token);
+                    Transaction = null;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transaction)));
                 }
             }
             catch (TaskCanceledException)
