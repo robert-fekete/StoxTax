@@ -11,15 +11,17 @@ namespace StoxTax.View.History
             GroupDescription = null;
         }
 
-        public GroupingOption(string name, string groupingProperty, string sortProperty)
+        public GroupingOption(string name, string groupingProperty)
         {
             Name = name;
+            Grouping = groupingProperty;
             GroupDescription = new PropertyGroupDescription(groupingProperty);
-            GroupDescription.SortDescriptions.Add(new SortDescription(sortProperty, ListSortDirection.Descending));
         }
 
         public string Name { get; }
         public GroupDescription? GroupDescription { get; }
         public bool NoGrouping => GroupDescription == null;
+
+        public string? Grouping { get; }
     }
 }

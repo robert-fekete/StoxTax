@@ -55,9 +55,9 @@ namespace StoxTax.View.History
         public IEnumerable<GroupingOption> GroupingOptions { get; } = new[]
         {
             new GroupingOption("None"),
-            new GroupingOption("Depot", "DepotNumber", "TradingTime"),
-            new GroupingOption("Transaction type", "Type", "TradingTime"),
-            new GroupingOption("Name", "Name", "TradingTime"),
+            new GroupingOption("Depot", "DepotNumber"),
+            new GroupingOption("Transaction type", "Type"),
+            new GroupingOption("Name", "Name"),
         };
         public GroupingOption SelectedGrouping
         {
@@ -67,12 +67,8 @@ namespace StoxTax.View.History
             }
             set
             {
-                Transactions.GroupDescriptions.Clear();
                 selectedGroupingOption = value;
-                if (!selectedGroupingOption.NoGrouping)
-                {
-                    Transactions.GroupDescriptions.Add(selectedGroupingOption.GroupDescription);
-                }
+                RefreshGrouping();
             }
         }
 
@@ -101,7 +97,7 @@ namespace StoxTax.View.History
         {
             DepotOptions.Clear();
             DepotOptions.Add(AllDepot);
-            DepotOptions.AddRange(transactions.Select(t => t.DepotNumber).Distinct());
+            DepotOptions.AddRange(transactions.Select(t => t.DepotNumber).Distinct().OrderBy(n => n));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DepotOptions)));
         }
 
@@ -110,7 +106,24 @@ namespace StoxTax.View.History
             Transactions = CollectionViewSource.GetDefaultView(transactions);
             Transactions.SortDescriptions.Add(new SortDescription("TradingTime", ListSortDirection.Descending));
             Transactions.Filter = TransactionFilter;
+            Transactions.Refresh();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transactions)));
+        }
+
+        private void RefreshGrouping()
+        {
+            Transactions.GroupDescriptions.Clear();
+            Transactions.SortDescriptions.Clear();
+            if (selectedGroupingOption.NoGrouping)
+            {
+                Transactions.SortDescriptions.Add(new SortDescription("TradingTime", ListSortDirection.Descending));
+            }
+            else
+            {
+                Transactions.GroupDescriptions.Add(selectedGroupingOption.GroupDescription);
+                Transactions.SortDescriptions.Add(new SortDescription(selectedGroupingOption.Grouping, ListSortDirection.Ascending));
+                Transactions.SortDescriptions.Add(new SortDescription("TradingTime", ListSortDirection.Descending));
+            }
         }
 
         private bool TransactionFilter(object obj)
