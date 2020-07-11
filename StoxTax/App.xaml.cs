@@ -4,6 +4,7 @@ using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StoxTax.Core;
+using StoxTax.Core.Accounting;
 using StoxTax.Core.Import;
 using StoxTax.Database;
 using StoxTax.View.History;
@@ -52,10 +53,13 @@ namespace StoxTax
 
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<ImportViewModel>();
-            services.AddSingleton<HistoryViewModel>();
-            services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<ITransactionParser, NordeaTransactionParser>();
             services.AddSingleton(CultureInfo.GetCultureInfo("da-DK"));
+
+            services.AddSingleton<HistoryViewModel>();
+
+            services.AddSingleton<InventoryViewModel>();
+            services.AddSingleton<InventoryCalculator>();
 
             services.RegisterDatabaseConfig(configuration);
             services.RegisterDatabaseComponent<Transaction>();

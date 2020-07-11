@@ -2,6 +2,7 @@
 using Common.UserInterface.Log;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
+using StoxTax.Core.Accounting;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,11 +19,15 @@ namespace StoxTax.View.Inventory
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly IDatabaseComponent<Transaction> transactionsComponent;
+        private readonly InventoryCalculator calculator;
         private readonly ILogger logger;
 
-        public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent, ILogger logger)
+        public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent,
+                                  InventoryCalculator calculator,
+                                  ILogger logger)
         {
             this.transactionsComponent = transactionsComponent;
+            this.calculator = calculator;
             this.logger = logger;
 
             InventoryItems = new CollectionViewSource().View;
@@ -104,38 +109,11 @@ namespace StoxTax.View.Inventory
             var inventory = new List<InventoryItem>();
             foreach(var group in groups)
             {
-                var amount = 0;
-                decimal total = 0;
-                decimal totalOriginal = 0;
-                foreach(var transaction in group)
+                var item = calculator.GetCurrentInventory(group.Key.DepotNumber, group.Key.Name, group);
+                if (item.Amount > 0)
                 {
-                    if (transaction.Type == TransactionType.Buy)
-                    {
-                        amount += transaction.Amount;
-                        total += transaction.MarketValue;
-                        totalOriginal += transaction.MarketValueOriginalCurrency;
-                    }
-                    else if (transaction.Type == TransactionType.Sell)
-                    {
-                        amount -= transaction.Amount;
-                        total -= transaction.MarketValue;
-                        totalOriginal -= transaction.MarketValueOriginalCurrency;
-                    }
+                    inventory.Add(item);
                 }
-
-                if (amount == 0)
-                {
-                    // No reason to list it
-                    continue;
-                }
-
-                var stockPriceDkk = Math.Round(total / amount, 2);
-                var stockPriceOriginal = Math.Round(totalOriginal / amount, 2);
-                var item = new InventoryItem(group.Key.Name,
-                                             group.Key.DepotNumber,
-                                             amount,
-                                             new Price(stockPriceDkk, stockPriceOriginal, group.First().OriginalCurrency));
-                inventory.Add(item);
             }
 
             return inventory;
