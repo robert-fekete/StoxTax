@@ -2,8 +2,8 @@
 {
     enum TransactionType
     {
-        Buy,
-        Sell,
-        Dividend
+        Buy = 0,
+        Sell = 1,
+        Dividend = 2
     }
 }
