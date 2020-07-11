@@ -5,6 +5,7 @@ using StoxTax.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Data;
@@ -97,19 +98,43 @@ namespace StoxTax.View.Inventory
 
         private IReadOnlyCollection<InventoryItem> CalculateInventory(IReadOnlyCollection<Transaction> transactions)
         {
+            var groups = transactions.Where(t => t.Type != TransactionType.Dividend)
+                                     .GroupBy(t => (t.DepotNumber, t.Name));
+
             var inventory = new List<InventoryItem>();
-            foreach(var transaction in transactions)
+            foreach(var group in groups)
             {
-                if (transaction.Type == TransactionType.Dividend)
+                var amount = 0;
+                decimal total = 0;
+                decimal totalOriginal = 0;
+                foreach(var transaction in group)
                 {
+                    if (transaction.Type == TransactionType.Buy)
+                    {
+                        amount += transaction.Amount;
+                        total += transaction.MarketValue;
+                        totalOriginal += transaction.MarketValueOriginalCurrency;
+                    }
+                    else if (transaction.Type == TransactionType.Sale)
+                    {
+                        amount -= transaction.Amount;
+                        total -= transaction.MarketValue;
+                        totalOriginal -= transaction.MarketValueOriginalCurrency;
+                    }
+                }
+
+                if (amount == 0)
+                {
+                    // No reason to list it
                     continue;
                 }
 
-                var stockPriceDkk = Math.Round(transaction.StockPrice * transaction.ExchangeRate, 2);
-                var item = new InventoryItem(transaction.Name,
-                                             transaction.DepotNumber,
-                                             transaction.Amount,
-                                             new Price(stockPriceDkk, transaction.StockPrice, transaction.OriginalCurrency));
+                var stockPriceDkk = Math.Round(total / amount, 2);
+                var stockPriceOriginal = Math.Round(totalOriginal / amount, 2);
+                var item = new InventoryItem(group.Key.Name,
+                                             group.Key.DepotNumber,
+                                             amount,
+                                             new Price(stockPriceDkk, stockPriceOriginal, group.First().OriginalCurrency));
                 inventory.Add(item);
             }
 
