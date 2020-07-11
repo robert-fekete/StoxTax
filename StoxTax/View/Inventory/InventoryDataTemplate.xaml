@@ -6,6 +6,7 @@
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ToggleButtonStyles.xaml"/>
 
         <ResourceDictionary>
             <!--<converters:NullToVisibilityConverter x:Key="DetailsVisibility" NullVisibility="Collapsed" NotNullVisibility="Visible"/>
@@ -50,9 +51,10 @@
                            Grid.Row="0"
                            Grid.Column="0"
                            Style="{StaticResource DefaultLabelStyle}"/>
-                    <ToggleButton Content="Off"
-                                  Grid.Row="0"
-                                  Grid.Column="1"/>
+                    <ToggleButton Grid.Row="0"
+                                  Grid.Column="1"
+                                  IsChecked="{Binding IsGrouped, Mode=OneWayToSource}"
+                                  Style="{StaticResource OnOffToggleButtonStyle}"/>
                 </Grid>
 
                 <Separator Style="{StaticResource SeparatorStyle}"

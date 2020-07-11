@@ -32,6 +32,16 @@ namespace StoxTax.View.Inventory
         public ICommand LoadedCommand { get; }
         public ICollectionView InventoryItems { get; private set; }
 
+        public bool IsGrouped
+        {
+            set
+            {
+                RefreshGrouping(value);
+            }
+        }
+
+        private SortDescription DefaultSorting => new SortDescription(nameof(InventoryItem.Name), ListSortDirection.Ascending);
+
         private async Task OnLoadedAsync(object arg)
         {
             try
@@ -60,8 +70,29 @@ namespace StoxTax.View.Inventory
             InventoryItems = CollectionViewSource.GetDefaultView(inventoryItems);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(InventoryItems)));
 
-            InventoryItems.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            InventoryItems.SortDescriptions.Add(DefaultSorting);
             InventoryItems.Refresh();
+        }
+
+        private void RefreshGrouping(bool isGrouped)
+        {
+            if(InventoryItems is null)
+            {
+                return;
+            }
+
+            InventoryItems.GroupDescriptions.Clear();
+            InventoryItems.SortDescriptions.Clear();
+            if (isGrouped)
+            {
+                InventoryItems.GroupDescriptions.Add(new PropertyGroupDescription(nameof(InventoryItem.DepotNumber)));
+                InventoryItems.SortDescriptions.Add(new SortDescription(nameof(InventoryItem.DepotNumber), ListSortDirection.Ascending));
+                InventoryItems.SortDescriptions.Add(DefaultSorting);
+            }
+            else
+            {
+                InventoryItems.SortDescriptions.Add(DefaultSorting);
+            }
         }
 
         private IReadOnlyCollection<InventoryItem> CalculateInventory(IReadOnlyCollection<Transaction> transactions)
