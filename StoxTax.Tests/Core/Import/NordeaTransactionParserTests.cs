@@ -50,7 +50,7 @@ namespace StoxTax.Core.Import.Tests
             var transaction = subjectUnderTest.ParseTransaction(input);
 
             Assert.AreEqual(transaction.OrderNumber, "20200401032756");
-            Assert.AreEqual(transaction.Type, TransactionType.Sale);
+            Assert.AreEqual(transaction.Type, TransactionType.Sell);
             Assert.AreEqual(transaction.AccountNumber, "6292765825");
             Assert.AreEqual(transaction.DepotNumber, "681656");
             Assert.AreEqual(transaction.Name, "Boeing Co");

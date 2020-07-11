@@ -3,7 +3,7 @@
     enum TransactionType
     {
         Buy,
-        Sale,
+        Sell,
         Dividend
     }
 }

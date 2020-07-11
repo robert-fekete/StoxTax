@@ -35,7 +35,7 @@ namespace StoxTax.Core
 
         internal Transaction ToTransaction()
         {
-            if (Type == TransactionType.Buy || Type == TransactionType.Sale)
+            if (Type == TransactionType.Buy || Type == TransactionType.Sell)
             {
                 return new Transaction(Name,
                                        OrderNumber,

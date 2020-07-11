@@ -115,7 +115,7 @@ namespace StoxTax.View.Inventory
                         total += transaction.MarketValue;
                         totalOriginal += transaction.MarketValueOriginalCurrency;
                     }
-                    else if (transaction.Type == TransactionType.Sale)
+                    else if (transaction.Type == TransactionType.Sell)
                     {
                         amount -= transaction.Amount;
                         total -= transaction.MarketValue;

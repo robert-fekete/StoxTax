@@ -41,7 +41,7 @@ namespace StoxTax.Database
             switch (type)
             {
                 case TransactionType.Buy:
-                case TransactionType.Sale:
+                case TransactionType.Sell:
                     return JsonConvert.DeserializeObject<Transaction>(blob);
                 case TransactionType.Dividend:
                     return JsonConvert.DeserializeObject<DividendTransaction>(blob);

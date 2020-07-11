@@ -29,7 +29,7 @@ namespace StoxTax.Core.Import
                     switch (parts[1])
                     {
                         case "Salg":
-                            dto.Type = TransactionType.Sale;
+                            dto.Type = TransactionType.Sell;
                             break;
                         case "Køb":
                             dto.Type = TransactionType.Buy;
