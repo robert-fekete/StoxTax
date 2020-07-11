@@ -6,7 +6,6 @@
         xmlns:local="clr-namespace:StoxTax"
         xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
         xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
-        xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
         mc:Ignorable="d"
         x:ClassModifier="internal"
         Title="Tax tracker"
@@ -25,22 +24,13 @@
                 <ResourceDictionary Source="View/History/HistoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Inventory/InventoryDataTemplate.xaml"/>
                 <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
-
-                <ResourceDictionary>
-                    <SolidColorBrush x:Key="MessageBoxBorderBrush" Color="{StaticResource ThemeColor}"/>
-                    <SolidColorBrush x:Key="MessageBoxBackgroundBrush" Color="{StaticResource BaseColor3}"/>
-                </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
-
 
             <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
                                             ImportTemplate="{StaticResource ImportDataTemplate}"
                                             HistoryTemplate="{StaticResource HistoryDataTemplate}"
                                             InventoryTemplate="{StaticResource InventoryDataTemplate}"
                                             LogMessageTemplate="{StaticResource LogViewDataTemplate}"/>
-
-            <converters:BoolToVisibilityConverter x:Key="TrueVisibleConverter" TrueVisibility="Visible" FalseVisibility="Collapsed" />
-            <converters:BoolToVisibilityConverter x:Key="FalseVisibleConverter" TrueVisibility="Collapsed" FalseVisibility="Visible" />
         </ResourceDictionary>
     </Window.Resources>
     <Grid>
@@ -48,8 +38,5 @@
                   Style="{StaticResource DefaultMainMenuStyle}"
                   HorizontalAlignment="Stretch"
                   menus:MenuDependencyProperties.ContentTemplateSelector="{StaticResource MainMenuTemplateSelector}"/>
-
-        <!--<async:BlockingOperationMessageBox DataContext="{Binding BlockingOperation}" />-->
-
     </Grid>
 </Window>
