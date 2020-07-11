@@ -1,6 +1,7 @@
 ﻿using Common.UserInterface.Log;
 using StoxTax.View.History;
 using StoxTax.View.Import;
+using StoxTax.View.Inventory;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -11,6 +12,7 @@ namespace StoxTax
         public DataTemplate? OverviewTemplate { get; set; }
         public DataTemplate? ImportTemplate { get; set; }
         public DataTemplate? HistoryTemplate { get; set; }
+        public DataTemplate? InventoryTemplate { get; set; }
         public DataTemplate? LogMessageTemplate { get; set; }
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
@@ -27,6 +29,10 @@ namespace StoxTax
             else if (item is HistoryViewModel)
             {
                 return HistoryTemplate;
+            }
+            if (item is InventoryViewModel)
+            {
+                return InventoryTemplate;
             }
             else if (item is Logger)
             {

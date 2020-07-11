@@ -8,6 +8,7 @@ using StoxTax.Core.Import;
 using StoxTax.Database;
 using StoxTax.View.History;
 using StoxTax.View.Import;
+using StoxTax.View.Inventory;
 using System;
 using System.Globalization;
 using System.IO;
@@ -52,6 +53,7 @@ namespace StoxTax
             services.AddSingleton<MainWindowViewModel>();
             services.AddSingleton<ImportViewModel>();
             services.AddSingleton<HistoryViewModel>();
+            services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<ITransactionParser, NordeaTransactionParser>();
             services.AddSingleton(CultureInfo.GetCultureInfo("da-DK"));
 
