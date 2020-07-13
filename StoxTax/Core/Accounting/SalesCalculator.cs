@@ -10,7 +10,7 @@ namespace StoxTax.Core.Accounting
         {
             var sales = new List<SalesItem>();
             var priceGroups = new List<IPriceGroup>();
-            var ordered = transactions.OrderBy(t => t.SettlementDate).ToList();
+            var ordered = transactions.OrderBy(t => t.SettlementDate);
             foreach (var transaction in ordered)
             {
                 if (transaction.Type == TransactionType.Dividend)

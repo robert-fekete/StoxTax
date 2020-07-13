@@ -34,7 +34,7 @@ namespace StoxTax.Tests.Core.Accounting
             var price = fixture.Create<decimal>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(amount, price, TransactionType.Buy),
+                CreateTransaction(amount, price, TransactionType.Buy, fixture.Create<DateTime>()),
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -48,10 +48,11 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithSingleBuyAndSellTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(250, 200, TransactionType.Sell),
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(250, 200, TransactionType.Sell, sellDate),
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -66,12 +67,13 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithMultipleBuyAndCompleteSellTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(1000, 200, TransactionType.Buy),
-                CreateTransaction(500, 150, TransactionType.Buy),
-                CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell)
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
+                CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -83,12 +85,13 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithMultipleBuyAndPartialSellTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(1000, 200, TransactionType.Buy),
-                CreateTransaction(500, 150, TransactionType.Buy),
-                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell)
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
+                CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -103,13 +106,14 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithBuyAfterSellTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(1000, 200, TransactionType.Buy),
-                CreateTransaction(500, 180, TransactionType.Buy),
-                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell),
-                CreateTransaction(1000, 340, TransactionType.Buy)
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
+                CreateTransaction(500, 180, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
+                CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1))
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -124,14 +128,16 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithMultipleBuyAndMultipleSellTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
+            var sellDate2 = sellDate.AddDays(10);
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(1000, 200, TransactionType.Buy),
-                CreateTransaction(500, 180, TransactionType.Buy),
-                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell),
-                CreateTransaction(1000, 340, TransactionType.Buy),
-                CreateTransaction(500, 200, TransactionType.Sell),
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
+                CreateTransaction(500, 180, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
+                CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
+                CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -146,13 +152,14 @@ namespace StoxTax.Tests.Core.Accounting
         [TestMethod]
         public void GetCurrentInventory_WithDividendTransaction()
         {
+            var sellDate = fixture.Create<DateTime>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(500, 300, TransactionType.Buy),
-                CreateTransaction(1000, 200, TransactionType.Buy),
-                CreateTransaction(1000, 20, TransactionType.Dividend),
-                CreateTransaction(500, 150, TransactionType.Buy),
-                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell)
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-4)),
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-3)),
+                CreateTransaction(1000, 20, TransactionType.Dividend, sellDate.AddDays(-2)),
+                CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
             var subjectUnderTest = new InventoryCalculator();
 
@@ -164,7 +171,31 @@ namespace StoxTax.Tests.Core.Accounting
             actual.Amount.Should().Be(500);
         }
 
-        private Transaction CreateTransaction(int amount, decimal price, TransactionType type)
+        [TestMethod]
+        public void GetCurrentInventory_WithMultipleBuyAndMultipleSellTransaction_WithMixedOrder()
+        {
+            var sellDate = fixture.Create<DateTime>();
+            var sellDate2 = sellDate.AddDays(10);
+            var transactions = new Transaction[]
+            {
+                CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
+                CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
+                CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
+                CreateTransaction(500, 180, TransactionType.Buy, sellDate.AddDays(-1)),
+                CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
+                CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
+            };
+            var subjectUnderTest = new InventoryCalculator();
+
+            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+
+            var expectedPrice = 300M;
+            actual.StockPrice.Value.Should().BeAround(expectedPrice);
+            actual.StockPrice.ValueOriginalCurrency.Should().BeAround(expectedPrice / exchangeRate);
+            actual.Amount.Should().Be(1000);
+        }
+
+        private Transaction CreateTransaction(int amount, decimal price, TransactionType type, DateTime settlementDate)
         {
             var totalPrice = price * amount;
             var totalPriceOriginal = totalPrice / exchangeRate;
@@ -178,7 +209,7 @@ namespace StoxTax.Tests.Core.Accounting
                                    fixture.Create<string>(),
                                    amount,
                                    fixture.Create<DateTime>(),
-                                   fixture.Create<DateTime>(),
+                                   settlementDate,
                                    price,
                                    exchangeRate,
                                    fixture.Create<decimal>(),

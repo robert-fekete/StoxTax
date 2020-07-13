@@ -9,7 +9,8 @@ namespace StoxTax.Core.Accounting
         public InventoryItem GetCurrentInventory(string depotNumber, string name, IEnumerable<Transaction> transactions)
         {
             var priceGroups = new List<IPriceGroup>();
-            foreach(var transaction in transactions)
+            var ordered = transactions.OrderBy(t => t.SettlementDate);
+            foreach (var transaction in ordered)
             {
                 if(transaction.Type == TransactionType.Dividend)
                 {

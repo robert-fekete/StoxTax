@@ -28,7 +28,7 @@ namespace StoxTax.Tests.Core.Accounting
             var price = fixture.Create<decimal>();
             var transactions = new Transaction[]
             {
-                CreateTransaction(amount, price, TransactionType.Buy),
+                CreateTransaction(amount, price, TransactionType.Buy, fixture.Create<DateTime>()),
             };
             var subjectUnderTest = new SalesCalculator();
 
@@ -205,11 +205,6 @@ namespace StoxTax.Tests.Core.Accounting
             };
 
             actual.ShouldBeEquivalentTo(expected);
-        }
-
-        private Transaction CreateTransaction(int amount, decimal price, TransactionType type)
-        {
-            return CreateTransaction(amount, price, type, fixture.Create<DateTime>());
         }
 
         private Transaction CreateTransaction(int amount, decimal price, TransactionType type, DateTime date)
