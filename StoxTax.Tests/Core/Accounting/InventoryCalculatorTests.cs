@@ -1,9 +1,9 @@
 ﻿using AutoFixture;
 using FluentAssertions;
-using FluentAssertions.Numeric;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
+using StoxTax.Tests.Utils;
 using System;
 
 namespace StoxTax.Tests.Core.Accounting
@@ -191,16 +191,5 @@ namespace StoxTax.Tests.Core.Accounting
                                    fixture.Create<string>());
         }
 
-    }
-
-    public static class Extensions 
-    { 
-        public static void BeAround(this NumericAssertions<decimal> a, decimal i)
-        {
-            if (decimal.Round((decimal)a.Subject, 10) != decimal.Round(i, 10))
-            {
-                Assert.Fail($"{a.Subject} should be {i}");
-            }
-        }
     }
 }
