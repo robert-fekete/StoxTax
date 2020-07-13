@@ -1,5 +1,6 @@
 ﻿using Common.Database;
 using Common.UserInterface.Log;
+using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using System;
@@ -90,9 +91,12 @@ namespace StoxTax.View.History
         {
             try
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
                 {
-                    var transactions = await transactionsComponent.GetAllItemsAsync(tokenSource.Token);
+                    var loadDialog = new LoadingWindow("Loading...");
+                    var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
+                    var transactions = await loadDialog.ShowDialogAsync(task);
+
                     RefreshCollectionView(transactions);
                     RefrestDepots(transactions);
                 }
