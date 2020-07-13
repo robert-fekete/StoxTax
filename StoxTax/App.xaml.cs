@@ -10,6 +10,7 @@ using StoxTax.Database;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
+using StoxTax.View.Sales;
 using System;
 using System.Globalization;
 using System.IO;
@@ -60,6 +61,9 @@ namespace StoxTax
 
             services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<InventoryCalculator>();
+
+            services.AddSingleton<SalesViewModel>();
+            services.AddSingleton<SalesCalculator>();
 
             services.RegisterDatabaseConfig(configuration);
             services.RegisterDatabaseComponent<Transaction>();
