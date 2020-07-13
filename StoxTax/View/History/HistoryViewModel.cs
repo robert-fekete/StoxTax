@@ -89,6 +89,11 @@ namespace StoxTax.View.History
 
         private async Task OnLoadAsync(object arg)
         {
+            selectedGroupingOption = GroupingOptions.First();
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedGrouping)));
+            selectedDepot = AllDepot;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDepot)));
+
             try
             {
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
