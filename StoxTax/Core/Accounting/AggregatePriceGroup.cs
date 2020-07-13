@@ -9,7 +9,7 @@ namespace StoxTax.Core.Accounting
 
         public AggregatePriceGroup(IEnumerable<IPriceGroup> priceGroups)
         {
-            this.priceGroups = priceGroups;
+            this.priceGroups = priceGroups.ToArray();
         }
 
         public int Amount => priceGroups.Sum(g => g.Amount);
