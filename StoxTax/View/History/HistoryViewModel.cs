@@ -38,8 +38,10 @@ namespace StoxTax.View.History
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
             BackToHistoryCommand = new CustomCommand(BackToHistory, logger);
+            OpenDetailsCommand = new CustomCommand(OpenDetails, logger);
         }
 
+        public ICommand OpenDetailsCommand { get; }
         public ICommand BackToHistoryCommand { get; }
         public ICommand LoadedCommand { get; }
         public ICollectionView Transactions { get; private set; }
@@ -79,7 +81,7 @@ namespace StoxTax.View.History
         {
             get => selectedTransaction;
             set
-            { 
+            {
                 selectedTransaction = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedTransaction)));
             }
@@ -168,6 +170,16 @@ namespace StoxTax.View.History
         private Task BackToHistory(object arg)
         {
             SelectedTransaction = null;
+
+            return Task.CompletedTask;
+        }
+
+        private Task OpenDetails(object arg)
+        {
+            if (arg is Transaction transaction)
+            {
+                SelectedTransaction = transaction;
+            }
 
             return Task.CompletedTask;
         }
