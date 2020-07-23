@@ -38,7 +38,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             actual.StockPrice.Value.Should().BeAround(price);
             actual.StockPrice.ValueOriginalCurrency.Should().BeAround(price / exchangeRate);
@@ -56,7 +56,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 300M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
@@ -77,7 +77,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             actual.Amount.Should().Be(0);
         }
@@ -95,7 +95,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 212.5M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
@@ -117,7 +117,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 300M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
@@ -141,7 +141,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 300M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
@@ -163,7 +163,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 212.5M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
@@ -187,12 +187,33 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new InventoryCalculator();
 
-            var actual = subjectUnderTest.GetCurrentInventory(depot, name, transactions);
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
             var expectedPrice = 300M;
             actual.StockPrice.Value.Should().BeAround(expectedPrice);
             actual.StockPrice.ValueOriginalCurrency.Should().BeAround(expectedPrice / exchangeRate);
             actual.Amount.Should().Be(1000);
+        }
+
+        [TestMethod]
+        public void GetCurrentInventory_PriceShouldntBeAffectedByPreviousBuys_WhenBuyAfterCompleteSell()
+        {
+            var date = fixture.Create<DateTime>();
+            var transactions = new Transaction[]
+            {
+                CreateTransaction(500, 100, TransactionType.Buy, date.AddDays(-3)),
+                CreateTransaction(1000, 400, TransactionType.Buy, date.AddDays(-2)),
+                CreateTransaction(1500, 350, TransactionType.Sell, date.AddDays(-1)),
+                CreateTransaction(500, 400, TransactionType.Buy, date)
+            };
+            var subjectUnderTest = new InventoryCalculator();
+
+            var actual = subjectUnderTest.GetCurrentInventory(transactions);
+
+            var expectedPrice = 400M;
+            actual.StockPrice.Value.Should().BeAround(expectedPrice);
+            actual.StockPrice.ValueOriginalCurrency.Should().BeAround(expectedPrice / exchangeRate);
+            actual.Amount.Should().Be(500);
         }
 
         private Transaction CreateTransaction(int amount, decimal price, TransactionType type, DateTime settlementDate)

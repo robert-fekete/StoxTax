@@ -1,39 +1,25 @@
-﻿using System.Data;
-
-namespace StoxTax.Core.Accounting
+﻿namespace StoxTax.Core.Accounting
 {
-    class PriceGroup : IPriceGroup
+    class PriceGroup
     {
-        public PriceGroup(string name,
-                          string depotNumber,
-                          int amount,
-                          decimal stockPrice,
-                          decimal stockPriceOriginalCurrency,
-                          string currency)
+        public PriceGroup(int amount,
+                          decimal totalPrice,
+                          decimal totalPriceOriginalCurrency)
         {
-            Name = name;
-            DepotNumber = depotNumber;
             Amount = amount;
-            StockPrice = stockPrice;
-            StockPriceOriginalCurrency = stockPriceOriginalCurrency;
-            Currency = currency;
+            TotalPrice = totalPrice;
+            TotalPriceOriginalCurrency = totalPriceOriginalCurrency;
         }
 
-        public string Name { get; }
-        public string DepotNumber { get; }
         public int Amount { get; }
-        public decimal StockPrice { get; }
-        public decimal StockPriceOriginalCurrency { get; }
-        public string Currency { get; }
+        public decimal TotalPrice { get; }
+        public decimal TotalPriceOriginalCurrency { get; }
 
-        public static IPriceGroup FromTransaction(Transaction transaction)
+        public static PriceGroup FromTransaction(Transaction transaction)
         {
-            return new PriceGroup(transaction.Name,
-                                  transaction.DepotNumber,
-                                  transaction.Amount,
-                                  transaction.TotalPrice / transaction.Amount,
-                                  transaction.TotalPriceOriginalCurrency / transaction.Amount,
-                                  transaction.OriginalCurrency);
+            return new PriceGroup(transaction.Amount,
+                                  transaction.TotalPrice,
+                                  transaction.TotalPriceOriginalCurrency);
         }
     }
 }

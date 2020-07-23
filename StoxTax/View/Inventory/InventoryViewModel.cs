@@ -112,8 +112,13 @@ namespace StoxTax.View.Inventory
             var inventory = new List<InventoryItem>();
             foreach(var group in groups)
             {
-                var item = calculator.GetCurrentInventory(group.Key.DepotNumber, group.Key.Name, group);
-                if (item.Amount > 0)
+                if (!group.Any())
+                {
+                    continue;
+                }
+
+                var item = calculator.GetCurrentInventory(group);
+                if (item != null)
                 {
                     inventory.Add(item);
                 }
