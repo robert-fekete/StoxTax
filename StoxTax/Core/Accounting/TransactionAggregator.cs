@@ -19,7 +19,7 @@ namespace StoxTax.Core.Accounting
             }
 
             var sales = new List<SalesItem>();
-            var ordered = transactions.OrderBy(t => t.SettlementDate);
+            var ordered = transactions.OrderBy(t => t.TradingTime);
             foreach (var transaction in ordered)
             {
                 if (transaction.Type == TransactionType.Dividend)
@@ -72,7 +72,7 @@ namespace StoxTax.Core.Accounting
             var value = salesTransaction.TotalPrice - stockPrice * salesTransaction.Amount;
             var salesItem = new SalesItem(salesTransaction.Name,
                                           salesTransaction.DepotNumber,
-                                          salesTransaction.SettlementDate,
+                                          salesTransaction.TradingTime,
                                           value);
             return salesItem;
         }

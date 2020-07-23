@@ -216,7 +216,7 @@ namespace StoxTax.Tests.Core.Accounting
             actual.Amount.Should().Be(500);
         }
 
-        private Transaction CreateTransaction(int amount, decimal price, TransactionType type, DateTime settlementDate)
+        private Transaction CreateTransaction(int amount, decimal price, TransactionType type, DateTime tradingTime)
         {
             var totalPrice = price * amount;
             var totalPriceOriginal = totalPrice / exchangeRate;
@@ -229,8 +229,8 @@ namespace StoxTax.Tests.Core.Accounting
                                    fixture.Create<string>(),
                                    fixture.Create<string>(),
                                    amount,
+                                   tradingTime,
                                    fixture.Create<DateTime>(),
-                                   settlementDate,
                                    price,
                                    exchangeRate,
                                    fixture.Create<decimal>(),

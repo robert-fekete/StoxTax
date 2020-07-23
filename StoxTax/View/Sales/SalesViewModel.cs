@@ -48,7 +48,7 @@ namespace StoxTax.View.Sales
             }
         }
 
-        private SortDescription DefaultSorting => new SortDescription(nameof(SalesItem.SettlementDate), ListSortDirection.Descending);
+        private SortDescription DefaultSorting => new SortDescription(nameof(SalesItem.TradingTime), ListSortDirection.Descending);
 
         private async Task OnLoadedAsync(object arg)
         {

@@ -49,7 +49,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -72,7 +72,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -95,7 +95,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
             
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -119,7 +119,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -145,7 +145,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -170,7 +170,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -196,7 +196,7 @@ namespace StoxTax.Tests.Core.Accounting
             };
             var subjectUnderTest = new SalesCalculator();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.SettlementDate, i.Value));
+            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -219,8 +219,8 @@ namespace StoxTax.Tests.Core.Accounting
                                    fixture.Create<string>(),
                                    fixture.Create<string>(),
                                    amount,
-                                   fixture.Create<DateTime>(),
                                    date,
+                                   fixture.Create<DateTime>(),
                                    price,
                                    fixture.Create<decimal>(),
                                    fixture.Create<decimal>(),

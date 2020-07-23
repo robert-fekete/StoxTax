@@ -90,7 +90,7 @@
                           SelectedItem="{Binding SelectedTransaction}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Date"
-                                            Binding="{Binding SettlementDate, StringFormat='{}{0:M/d/yyyy}'}"
+                                            Binding="{Binding TradingTime, StringFormat='{}{0:M/d/yyyy}'}"
                                             IsReadOnly="True"
                                             Width="100"/>
                         <DataGridTextColumn Header="Name"
