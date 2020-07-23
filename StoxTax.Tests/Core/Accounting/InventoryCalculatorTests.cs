@@ -79,7 +79,7 @@ namespace StoxTax.Tests.Core.Accounting
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
-            actual.Amount.Should().Be(0);
+            actual.Should().BeNull();
         }
 
         [TestMethod]

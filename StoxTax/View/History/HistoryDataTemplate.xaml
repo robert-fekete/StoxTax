@@ -135,9 +135,9 @@
                                         IsReadOnly="True"
                                         Width="80"/>
                         <DataGridTextColumn Header="Price"
-                                        Binding="{Binding StockPrice}"
+                                        Binding="{Binding StockPrice, StringFormat='0.00'}"
                                         IsReadOnly="True"
-                                        Width="70"/>
+                                        Width="80"/>
                         <DataGridTextColumn Header="Total price"
                                         Binding="{Binding TotalPrice}"
                                         IsReadOnly="True"
