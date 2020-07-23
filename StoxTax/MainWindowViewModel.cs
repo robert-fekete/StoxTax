@@ -13,7 +13,7 @@ namespace StoxTax
         public MainWindowViewModel(ImportViewModel importViewModel,
                                    HistoryViewModel historyViewModel,
                                    InventoryViewModel inventoryViewModel,
-                                   SalesViewModel salesViewModel,
+                                   SalesMenuViewModel salesViewModel,
                                    Logger logger)
         {
             MenuItems = new List<MenuItem>()

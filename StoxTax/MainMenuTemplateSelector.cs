@@ -14,7 +14,7 @@ namespace StoxTax
         public DataTemplate? ImportTemplate { get; set; }
         public DataTemplate? HistoryTemplate { get; set; }
         public DataTemplate? InventoryTemplate { get; set; }
-        public DataTemplate? SalesTemplate { get; set; }
+        public DataTemplate? SalesMenuTemplate { get; set; }
         public DataTemplate? LogMessageTemplate { get; set; }
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
@@ -36,9 +36,9 @@ namespace StoxTax
             {
                 return InventoryTemplate;
             }
-            else if (item is SalesViewModel)
+            else if (item is SalesMenuViewModel)
             {
-                return SalesTemplate;
+                return SalesMenuTemplate;
             }
             else if (item is Logger)
             {

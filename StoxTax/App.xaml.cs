@@ -62,7 +62,7 @@ namespace StoxTax
             services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<InventoryCalculator>();
 
-            services.AddSingleton<SalesViewModel>();
+            services.AddSingleton<SalesMenuViewModel>();
             services.AddSingleton<SalesCalculator>();
 
             services.RegisterDatabaseConfig(configuration);
