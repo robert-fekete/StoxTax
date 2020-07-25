@@ -29,7 +29,8 @@ namespace StoxTax.View.Inventory.GetProfit
 
         public ICommand LoadedCommand { get; }
         public int Amount => inventoryItem.Amount;
-        public string StockPriceOriginalCurrency => inventoryItem.StockPrice.DisplayValueOriginalCurrency;
+        public string OriginalCurrency => inventoryItem.StockPrice.Currency;
+        public decimal StockPriceOriginalCurrency => inventoryItem.StockPrice.ValueOriginalCurrency;
         public decimal TotalPrice => (exchangeRate * CurrentStockPrice - inventoryItem.StockPrice.Value) * CurrentAmount;
         public decimal CurrentStockPrice { get; set; }
         public int CurrentAmount

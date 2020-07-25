@@ -1,9 +1,14 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:view="clr-namespace:StoxTax.View"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
+
+    <view:CurrencyConverter x:Key="CurrencyConverter"/>
+    <system:String x:Key="DKK">DKK</system:String>
 
     <Style x:Key="LabelStyle" TargetType="{x:Type Label}" BasedOn="{StaticResource DefaultLabelStyle}">
         <Setter Property="Margin" Value="0, 5"/>
@@ -34,9 +39,15 @@
                         Grid.Row="0">
                 <Label Content="Current price"
                        Style="{StaticResource LabelStyle}"/>
-                
-                <Label Content="{Binding StockPriceOriginalCurrency}"
-                       Style="{StaticResource ValueStyle}"/>
+
+                <Label Style="{StaticResource ValueStyle}">
+                    <Label.Content>
+                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                            <Binding Path="StockPriceOriginalCurrency"/>
+                            <Binding Path="OriginalCurrency"/>
+                        </MultiBinding>
+                    </Label.Content>
+                </Label>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal"
@@ -44,8 +55,14 @@
                 <Label Content="Sell price"
                        Style="{StaticResource LabelStyle}"/>
 
-                <Label Content="{Binding CurrentStockPrice}"
-                       Style="{StaticResource ValueStyle}"/>
+                <Label Style="{StaticResource ValueStyle}">
+                    <Label.Content>
+                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                            <Binding Path="CurrentStockPrice"/>
+                            <Binding Path="OriginalCurrency"/>
+                        </MultiBinding>
+                    </Label.Content>
+                </Label>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal"
@@ -62,8 +79,14 @@
                 <Label Content="Total profit"
                        Style="{StaticResource LabelStyle}"/>
 
-                <Label Content="{Binding TotalPrice}"
-                       Style="{StaticResource ValueStyle}"/>
+                <Label Style="{StaticResource ValueStyle}">
+                    <Label.Content>
+                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                            <Binding Path="TotalPrice"/>
+                            <Binding Source="{StaticResource DKK}"/>
+                        </MultiBinding>
+                    </Label.Content>
+                </Label>
             </StackPanel>
 
             <Slider Grid.Row="4"

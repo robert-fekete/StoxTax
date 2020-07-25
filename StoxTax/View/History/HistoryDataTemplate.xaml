@@ -3,7 +3,9 @@
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
                     xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-                    xmlns:utils="clr-namespace:Common.UserInterface.Utils;assembly=Common.UserInterface">
+                    xmlns:utils="clr-namespace:Common.UserInterface.Utils;assembly=Common.UserInterface"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:view="clr-namespace:StoxTax.View">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
@@ -11,21 +13,23 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
         <ResourceDictionary Source="..\TransactionTemplates\TransactionDataTemplate.xaml"/>
 
-        <ResourceDictionary>
-            <converters:NullToVisibilityConverter x:Key="DetailsVisibility" NullVisibility="Collapsed" NotNullVisibility="Visible"/>
-            <converters:NullToVisibilityConverter x:Key="HistoryVisibility" NullVisibility="Visible" NotNullVisibility="Collapsed"/>
-            <converters:IsNullConverter x:Key="IsDetailsSelected" Inverted="True"/>
-
-            <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
-            <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
-
-            <Style x:Key="SeparatorStyle" TargetType="{x:Type Separator}">
-                <Setter Property="Background" Value="{StaticResource SeparatorColorBrush}"/>
-                <Setter Property="Margin" Value="10, 0"/>
-            </Style>
-        </ResourceDictionary>
-
     </ResourceDictionary.MergedDictionaries>
+    
+    <converters:NullToVisibilityConverter x:Key="DetailsVisibility" NullVisibility="Collapsed" NotNullVisibility="Visible"/>
+    <converters:NullToVisibilityConverter x:Key="HistoryVisibility" NullVisibility="Visible" NotNullVisibility="Collapsed"/>
+    <converters:IsNullConverter x:Key="IsDetailsSelected" Inverted="True"/>
+    <view:CurrencyConverter x:Key="CurrencyConverter"/>
+
+    <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
+    <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
+
+    <Style x:Key="SeparatorStyle" TargetType="{x:Type Separator}">
+        <Setter Property="Background" Value="{StaticResource SeparatorColorBrush}"/>
+        <Setter Property="Margin" Value="10, 0"/>
+    </Style>
+            
+    <system:String x:Key="DKK">DKK</system:String>
+
 
 
     <DataTemplate x:Key="HistoryDataTemplate">
@@ -96,9 +100,9 @@
                       SelectionMode="Single">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Trading time"
-                                        Binding="{Binding TradingTime}"
+                                        Binding="{Binding TradingTime, StringFormat='M/d/yyyy'}"
                                         IsReadOnly="True"
-                                        Width="190"/>
+                                        Width="110"/>
                         <DataGridTextColumn Header="Type"
                                         Binding="{Binding Type}"
                                         IsReadOnly="True"
@@ -115,6 +119,7 @@
                                                 <Label Content="{Binding Name}">
                                                     <Label.Style>
                                                         <Style TargetType="{x:Type Label}" BasedOn="{StaticResource DefaultLabelStyle}">
+                                                            <Setter Property="Margin" Value="0"/>
                                                             <Style.Triggers>
                                                                 <Trigger Property="IsMouseOver" Value="True">
                                                                     <Setter Property="Foreground" Value="{StaticResource HighlightForeground}"/>
@@ -131,21 +136,33 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
                         <DataGridTextColumn Header="Amount"
-                                        Binding="{Binding Amount}"
-                                        IsReadOnly="True"
-                                        Width="80"/>
+                                            Binding="{Binding Amount}"
+                                            IsReadOnly="True"
+                                            Width="80"/>
                         <DataGridTextColumn Header="Price"
-                                        Binding="{Binding StockPrice, StringFormat='0.00'}"
-                                        IsReadOnly="True"
-                                        Width="80"/>
+                                            IsReadOnly="True"
+                                            Width="120">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                    <Binding Path="StockPrice"/>
+                                    <Binding Path="OriginalCurrency"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
                         <DataGridTextColumn Header="Total price"
-                                        Binding="{Binding TotalPrice}"
-                                        IsReadOnly="True"
-                                        Width="100"/>
+                                            IsReadOnly="True"
+                                            Width="140">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                    <Binding Path="TotalPrice"/>
+                                    <Binding Source="{StaticResource DKK}"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
                         <DataGridTextColumn Header="Depot"
-                                        Binding="{Binding DepotNumber}"
-                                        IsReadOnly="True"
-                                        Width="100"/>
+                                            Binding="{Binding DepotNumber}"
+                                            IsReadOnly="True"
+                                            Width="100"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
