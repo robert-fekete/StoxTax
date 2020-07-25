@@ -4,6 +4,7 @@ using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
+using StoxTax.View.Inventory.GetProfit;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,10 +26,12 @@ namespace StoxTax.View.Inventory
 
         public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent,
                                   InventoryCalculator calculator,
+                                  GetProfitConverter getProfitConverter,
                                   ILogger logger)
         {
             this.transactionsComponent = transactionsComponent;
             this.calculator = calculator;
+            GetProfitConverter = getProfitConverter;
             this.logger = logger;
 
             InventoryItems = new CollectionViewSource().View;
@@ -37,6 +40,8 @@ namespace StoxTax.View.Inventory
         }
 
         public ICommand LoadedCommand { get; }
+        public GetProfitConverter GetProfitConverter { get; }
+        
         public ICollectionView InventoryItems { get; private set; }
 
         public bool IsGrouped

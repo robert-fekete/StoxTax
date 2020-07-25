@@ -10,10 +10,12 @@ using StoxTax.Database;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
+using StoxTax.View.Inventory.GetProfit;
 using StoxTax.View.Sales;
 using System;
 using System.Globalization;
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 
 namespace StoxTax
@@ -61,6 +63,10 @@ namespace StoxTax
 
             services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<InventoryCalculator>();
+            services.AddSingleton<GetProfitConverter>();
+            services.AddSingleton<ExchangeRateProvider>();
+            services.AddSingleton<StockPriceProvider>();
+            services.AddSingleton<HttpClient>();
 
             services.AddSingleton<SalesMenuViewModel>();
             services.AddSingleton<SalesCalculator>();

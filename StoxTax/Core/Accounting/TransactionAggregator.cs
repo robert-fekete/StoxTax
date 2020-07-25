@@ -42,11 +42,11 @@ namespace StoxTax.Core.Accounting
             }
 
             var sampleTransaction = transactions.First();
-            var inventoryItem = CalculateInventory(sampleTransaction.Name, sampleTransaction.DepotNumber, sampleTransaction.OriginalCurrency);
+            var inventoryItem = CalculateInventory(sampleTransaction.Name, sampleTransaction.DepotNumber, sampleTransaction.OriginalCurrency, sampleTransaction.Symbol);
             return (inventoryItem, sales);
         }
 
-        private InventoryItem? CalculateInventory(string name, string depotNumber, string currency)
+        private InventoryItem? CalculateInventory(string name, string depotNumber, string currency, string symbol)
         {
             if (!priceGroup.Any())
             {
@@ -60,6 +60,7 @@ namespace StoxTax.Core.Accounting
             var inventoryItem = new InventoryItem(name, 
                                                   depotNumber,
                                                   finalPriceGroup.Amount,
+                                                  symbol,
                                                   new Price(stockPrice,
                                                             stockPriceOriginalCurrency,
                                                             currency));
