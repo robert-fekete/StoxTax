@@ -2,11 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:view="clr-namespace:StoxTax.View"
-                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <converters:BoolToVisibilityConverter x:Key="IsLoadedVisible" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+    <converters:BoolToVisibilityConverter x:Key="IsLoadedHidden" TrueVisibility="Hidden" FalseVisibility="Visible"/>
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
     <system:String x:Key="DKK">DKK</system:String>
 
@@ -22,80 +25,91 @@
     <DataTemplate x:Key="GetProfitDataTemplate">
         <Grid Width="400" 
               Height="auto">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="Loaded" >
-                    <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="60"/>
-            </Grid.RowDefinitions>
+            <Grid Height="auto"
+                  HorizontalAlignment="Stretch"
+                  Visibility="{Binding IsLoaded, Converter={StaticResource IsLoadedVisible}}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Loaded" >
+                        <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="60"/>
+                </Grid.RowDefinitions>
 
-            <StackPanel Orientation="Horizontal"
-                        Grid.Row="0">
-                <Label Content="Current price"
-                       Style="{StaticResource LabelStyle}"/>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Row="0">
+                    <Label Content="Current price"
+                           Style="{StaticResource LabelStyle}"/>
 
-                <Label Style="{StaticResource ValueStyle}">
-                    <Label.Content>
-                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                            <Binding Path="StockPriceOriginalCurrency"/>
-                            <Binding Path="OriginalCurrency"/>
-                        </MultiBinding>
-                    </Label.Content>
-                </Label>
-            </StackPanel>
+                    <Label Style="{StaticResource ValueStyle}">
+                        <Label.Content>
+                            <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                <Binding Path="StockPriceOriginalCurrency"/>
+                                <Binding Path="OriginalCurrency"/>
+                            </MultiBinding>
+                        </Label.Content>
+                    </Label>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal"
-                        Grid.Row="1">
-                <Label Content="Sell price"
-                       Style="{StaticResource LabelStyle}"/>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Row="1">
+                    <Label Content="Sell price"
+                           Style="{StaticResource LabelStyle}"/>
 
-                <Label Style="{StaticResource ValueStyle}">
-                    <Label.Content>
-                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                            <Binding Path="CurrentStockPrice"/>
-                            <Binding Path="OriginalCurrency"/>
-                        </MultiBinding>
-                    </Label.Content>
-                </Label>
-            </StackPanel>
+                    <Label Style="{StaticResource ValueStyle}">
+                        <Label.Content>
+                            <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                <Binding Path="CurrentStockPrice"/>
+                                <Binding Path="OriginalCurrency"/>
+                            </MultiBinding>
+                        </Label.Content>
+                    </Label>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal"
-                        Grid.Row="2">
-                <Label Content="Amount"
-                       Style="{StaticResource LabelStyle}"/>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Row="2">
+                    <Label Content="Amount"
+                           Style="{StaticResource LabelStyle}"/>
 
-                <Label Content="{Binding CurrentAmount}"
-                       Style="{StaticResource ValueStyle}"/>
-            </StackPanel>
+                    <Label Content="{Binding CurrentAmount}"
+                           Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal"
-                        Grid.Row="3">
-                <Label Content="Total profit"
-                       Style="{StaticResource LabelStyle}"/>
+                <StackPanel Orientation="Horizontal"
+                            Grid.Row="3">
+                    <Label Content="Total profit"
+                           Style="{StaticResource LabelStyle}"/>
 
-                <Label Style="{StaticResource ValueStyle}">
-                    <Label.Content>
-                        <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                            <Binding Path="TotalPrice"/>
-                            <Binding Source="{StaticResource DKK}"/>
-                        </MultiBinding>
-                    </Label.Content>
-                </Label>
-            </StackPanel>
+                    <Label Style="{StaticResource ValueStyle}">
+                        <Label.Content>
+                            <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                <Binding Path="TotalPrice"/>
+                                <Binding Source="{StaticResource DKK}"/>
+                            </MultiBinding>
+                        </Label.Content>
+                    </Label>
+                </StackPanel>
 
-            <Slider Grid.Row="4"
-                    Minimum="0"
-                    Maximum="{Binding Amount}"
-                    TickFrequency="1"
-                    Value="{Binding CurrentAmount}"
-                    TickPlacement="BottomRight"
-                    AutoToolTipPlacement="BottomRight"/>
+                <Slider Grid.Row="4"
+                        Minimum="0"
+                        Maximum="{Binding Amount}"
+                        TickFrequency="1"
+                        Value="{Binding CurrentAmount}"
+                        TickPlacement="BottomRight"
+                        AutoToolTipPlacement="BottomRight"/>
+            </Grid>
+            <Grid Visibility="{Binding IsLoaded, Converter={StaticResource IsLoadedHidden}}">
+                <Label Content="Loading..."
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Style="{StaticResource DefaultLabelStyle}"
+                       FontSize="25"/>
+            </Grid>
         </Grid>
     </DataTemplate>
 </ResourceDictionary>

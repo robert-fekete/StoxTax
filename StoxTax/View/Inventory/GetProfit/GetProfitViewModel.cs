@@ -33,6 +33,8 @@ namespace StoxTax.View.Inventory.GetProfit
         public decimal StockPriceOriginalCurrency => inventoryItem.StockPrice.ValueOriginalCurrency;
         public decimal TotalPrice => (exchangeRate * CurrentStockPrice - inventoryItem.StockPrice.Value) * CurrentAmount;
         public decimal CurrentStockPrice { get; set; }
+        public bool IsLoaded { get; set; }
+
         public int CurrentAmount
         {
             get => currentAmount;
@@ -46,9 +48,18 @@ namespace StoxTax.View.Inventory.GetProfit
 
         private async Task OnLoadedAsync(object arg)
         {
+            CurrentAmount = 0;
+            if (IsLoaded)
+            {
+                return;
+            }
+
             exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency);
             CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentStockPrice)));
+
+            IsLoaded = true;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoaded)));
         }
     }
 }
