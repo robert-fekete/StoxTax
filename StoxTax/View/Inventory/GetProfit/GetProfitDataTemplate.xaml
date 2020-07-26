@@ -8,8 +8,9 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <converters:BoolToVisibilityConverter x:Key="IsLoadedVisible" TrueVisibility="Visible" FalseVisibility="Hidden"/>
-    <converters:BoolToVisibilityConverter x:Key="IsLoadedHidden" TrueVisibility="Hidden" FalseVisibility="Visible"/>
+    <converters:BoolToVisibilityConverter x:Key="IsLoadedVisibleConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+    <converters:BoolToVisibilityConverter x:Key="IsLoadingVisibleConverter" TrueVisibility="Visible" FalseVisibility="Collapsed"/>
+    <converters:NullToVisibilityConverter x:Key="ErrorMessageConverter" NotNullVisibility="Visible" NullVisibility="Collapsed"/>
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
     <system:String x:Key="DKK">DKK</system:String>
 
@@ -27,7 +28,7 @@
               Height="auto">
             <Grid Height="auto"
                   HorizontalAlignment="Stretch"
-                  Visibility="{Binding IsLoaded, Converter={StaticResource IsLoadedVisible}}">
+                  Visibility="{Binding IsLoaded, Converter={StaticResource IsLoadedVisibleConverter}}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Loaded" >
                         <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
@@ -103,12 +104,27 @@
                         TickPlacement="BottomRight"
                         AutoToolTipPlacement="BottomRight"/>
             </Grid>
-            <Grid Visibility="{Binding IsLoaded, Converter={StaticResource IsLoadedHidden}}">
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource IsLoadingVisibleConverter}}">
                 <Label Content="Loading..."
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Style="{StaticResource DefaultLabelStyle}"
                        FontSize="25"/>
+            </Grid>
+            <Grid Visibility="{Binding ErrorMessage, Converter={StaticResource ErrorMessageConverter}}">
+                <Label Content="{Binding ErrorMessage}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Style="{StaticResource DefaultLabelStyle}"
+                       FontSize="20">
+                    <Label.Template>
+                        <ControlTemplate>
+                            <TextBlock Text="{Binding ErrorMessage}" 
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </ControlTemplate>
+                    </Label.Template>
+                </Label>
             </Grid>
         </Grid>
     </DataTemplate>

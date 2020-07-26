@@ -1,4 +1,5 @@
 ﻿using Common.UserInterface.Utils;
+using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows;
@@ -33,7 +34,10 @@ namespace StoxTax.View.Inventory.GetProfit
         public decimal StockPriceOriginalCurrency => inventoryItem.StockPrice.ValueOriginalCurrency;
         public decimal TotalPrice => (exchangeRate * CurrentStockPrice - inventoryItem.StockPrice.Value) * CurrentAmount;
         public decimal CurrentStockPrice { get; set; }
+
         public bool IsLoaded { get; set; }
+        public string? ErrorMessage { get; set; } = null;
+        public bool IsLoading => !IsLoaded && ErrorMessage == null;
 
         public int CurrentAmount
         {
@@ -49,17 +53,27 @@ namespace StoxTax.View.Inventory.GetProfit
         private async Task OnLoadedAsync(object arg)
         {
             CurrentAmount = 0;
-            if (IsLoaded)
+            if (!IsLoading)
             {
                 return;
             }
 
-            exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency);
-            CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol);
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentStockPrice)));
+            try
+            {
+                exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency);
+                CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol, inventoryItem.StockExchange);
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentStockPrice)));
 
-            IsLoaded = true;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoaded)));
+                IsLoaded = true;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoaded)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
+            }
+            catch(NotSupportedException ex)
+            {
+                ErrorMessage = ex.Message;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ErrorMessage)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
+            }
         }
     }
 }
