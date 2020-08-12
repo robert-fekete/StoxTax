@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <AssemblyName>StoxTax.NotificationService</AssemblyName>
+    <RootNamespace>StoxTax.NotificationService</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.24.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj" />
+    <ProjectReference Include="..\Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj" />
+  </ItemGroup>
+
+</Project>

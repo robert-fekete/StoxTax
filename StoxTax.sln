@@ -11,6 +11,12 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StoxTax.Tests", "StoxTax.Te
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.Database", "Submodules\common.database\Common.Database.csproj", "{33C5F474-1B0B-434F-BF28-751A7AD2D6CF}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Runner", "Runner\Runner.csproj", "{69AF0178-81B6-459D-AFDF-2B2815846A52}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StoxTax.NotificationService", "StoxTax.NotificationService\StoxTax.NotificationService.csproj", "{0D8DE929-6626-46C0-9B0E-682DB7CC7529}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoxTax.AlarmsApi", "StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj", "{62D1D2B5-E6F9-4C79-8AEC-90620E946468}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +39,18 @@ Global
 		{33C5F474-1B0B-434F-BF28-751A7AD2D6CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{33C5F474-1B0B-434F-BF28-751A7AD2D6CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{33C5F474-1B0B-434F-BF28-751A7AD2D6CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69AF0178-81B6-459D-AFDF-2B2815846A52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69AF0178-81B6-459D-AFDF-2B2815846A52}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69AF0178-81B6-459D-AFDF-2B2815846A52}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69AF0178-81B6-459D-AFDF-2B2815846A52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0D8DE929-6626-46C0-9B0E-682DB7CC7529}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D8DE929-6626-46C0-9B0E-682DB7CC7529}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D8DE929-6626-46C0-9B0E-682DB7CC7529}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D8DE929-6626-46C0-9B0E-682DB7CC7529}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62D1D2B5-E6F9-4C79-8AEC-90620E946468}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62D1D2B5-E6F9-4C79-8AEC-90620E946468}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62D1D2B5-E6F9-4C79-8AEC-90620E946468}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62D1D2B5-E6F9-4C79-8AEC-90620E946468}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option csharp_namespace = "StoxTax.AlarmsApi";
+
+package alarms_api;
+
+service AlarmsApi {
+  rpc AddAlarm (AddAlarmRequest) returns (AddAlarmResult);
+  rpc DeleteAlarm (DeleteAlarmRequest) returns (DeleteAlarmResult);
+  rpc ReadAlarms (ReadAlarmsRequest) returns (stream ReadAlarmsResponse);
+}
+
+message AddAlarmRequest {
+    string symbol = 1;
+    string thresholdSerialized = 2;
+}
+
+message AddAlarmResult {
+
+}
+
+message DeleteAlarmRequest{
+    int64 id = 1;
+}
+
+message DeleteAlarmResult{
+
+}
+
+message ReadAlarmsRequest{
+
+}
+
+message ReadAlarmsResponse{
+    int64 id = 1;
+    string symbol = 2;
+    string thresholdSerialized = 3;
+}

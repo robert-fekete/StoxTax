@@ -1,0 +1,35 @@
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using StoxTax.AlarmsApi;
+using StoxTax.AlarmsApi.Client;
+using System;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Runner
+{
+    class Program
+    {
+        static async Task Main(string[] args)
+        {
+            await Task.Delay(500);
+            var builder = new ConfigurationBuilder()
+                             .SetBasePath(Directory.GetCurrentDirectory())
+                             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+
+            var configuration = builder.Build();
+
+            var serviceCollection = new ServiceCollection();
+            serviceCollection.RegisterNotificationServiceClient(configuration);
+
+            var serviceProvider = serviceCollection.BuildServiceProvider();
+            var client = serviceProvider.GetRequiredService<AlarmsApiClient>();
+
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromMinutes(10)))
+            {
+                await client.AddAlarmAsync(new Alarm("MSFT", 12.3456789M), tokenSource.Token);
+            }
+        }
+    }
+}

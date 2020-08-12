@@ -1,0 +1,12 @@
+﻿{
+  "profiles": {
+    "StoxTax.NotificationService.Server": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:29940",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
