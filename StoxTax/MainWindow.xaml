@@ -24,6 +24,7 @@
                 <ResourceDictionary Source="View/History/HistoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Inventory/InventoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Sales/SalesMenuDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/Alarms/AlarmsDataTemplate.xaml"/>
                 <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
             </ResourceDictionary.MergedDictionaries>
 
@@ -32,6 +33,7 @@
                                             HistoryTemplate="{StaticResource HistoryDataTemplate}"
                                             InventoryTemplate="{StaticResource InventoryDataTemplate}"
                                             SalesMenuTemplate="{StaticResource SalesMenuDataTemplate}"
+                                            AlarmsTemplate="{StaticResource AlarmsDataTemplate}"
                                             LogMessageTemplate="{StaticResource LogViewDataTemplate}"/>
         </ResourceDictionary>
     </Window.Resources>

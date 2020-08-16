@@ -1,4 +1,5 @@
 ﻿using Common.UserInterface.Log;
+using StoxTax.View.Alarms;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
@@ -15,6 +16,7 @@ namespace StoxTax
         public DataTemplate? HistoryTemplate { get; set; }
         public DataTemplate? InventoryTemplate { get; set; }
         public DataTemplate? SalesMenuTemplate { get; set; }
+        public DataTemplate? AlarmsTemplate { get; set; }
         public DataTemplate? LogMessageTemplate { get; set; }
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
@@ -39,6 +41,10 @@ namespace StoxTax
             else if (item is SalesMenuViewModel)
             {
                 return SalesMenuTemplate;
+            }
+            else if (item is AlarmsViewModel)
+            {
+                return AlarmsTemplate;
             }
             else if (item is Logger)
             {

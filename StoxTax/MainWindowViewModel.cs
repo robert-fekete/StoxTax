@@ -1,5 +1,6 @@
 ﻿using Common.UserInterface.Log;
 using Common.UserInterface.Menus;
+using StoxTax.View.Alarms;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
@@ -14,6 +15,7 @@ namespace StoxTax
                                    HistoryViewModel historyViewModel,
                                    InventoryViewModel inventoryViewModel,
                                    SalesMenuViewModel salesViewModel,
+                                   AlarmsViewModel alarmsViewModel,
                                    Logger logger)
         {
             MenuItems = new List<MenuItem>()
@@ -23,6 +25,7 @@ namespace StoxTax
                 new MenuItem("History", historyViewModel),
                 new MenuItem("Inventory", inventoryViewModel),
                 new MenuItem("Sales", salesViewModel),
+                new MenuItem("Alarms", alarmsViewModel),
                 new MenuItem("Log messages", logger),
             };
 
