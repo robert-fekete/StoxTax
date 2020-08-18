@@ -1,0 +1,83 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:StoxTax.View.Alarms"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+
+    <ObjectDataProvider x:Key="AlarmRanges" 
+                        MethodName="GetValues" 
+                        ObjectType="{x:Type system:Enum}">
+        <ObjectDataProvider.MethodParameters>
+            <x:Type TypeName="local:AlarmRange"></x:Type>
+        </ObjectDataProvider.MethodParameters>
+    </ObjectDataProvider>
+
+    <DataTemplate x:Key="AddAlarmDataTemplate">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <Label Content="Name"
+                   Grid.Row="0"
+                   Grid.Column="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <TextBox Text="{Binding Name}"
+                     Grid.Row="0"
+                     Grid.Column="1"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="Symbol"
+                   Grid.Row="1"
+                   Grid.Column="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <TextBox Text="{Binding Symbol}"
+                     Grid.Row="1"
+                     Grid.Column="1"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="Threshold"
+                   Grid.Row="2"
+                   Grid.Column="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <TextBox Text="{Binding Threshold}"
+                     Grid.Row="2"
+                     Grid.Column="1"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="Currency"
+                   Grid.Row="3"
+                   Grid.Column="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <TextBox Text="{Binding Currency}"
+                     Grid.Row="3"
+                     Grid.Column="1"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="Range"
+                   Grid.Row="4"
+                   Grid.Column="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <ComboBox Grid.Row="4"
+                      Grid.Column="1"
+                      SelectedItem="{Binding Range}"
+                      ItemsSource="{Binding Source={StaticResource AlarmRanges}}"
+                      Style="{StaticResource DefaultComboBoxStyle}">
+            </ComboBox>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

@@ -11,6 +11,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ToggleButtonStyles.xaml"/>
         <ResourceDictionary Source="GetProfit/GetProfitDataTemplate.xaml"/>
+        <ResourceDictionary Source="../Alarms/AddAlarmDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
@@ -129,6 +130,30 @@
                                         <Button.Template>
                                             <ControlTemplate>
                                                 <Label Content="Fetch!"
+                                                       Style="{StaticResource ButtonLabelStyle}">
+                                                </Label>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Alarm"
+                                                IsReadOnly="True"
+                                                Width="85">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button>
+                                        <Button.Command>
+                                            <dialogs:ModalWindowCommand Title="Add alarm"
+                                                                        Content="{Binding Alarm}"
+                                                                        ContentTemplate="{StaticResource AddAlarmDataTemplate}"
+                                                    Command="{Binding AddAlarmCommand}"
+                                                    ButtonType="OkCancelButtons"/>
+                                        </Button.Command>
+                                        <Button.Template>
+                                            <ControlTemplate>
+                                                <Label Content="Add!"
                                                        Style="{StaticResource ButtonLabelStyle}">
                                                 </Label>
                                             </ControlTemplate>

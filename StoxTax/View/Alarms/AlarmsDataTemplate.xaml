@@ -3,13 +3,15 @@
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:utils="clr-namespace:Common.UserInterface.Utils;assembly=Common.UserInterface"
-                    xmlns:view="clr-namespace:StoxTax.View">
+                    xmlns:view="clr-namespace:StoxTax.View"
+                    xmlns:dialogs="clr-namespace:Common.UserInterface.ModalWindows;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+        <ResourceDictionary Source="AddAlarmDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
@@ -25,10 +27,31 @@
             </i:Interaction.Triggers>
 
             <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button Content="Add Alarm..."
+                        Grid.Row="0"
+                        Width="100"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource DefaultButtonStyle}">
+                    <Button.Command>
+                        <dialogs:ModalWindowCommand Title="Add alarm"
+                                                    Content="{Binding NewAlarm}"
+                                                    ContentTemplate="{StaticResource AddAlarmDataTemplate}"
+                                                    Command="{Binding AddAlarmCommand}"
+                                                    ButtonType="OkCancelButtons"/>
+                    </Button.Command>
+                </Button>
+
+
                 <DataGrid ItemsSource="{Binding Alarms}"
-                      CanUserAddRows="False"
-                      Style="{StaticResource DefaultTableStyle}"
-                      SelectionMode="Single">
+                          Grid.Row="1"
+                          CanUserAddRows="False"
+                          Style="{StaticResource DefaultTableStyle}"
+                          SelectionMode="Single">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Name"
                                             Binding="{Binding Name}"

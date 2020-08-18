@@ -4,7 +4,6 @@ using Common.UserInterface.Utils;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Data;
@@ -17,22 +16,27 @@ namespace StoxTax.View.Alarms
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly AlarmsClient client;
+        private readonly AddAlarmViewModel addAlarmViewModel;
         private readonly ILogger logger;
 
-        public AlarmsViewModel(AlarmsClient client, ILogger logger)
+        public AlarmsViewModel(AlarmsClient client, AddAlarmViewModel addAlarmViewModel, ILogger logger)
         {
             this.client = client;
+            this.addAlarmViewModel = addAlarmViewModel;
             this.logger = logger;
 
             Alarms = new CollectionViewSource().View;
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
+            AddAlarmCommand = new CustomCommand(AddAlarmAsync, logger);
             DeleteAlarmCommand = new CustomCommand(DeleteAlarmAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
+        public ICommand AddAlarmCommand { get; }
         public ICommand DeleteAlarmCommand { get; }
         public ICollectionView Alarms { get; private set; }
+        public Alarm NewAlarm => new Alarm();
         
         private async Task OnLoadAsync(object arg)
         {
@@ -82,9 +86,22 @@ namespace StoxTax.View.Alarms
             using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
                 await client.DeleteAlarmAsync(alarm.ID, tokenSource.Token);
-                // TODO Maybe remove from "Alarms"?
+                // TODO Maybe remove item from "Alarms" property?
                 Alarms.Refresh();
             }
+        }
+
+        private async Task AddAlarmAsync(object arg)
+        {
+            if (!(arg is Alarm alarm))
+            {
+                return;
+            }
+
+            await addAlarmViewModel.AddAlarmAsync(alarm);
+
+            // TODO Maybe add item to"Alarms" property?
+            Alarms.Refresh();
         }
     }
 }

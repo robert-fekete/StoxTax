@@ -73,6 +73,7 @@ namespace StoxTax
             services.AddSingleton<SalesCalculator>();
 
             services.AddSingleton<AlarmsViewModel>();
+            services.AddSingleton<AddAlarmViewModel>();
             services.AddSingleton<AlarmsClient>();
 
             services.RegisterDatabaseConfig(configuration);

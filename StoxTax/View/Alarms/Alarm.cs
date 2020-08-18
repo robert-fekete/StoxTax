@@ -7,10 +7,10 @@ namespace StoxTax.View.Alarms
     class Alarm
     {
         public long ID { get; set; }
-        public string Name { get; internal set; }
-        public string Symbol { get; internal set; }
-        public decimal Threshold { get; internal set; }
-        public AlarmRange Range { get; internal set; }
-        public string Currency { get; internal set; }
+        public string Name { get; set; }
+        public string Symbol { get; set; }
+        public decimal Threshold { get; set; }
+        public AlarmRange Range { get; set; }
+        public string Currency { get; set; }
     }
 }
