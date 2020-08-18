@@ -83,11 +83,11 @@
                           SelectedItem="{Binding SelectedTransaction}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Name"
-                                            Binding="{Binding Name}"
+                                            Binding="{Binding Data.Name}"
                                             IsReadOnly="True"
                                             Width="250"/>
                         <DataGridTextColumn Header="Amount"
-                                            Binding="{Binding Amount}"
+                                            Binding="{Binding Data.Amount}"
                                             IsReadOnly="True"
                                             Width="100"/>
                         <DataGridTextColumn Header="Price"
@@ -95,7 +95,7 @@
                                             Width="120">
                             <DataGridTextColumn.Binding>
                                 <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                                    <Binding Path="StockPrice.Value"/>
+                                    <Binding Path="Data.StockPrice.Value"/>
                                     <Binding Source="{StaticResource DKK}"/>
                                 </MultiBinding>
                             </DataGridTextColumn.Binding>
@@ -106,13 +106,13 @@
 
                             <DataGridTextColumn.Binding>
                                 <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                                    <Binding Path="StockPrice.ValueOriginalCurrency"/>
-                                    <Binding Path="StockPrice.Currency"/>
+                                    <Binding Path="Data.StockPrice.ValueOriginalCurrency"/>
+                                    <Binding Path="Data.StockPrice.Currency"/>
                                 </MultiBinding>
                             </DataGridTextColumn.Binding>
                         </DataGridTextColumn>
                         <DataGridTextColumn Header="Depot"
-                                            Binding="{Binding DepotNumber}"
+                                            Binding="{Binding Data.DepotNumber}"
                                             IsReadOnly="True"
                                             Width="100"/>
                         <DataGridTemplateColumn Header="Current profit"
@@ -120,13 +120,11 @@
                                                 Width="120">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button CommandParameter="{Binding}">
+                                    <Button>
                                         <Button.Command>
-                                            <dialogs:ModalWindowCommand Title="{Binding Name}"
-                                                                        Converter="{Binding DataContext.GetProfitConverter, 
-                                                                                    RelativeSource={RelativeSource Mode=FindAncestor, 
-                                                                                                                   AncestorType={x:Type DataGrid}}}"
-                                                                        DataTemplate="{StaticResource GetProfitDataTemplate}"/>
+                                            <dialogs:ModalWindowCommand Title="{Binding Data.Name}"
+                                                                        Content="{Binding GetProfitViewModel}"
+                                                                        ContentTemplate="{StaticResource GetProfitDataTemplate}"/>
                                         </Button.Command>
                                         <Button.Template>
                                             <ControlTemplate>

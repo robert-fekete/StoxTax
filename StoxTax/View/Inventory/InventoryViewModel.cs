@@ -22,16 +22,17 @@ namespace StoxTax.View.Inventory
 
         private readonly IDatabaseComponent<Transaction> transactionsComponent;
         private readonly InventoryCalculator calculator;
+        private readonly InventoryItemViewModelFactory factory;
         private readonly ILogger logger;
 
         public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent,
                                   InventoryCalculator calculator,
-                                  GetProfitConverter getProfitConverter,
+                                  InventoryItemViewModelFactory factory,
                                   ILogger logger)
         {
             this.transactionsComponent = transactionsComponent;
             this.calculator = calculator;
-            GetProfitConverter = getProfitConverter;
+            this.factory = factory;
             this.logger = logger;
 
             InventoryItems = new CollectionViewSource().View;
@@ -40,8 +41,6 @@ namespace StoxTax.View.Inventory
         }
 
         public ICommand LoadedCommand { get; }
-        public GetProfitConverter GetProfitConverter { get; }
-        
         public ICollectionView InventoryItems { get; private set; }
 
         public bool IsGrouped
@@ -52,7 +51,7 @@ namespace StoxTax.View.Inventory
             }
         }
 
-        private SortDescription DefaultSorting => new SortDescription(nameof(InventoryItem.Name), ListSortDirection.Ascending);
+        private SortDescription DefaultSorting => new SortDescription("Data.Name", ListSortDirection.Ascending);
 
         private async Task OnLoadedAsync(object arg)
         {
@@ -109,12 +108,12 @@ namespace StoxTax.View.Inventory
             }
         }
 
-        private IReadOnlyCollection<InventoryItem> CalculateInventory(IReadOnlyCollection<Transaction> transactions)
+        private IReadOnlyCollection<InventoryItemViewModel> CalculateInventory(IReadOnlyCollection<Transaction> transactions)
         {
             var groups = transactions.Where(t => t.Type != TransactionType.Dividend)
                                      .GroupBy(t => (t.DepotNumber, t.Name));
 
-            var inventory = new List<InventoryItem>();
+            var inventory = new List<InventoryItemViewModel>();
             foreach(var group in groups)
             {
                 if (!group.Any())
@@ -125,7 +124,7 @@ namespace StoxTax.View.Inventory
                 var item = calculator.GetCurrentInventory(group);
                 if (item != null)
                 {
-                    inventory.Add(item);
+                    inventory.Add(factory.Create(item));
                 }
             }
 

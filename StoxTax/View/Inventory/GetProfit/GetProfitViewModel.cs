@@ -1,4 +1,5 @@
 ﻿using Common.UserInterface.Utils;
+using StoxTax.Core.Accounting;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;

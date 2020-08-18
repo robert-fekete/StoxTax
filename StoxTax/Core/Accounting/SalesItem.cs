@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace StoxTax.View.Sales
+namespace StoxTax.Core.Accounting
 {
     class SalesItem
     {

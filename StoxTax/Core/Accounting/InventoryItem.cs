@@ -1,7 +1,7 @@
 ﻿using StoxTax.Core;
 using System;
 
-namespace StoxTax.View.Inventory
+namespace StoxTax.Core.Accounting
 {
     class InventoryItem
     {
