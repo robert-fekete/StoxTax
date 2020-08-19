@@ -36,7 +36,7 @@ namespace StoxTax.View.Alarms
         public ICommand AddAlarmCommand { get; }
         public ICommand DeleteAlarmCommand { get; }
         public ICollectionView Alarms { get; private set; }
-        public Alarm NewAlarm => new Alarm();
+        public AlarmViewModel NewAlarm => new AlarmViewModel();
         
         private async Task OnLoadAsync(object arg)
         {
@@ -93,7 +93,7 @@ namespace StoxTax.View.Alarms
 
         private async Task AddAlarmAsync(object arg)
         {
-            if (!(arg is Alarm alarm))
+            if (!(arg is AlarmViewModel alarm))
             {
                 return;
             }

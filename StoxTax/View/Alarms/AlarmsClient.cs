@@ -48,11 +48,19 @@ namespace StoxTax.View.Alarms
             return Task.CompletedTask;
         }
 
-        internal Task AddAlarmAsync(Alarm alarm, CancellationToken token)
+        internal Task AddAlarmAsync(string name, string symbol, decimal threshold, string currency, AlarmRange range, CancellationToken token)
         {
             var maxId = alarms.Max(a => a.ID);
 
-            alarm.ID = maxId++;
+            var alarm = new Alarm()
+            {
+                ID = maxId + 1,
+                Name = name,
+                Symbol = symbol,
+                Threshold = threshold,
+                Currency = currency,
+                Range = range
+            };
             alarms.Add(alarm);
 
             return Task.CompletedTask;

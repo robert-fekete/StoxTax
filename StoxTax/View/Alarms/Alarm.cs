@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace StoxTax.View.Alarms
+﻿namespace StoxTax.View.Alarms
 {
     class Alarm
     {

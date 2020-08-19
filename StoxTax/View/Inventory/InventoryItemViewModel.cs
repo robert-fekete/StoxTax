@@ -30,7 +30,7 @@ namespace StoxTax.View.Inventory
         public InventoryItem Data { get; }
         public ICommand AddAlarmCommand { get; }
         public GetProfitViewModel GetProfitViewModel => new GetProfitViewModel(exchangeRateProvider, stockPriceProvider, Data);
-        public Alarm Alarm => new Alarm()
+        public AlarmViewModel Alarm => new AlarmViewModel()
         {
             Currency = Data.StockPrice.Currency,
             Name = Data.Name,
@@ -39,7 +39,7 @@ namespace StoxTax.View.Inventory
 
         private async Task AddAlarmAsync(object arg)
         {
-            if (!(arg is Alarm alarm))
+            if (!(arg is AlarmViewModel alarm))
             {
                 return;
             }
