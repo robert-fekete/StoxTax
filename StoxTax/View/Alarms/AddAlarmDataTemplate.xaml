@@ -36,7 +36,7 @@
                    Grid.Row="0"
                    Grid.Column="0"
                    Style="{StaticResource DefaultLabelStyle}"/>
-            <TextBox Text="{Binding Name}"
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                      Grid.Row="0"
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>
@@ -45,7 +45,7 @@
                    Grid.Row="1"
                    Grid.Column="0"
                    Style="{StaticResource DefaultLabelStyle}"/>
-            <TextBox Text="{Binding Symbol}"
+            <TextBox Text="{Binding Symbol, UpdateSourceTrigger=PropertyChanged}"
                      Grid.Row="1"
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>
@@ -54,7 +54,7 @@
                    Grid.Row="2"
                    Grid.Column="0"
                    Style="{StaticResource DefaultLabelStyle}"/>
-            <TextBox Text="{Binding Threshold}"
+            <TextBox Text="{Binding Threshold, UpdateSourceTrigger=PropertyChanged}"
                      Grid.Row="2"
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>
@@ -63,7 +63,7 @@
                    Grid.Row="3"
                    Grid.Column="0"
                    Style="{StaticResource DefaultLabelStyle}"/>
-            <TextBox Text="{Binding Currency}"
+            <TextBox Text="{Binding Currency, UpdateSourceTrigger=PropertyChanged}"
                      Grid.Row="3"
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>
@@ -74,7 +74,7 @@
                    Style="{StaticResource DefaultLabelStyle}"/>
             <ComboBox Grid.Row="4"
                       Grid.Column="1"
-                      SelectedItem="{Binding Range}"
+                      SelectedItem="{Binding Range, UpdateSourceTrigger=PropertyChanged}"
                       ItemsSource="{Binding Source={StaticResource AlarmRanges}}"
                       Style="{StaticResource DefaultComboBoxStyle}">
             </ComboBox>
