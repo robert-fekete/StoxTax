@@ -41,7 +41,8 @@
                         <dialogs:ModalWindowCommand Title="Add alarm"
                                                     Content="{Binding NewAlarm}"
                                                     ContentTemplate="{StaticResource AddAlarmDataTemplate}"
-                                                    Command="{Binding AddAlarmCommand}"
+                                                    OkCommand="{Binding AddAlarmSuccessCommand}"
+                                                    CancelCommand="{Binding AddAlarmFailureCommand}"
                                                     ButtonType="OkCancelButtons"/>
                     </Button.Command>
                 </Button>

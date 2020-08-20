@@ -28,12 +28,14 @@ namespace StoxTax.View.Alarms
             Alarms = new CollectionViewSource().View;
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
-            AddAlarmCommand = new CustomCommand(AddAlarmAsync, logger);
+            AddAlarmSuccessCommand = new CustomCommand(AddAlarmSuccessAsync, logger);
+            AddAlarmFailureCommand = new CustomCommand(AddAlarmFailureAsync, logger);
             DeleteAlarmCommand = new CustomCommand(DeleteAlarmAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
-        public ICommand AddAlarmCommand { get; }
+        public ICommand AddAlarmSuccessCommand { get; }
+        public ICommand AddAlarmFailureCommand { get; }
         public ICommand DeleteAlarmCommand { get; }
         public ICollectionView Alarms { get; private set; }
         public AlarmViewModel NewAlarm => new AlarmViewModel();
@@ -91,7 +93,7 @@ namespace StoxTax.View.Alarms
             }
         }
 
-        private async Task AddAlarmAsync(object arg)
+        private async Task AddAlarmSuccessAsync(object arg)
         {
             if (!(arg is AlarmViewModel alarm))
             {
@@ -102,6 +104,18 @@ namespace StoxTax.View.Alarms
 
             // TODO Maybe add item to"Alarms" property?
             Alarms.Refresh();
+            ResetAlarm();
+        }
+
+        private Task AddAlarmFailureAsync(object arg)
+        {
+            ResetAlarm();
+            return Task.CompletedTask;
+        }
+
+        private void ResetAlarm()
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Alarm)));
         }
     }
 }

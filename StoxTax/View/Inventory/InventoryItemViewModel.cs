@@ -3,13 +3,16 @@ using Common.UserInterface.Utils;
 using StoxTax.Core.Accounting;
 using StoxTax.View.Alarms;
 using StoxTax.View.Inventory.GetProfit;
+using System.ComponentModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace StoxTax.View.Inventory
 {
-    class InventoryItemViewModel
+    class InventoryItemViewModel : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         private readonly StockPriceProvider stockPriceProvider;
         private readonly ExchangeRateProvider exchangeRateProvider;
         private readonly AddAlarmViewModel addAlarmViewModel;
@@ -24,20 +27,22 @@ namespace StoxTax.View.Inventory
             this.stockPriceProvider = stockPriceProvider;
             this.exchangeRateProvider = exchangeRateProvider;
             this.addAlarmViewModel = addAlarmViewModel;
-            AddAlarmCommand = new CustomCommand(AddAlarmAsync, logger);
+            AddAlarmSuccessCommand = new CustomCommand(AddAlarmSuccessAsync, logger);
+            AddAlarmFailureCommand = new CustomCommand(AddAlarmFailureAsync, logger);
         }
 
         public InventoryItem Data { get; }
-        public ICommand AddAlarmCommand { get; }
+        public ICommand AddAlarmSuccessCommand { get; }
+        public ICommand AddAlarmFailureCommand { get; }
         public GetProfitViewModel GetProfitViewModel => new GetProfitViewModel(exchangeRateProvider, stockPriceProvider, Data);
         public AlarmViewModel Alarm => new AlarmViewModel()
-        {
-            Currency = Data.StockPrice.Currency,
-            Name = Data.Name,
-            Symbol = Data.Symbol
-        };
+            {
+                Currency = Data.StockPrice.Currency,
+                Name = Data.Name,
+                Symbol = Data.Symbol
+            };
 
-        private async Task AddAlarmAsync(object arg)
+        private async Task AddAlarmSuccessAsync(object arg)
         {
             if (!(arg is AlarmViewModel alarm))
             {
@@ -45,6 +50,18 @@ namespace StoxTax.View.Inventory
             }
 
             await addAlarmViewModel.AddAlarmAsync(alarm);
+            ResetAlarm();
+        }
+
+        private Task AddAlarmFailureAsync(object arg)
+        {
+            ResetAlarm();
+            return Task.CompletedTask;
+        }
+
+        private void ResetAlarm()
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Alarm)));
         }
     }
 }
