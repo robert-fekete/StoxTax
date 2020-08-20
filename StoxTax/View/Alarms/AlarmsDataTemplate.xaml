@@ -18,6 +18,17 @@
 
     <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
 
+    <DataTemplate x:Key="DeleteConfirmationWindow">
+        <Label Margin="6, 0, 10, 10"
+               Width="260"
+               Style="{StaticResource DefaultLabelStyle}">
+            <Label.Content>
+                <AccessText TextWrapping="Wrap" 
+                            Text="{Binding Name, StringFormat=Do you want to delete \'{0}\'?}"/>
+            </Label.Content>
+        </Label>
+    </DataTemplate>
+
     <DataTemplate x:Key="AlarmsDataTemplate">
         <Grid>
             <i:Interaction.Triggers>
@@ -82,9 +93,17 @@
                                                 Width="70">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                    <!--<Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
                                             CommandParameter="{Binding}"
-                                            Style="{StaticResource DefaultButtonStyle}">
+                                            Style="{StaticResource DefaultButtonStyle}">-->
+                                    <Button Style="{StaticResource DefaultButtonStyle}">
+                                        <Button.Command>
+                                            <dialogs:ModalWindowCommand Title="Delete alarm"
+                                                                        Content="{Binding}"
+                                                                        ContentTemplate="{StaticResource DeleteConfirmationWindow}"
+                                                                        OkCommand="{ Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                                                        ButtonType="OkCancelButtons"/>
+                                        </Button.Command>
                                         <Button.Template>
                                             <ControlTemplate>
                                                 <Border Background="Transparent">

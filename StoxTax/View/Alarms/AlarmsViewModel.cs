@@ -78,13 +78,6 @@ namespace StoxTax.View.Alarms
                 return;
             }
 
-            var confirmation = new ConfirmationWindow("Delete Alarm", $"Do you want to delete '{alarm.Name}'?");
-            var toDelete = confirmation.ShowDialog() ?? false;
-            if (!toDelete)
-            {
-                return;
-            }
-
             using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
                 await client.DeleteAlarmAsync(alarm.ID, tokenSource.Token);
