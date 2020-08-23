@@ -37,6 +37,9 @@ message ReadAlarmsRequest{
 
 message ReadAlarmsResponse{
     int64 id = 1;
-    string stockSymbol = 2;
-    string thresholdSerialized = 3;
+    string name = 2;
+    string stockSymbol = 3;
+    string thresholdSerialized = 4;
+    string currency = 5;
+    int32 typeSerialized = 6;
 }

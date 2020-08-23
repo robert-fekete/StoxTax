@@ -1,4 +1,5 @@
-﻿using Grpc.Net.Client;
+﻿using Grpc.Core;
+using Grpc.Net.Client;
 using StoxTax.AlarmsApi.Configuration;
 using System;
 using System.Collections.Generic;
@@ -22,15 +23,30 @@ namespace StoxTax.AlarmsApi.Client
             {
                 var client = new AlarmsApi.AlarmsApiClient(channel);
                 var newAlarm = new Alarm(name, stockSymbol, threshold, currency, type);
-                var request = newAlarm.ToRequest();
+                var request = newAlarm.ToAddAlarmRequest();
 
                 await client.AddAlarmAsync(request, cancellationToken: cancellationToken);
             }
         }
 
-        public Task<IReadOnlyCollection<Alarm>> GetAllAlarmsAsync(CancellationToken cancellationToken)
+        public async Task<IReadOnlyCollection<Alarm>> ReadAllAlarmsAsync(CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            using (var channel = CreateChannel())
+            {
+                var client = new AlarmsApi.AlarmsApiClient(channel);
+                var request = new ReadAlarmsRequest();
+
+                var call = client.ReadAlarms(request, cancellationToken: cancellationToken);
+
+                var alarms = new List<Alarm>();
+                await foreach (var response in call.ResponseStream.ReadAllAsync())
+                {
+                    var alarm = new Alarm(response);
+                    alarms.Add(alarm);
+                }
+
+                return alarms;
+            }
         }
 
         public Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)

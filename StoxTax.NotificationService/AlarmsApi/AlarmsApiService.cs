@@ -1,6 +1,7 @@
 ﻿using Common.UserInterface.Log;
 using StoxTax.AlarmsApi;
 using StoxTax.AlarmsApi.Server;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -17,12 +18,17 @@ namespace StoxTax.NotificationService.AlarmsApi
             this.logger = logger;
         }
 
-        public override async Task AddAlarm(Alarm newAlarm, CancellationToken cancellationToken)
+        public override async Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken)
         {
             System.Console.WriteLine();
             System.Console.WriteLine($"New alarm: {newAlarm.Name}");
             System.Console.WriteLine();
             await repo.AddAlarmAsync(newAlarm.Name, newAlarm.StockSymbol, newAlarm.Threshold, newAlarm.Currency, newAlarm.Type, cancellationToken);
+        }
+
+        public override async Task<IReadOnlyCollection<Alarm>> ReadAlarmsAsync(CancellationToken cancellationToken)
+        {
+            return await repo.GetAllAlarmsAsync(cancellationToken);
         }
     }
 }

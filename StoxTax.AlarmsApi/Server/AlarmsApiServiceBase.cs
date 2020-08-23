@@ -1,4 +1,5 @@
 using Grpc.Core;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -10,11 +11,22 @@ namespace StoxTax.AlarmsApi.Server
         {
             var newAlarm = new Alarm(request);
 
-            await AddAlarm(newAlarm, context.CancellationToken);
+            await AddAlarmAsync(newAlarm, context.CancellationToken);
 
             return new AddAlarmResult();
         }
 
-        public abstract Task AddAlarm(Alarm newAlarm, CancellationToken cancellationToken);
+        public override async Task ReadAlarms(ReadAlarmsRequest request, IServerStreamWriter<ReadAlarmsResponse> responseStream, ServerCallContext context)
+        {
+            var alarms = await ReadAlarmsAsync(context.CancellationToken);
+            
+            foreach(var alarm in alarms)
+            {
+                await responseStream.WriteAsync(alarm.ToReadAlarmResponse());
+            }
+        }
+        
+        public abstract Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken);
+        public abstract Task<IReadOnlyCollection<Alarm>> ReadAlarmsAsync(CancellationToken cancellationToken);
     }
 }

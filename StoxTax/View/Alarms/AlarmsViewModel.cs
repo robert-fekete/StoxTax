@@ -50,7 +50,7 @@ namespace StoxTax.View.Alarms
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
                 {
                     var loadDialog = new LoadingWindow("Loading...");
-                    var task = Task.Run(async () => await client.GetAllAlarmsAsync(tokenSource.Token), tokenSource.Token);
+                    var task = Task.Run(async () => await client.ReadAllAlarmsAsync(tokenSource.Token), tokenSource.Token);
                     var alarms = await loadDialog.ShowDialogAsync(task);
 
                     RefreshCollectionView(alarms);

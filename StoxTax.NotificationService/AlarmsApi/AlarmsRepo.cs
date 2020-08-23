@@ -17,7 +17,7 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         internal Task<IReadOnlyCollection<Alarm>> GetAllAlarmsAsync(CancellationToken cancellationToken)
         {
-            return Task.FromResult<IReadOnlyCollection<Alarm>>(alarms);
+            return Task.FromResult<IReadOnlyCollection<Alarm>>(alarms.ToArray());
         }
 
         internal Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
