@@ -43,6 +43,15 @@ namespace Runner
                     Console.WriteLine($"{alarm.ID}: {alarm.Name}");
                 }
                 Console.WriteLine();
+
+                await client.DeleteAlarmAsync(2, tokenSource.Token);
+
+                var alarms3 = await client.ReadAllAlarmsAsync(tokenSource.Token);
+                foreach (var alarm in alarms3)
+                {
+                    Console.WriteLine($"{alarm.ID}: {alarm.Name}");
+                }
+                Console.WriteLine();
             }
         }
     }

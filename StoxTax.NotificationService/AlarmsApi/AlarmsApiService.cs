@@ -30,5 +30,10 @@ namespace StoxTax.NotificationService.AlarmsApi
         {
             return await repo.GetAllAlarmsAsync(cancellationToken);
         }
+
+        public override async Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
+        {
+            await repo.DeleteAlarmAsync(id, cancellationToken);
+        }
     }
 }

@@ -25,8 +25,16 @@ namespace StoxTax.AlarmsApi.Server
                 await responseStream.WriteAsync(alarm.ToReadAlarmResponse());
             }
         }
-        
+
+        public override async Task<DeleteAlarmResult> DeleteAlarm(DeleteAlarmRequest request, ServerCallContext context)
+        {
+            await DeleteAlarmAsync(request.Id, context.CancellationToken);
+
+            return new DeleteAlarmResult();
+        }
+
         public abstract Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken);
         public abstract Task<IReadOnlyCollection<Alarm>> ReadAlarmsAsync(CancellationToken cancellationToken);
+        public abstract Task DeleteAlarmAsync(long id, CancellationToken cancellationToken);
     }
 }

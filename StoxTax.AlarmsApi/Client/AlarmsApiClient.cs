@@ -49,9 +49,18 @@ namespace StoxTax.AlarmsApi.Client
             }
         }
 
-        public Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
+        public async Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            using (var channel = CreateChannel())
+            {
+                var client = new AlarmsApi.AlarmsApiClient(channel);
+                var request = new DeleteAlarmRequest()
+                {
+                    Id = id
+                };
+
+                await client.DeleteAlarmAsync(request, cancellationToken: cancellationToken);
+            }
         }
 
         private GrpcChannel CreateChannel()
