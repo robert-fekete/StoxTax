@@ -59,7 +59,7 @@
                 </Button>
 
 
-                <DataGrid ItemsSource="{Binding Alarms}"
+                <DataGrid ItemsSource="{Binding AlarmsView}"
                           Grid.Row="1"
                           CanUserAddRows="False"
                           Style="{StaticResource DefaultTableStyle}"

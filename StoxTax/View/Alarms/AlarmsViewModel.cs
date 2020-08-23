@@ -22,13 +22,15 @@ namespace StoxTax.View.Alarms
         private readonly AddAlarmViewModel addAlarmViewModel;
         private readonly ILogger logger;
 
+        private List<AlarmViewModel> alarms = new List<AlarmViewModel>();
+
         public AlarmsViewModel(AlarmsApiClient client, AddAlarmViewModel addAlarmViewModel, ILogger logger)
         {
             this.client = client;
             this.addAlarmViewModel = addAlarmViewModel;
             this.logger = logger;
 
-            Alarms = new CollectionViewSource().View;
+            AlarmsView = new CollectionViewSource().View;
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
             AddAlarmSuccessCommand = new CustomCommand(AddAlarmSuccessAsync, logger);
@@ -40,7 +42,7 @@ namespace StoxTax.View.Alarms
         public ICommand AddAlarmSuccessCommand { get; }
         public ICommand AddAlarmFailureCommand { get; }
         public ICommand DeleteAlarmCommand { get; }
-        public ICollectionView Alarms { get; private set; }
+        public ICollectionView AlarmsView { get; private set; }
         public AlarmViewModel NewAlarm => new AlarmViewModel();
         
         private async Task OnLoadAsync(object arg)
@@ -66,13 +68,13 @@ namespace StoxTax.View.Alarms
             }
         }
 
-        private void RefreshCollectionView(IReadOnlyCollection<Alarm> alarms)
+        private void RefreshCollectionView(IReadOnlyCollection<Alarm> alarmData)
         {
-            var alarmViewModels = alarms.Select(a => new AlarmViewModel(a)).ToArray();
-            Alarms = CollectionViewSource.GetDefaultView(alarmViewModels);
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Alarms))); // TODO maybe remove this?
+            alarms = alarmData.Select(a => new AlarmViewModel(a)).ToList();
+            AlarmsView = CollectionViewSource.GetDefaultView(alarms);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AlarmsView)));
 
-            Alarms.Refresh();
+            AlarmsView.Refresh();
         }
 
         private async Task DeleteAlarmAsync(object arg)
@@ -85,8 +87,8 @@ namespace StoxTax.View.Alarms
             using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
                 await client.DeleteAlarmAsync(alarm.ID, tokenSource.Token);
-                // TODO Maybe remove item from "Alarms" property?
-                Alarms.Refresh();
+                alarms.Remove(alarm);
+                AlarmsView.Refresh();
             }
         }
 
@@ -99,8 +101,8 @@ namespace StoxTax.View.Alarms
 
             await addAlarmViewModel.AddAlarmAsync(alarm);
 
-            // TODO Maybe add item to"Alarms" property?
-            Alarms.Refresh();
+            alarms.Add(alarm);
+            AlarmsView.Refresh();
             ResetAlarm();
         }
 
