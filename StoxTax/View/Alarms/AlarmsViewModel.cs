@@ -1,9 +1,12 @@
 ﻿using Common.UserInterface.Log;
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
+using StoxTax.AlarmsApi;
+using StoxTax.AlarmsApi.Client;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Data;
@@ -15,11 +18,11 @@ namespace StoxTax.View.Alarms
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private readonly AlarmsClient client;
+        private readonly AlarmsApiClient client;
         private readonly AddAlarmViewModel addAlarmViewModel;
         private readonly ILogger logger;
 
-        public AlarmsViewModel(AlarmsClient client, AddAlarmViewModel addAlarmViewModel, ILogger logger)
+        public AlarmsViewModel(AlarmsApiClient client, AddAlarmViewModel addAlarmViewModel, ILogger logger)
         {
             this.client = client;
             this.addAlarmViewModel = addAlarmViewModel;
@@ -65,7 +68,8 @@ namespace StoxTax.View.Alarms
 
         private void RefreshCollectionView(IReadOnlyCollection<Alarm> alarms)
         {
-            Alarms = CollectionViewSource.GetDefaultView(alarms);
+            var alarmViewModels = alarms.Select(a => new AlarmViewModel(a)).ToArray();
+            Alarms = CollectionViewSource.GetDefaultView(alarmViewModels);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Alarms))); // TODO maybe remove this?
 
             Alarms.Refresh();
@@ -73,7 +77,7 @@ namespace StoxTax.View.Alarms
 
         private async Task DeleteAlarmAsync(object arg)
         {
-            if (!(arg is Alarm alarm))
+            if (!(arg is AlarmViewModel alarm))
             {
                 return;
             }
@@ -108,7 +112,7 @@ namespace StoxTax.View.Alarms
 
         private void ResetAlarm()
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Alarm)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NewAlarm)));
         }
     }
 }

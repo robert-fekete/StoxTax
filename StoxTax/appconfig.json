@@ -2,5 +2,8 @@
   "Database": {
     //"Path": "E:\\Documents\\Investment\\Data.db"
     "Path": "E:\\StoxTax\\Data_Debug.db"
+  },
+  "NotificationService": {
+    "Endpoint": "https://localhost:29940"
   }
 }

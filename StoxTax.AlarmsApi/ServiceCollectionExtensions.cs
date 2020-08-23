@@ -8,7 +8,7 @@ namespace StoxTax.AlarmsApi
 {
     public static class ServiceCollectionExtensions
     {
-        public static void RegisterNotificationServiceClient(this IServiceCollection services, IConfiguration configuration)
+        public static void RegisterAlarmsApiClient(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<ClientConfiguration>(configuration.GetSection("NotificationService"));
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<ClientConfiguration>>().Value);

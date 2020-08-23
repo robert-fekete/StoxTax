@@ -1,6 +1,6 @@
 ﻿{
   "profiles": {
-    "StoxTax.NotificationService.Server": {
+    "StoxTax.NotificationService": {
       "commandName": "Project",
       "launchBrowser": false,
       "applicationUrl": "https://localhost:29940",

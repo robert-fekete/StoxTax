@@ -1,4 +1,6 @@
 ﻿using Common.UserInterface.ModalWindows;
+using StoxTax.AlarmsApi;
+using System;
 using System.ComponentModel;
 
 namespace StoxTax.View.Alarms
@@ -7,11 +9,37 @@ namespace StoxTax.View.Alarms
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        private long id = -1;
         private string? name;
         private string? symbol;
-        private string? threshold;
-        private AlarmRange range;
+        private string? thresholdString;
+        private AlarmType type;
         private string? currency;
+
+        public AlarmViewModel()
+        { }
+
+        public AlarmViewModel(Alarm alarm)
+        {
+            id = alarm.ID;
+            Name = alarm.Name;
+            Symbol = alarm.StockSymbol;
+            Threshold = alarm.Threshold;
+            Type = alarm.Type;
+            Currency = alarm.Currency;
+        }
+
+        public long ID
+        {
+            get
+            {
+                if (id == -1)
+                {
+                    throw new InvalidOperationException();
+                }
+                return id;
+            }
+        }
 
         public string? Name
         {
@@ -22,6 +50,7 @@ namespace StoxTax.View.Alarms
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
             }
         }
+
         public string? Symbol
         {
             get => symbol;
@@ -31,24 +60,33 @@ namespace StoxTax.View.Alarms
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Symbol)));
             }
         }
-        public string? Threshold
+
+        public decimal? Threshold
         {
-            get => threshold;
+            get => decimal.TryParse(ThresholdString, out var threshold) ? (decimal?)threshold : null;
+            set => ThresholdString = value.ToString();
+        }
+
+        public string? ThresholdString
+        {
+            get => thresholdString;
             set
             {
-                threshold = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Threshold)));
+                thresholdString = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ThresholdString)));
             }
         }
-        public AlarmRange Range
+
+        public AlarmType Type
         {
-            get => range;
+            get => type;
             set
             {
-                range = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Range)));
+                type = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Type)));
             }
         }
+
         public string? Currency
         {
             get => currency;
@@ -71,7 +109,7 @@ namespace StoxTax.View.Alarms
                 message = "Alarm stock symbol has to be set.";
                 return false;
             }
-            else if (!decimal.TryParse(Threshold, out var threshold) || threshold <= 0)
+            else if (!decimal.TryParse(ThresholdString, out var threshold) || threshold <= 0)
             {
                 message = "Alarm threshold is invalid.";
                 return false;

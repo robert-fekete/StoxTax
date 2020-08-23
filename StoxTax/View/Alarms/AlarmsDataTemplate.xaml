@@ -73,8 +73,8 @@
                                             Binding="{Binding Symbol}"
                                             IsReadOnly="True"
                                             Width="90"/>
-                        <DataGridTextColumn Header="Range"
-                                            Binding="{Binding Range}"
+                        <DataGridTextColumn Header="Type"
+                                            Binding="{Binding Type}"
                                             IsReadOnly="True"
                                             Width="70"/>
                         

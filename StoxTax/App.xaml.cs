@@ -3,6 +3,7 @@ using Common.UserInterface.Log;
 using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using StoxTax.AlarmsApi;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
 using StoxTax.Core.Import;
@@ -49,6 +50,8 @@ namespace StoxTax
 
         private void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
+            services.RegisterAlarmsApiClient(configuration);
+
             services.AddSingleton(sp => new Logger(@".\Application.log"));
             services.AddSingleton<ILogger>(sp => sp.GetRequiredService<Logger>());
 
@@ -74,7 +77,6 @@ namespace StoxTax
 
             services.AddSingleton<AlarmsViewModel>();
             services.AddSingleton<AddAlarmViewModel>();
-            services.AddSingleton<AlarmsClient>();
 
             services.RegisterDatabaseConfig(configuration);
             services.RegisterDatabaseComponent<Transaction>();

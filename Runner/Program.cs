@@ -21,14 +21,14 @@ namespace Runner
             var configuration = builder.Build();
 
             var serviceCollection = new ServiceCollection();
-            serviceCollection.RegisterNotificationServiceClient(configuration);
+            serviceCollection.RegisterAlarmsApiClient(configuration);
 
             var serviceProvider = serviceCollection.BuildServiceProvider();
             var client = serviceProvider.GetRequiredService<AlarmsApiClient>();
 
             using (var tokenSource = new CancellationTokenSource(TimeSpan.FromMinutes(10)))
             {
-                await client.AddAlarmAsync(new Alarm("MSFT", 12.3456789M), tokenSource.Token);
+                await client.AddAlarmAsync("Sell Microsoft", "MSFT", 12.3456789M, "USD", AlarmType.Above, tokenSource.Token);
             }
         }
     }

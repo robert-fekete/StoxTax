@@ -1,4 +1,5 @@
 ﻿using Common.UserInterface.Log;
+using StoxTax.AlarmsApi.Client;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,10 +8,10 @@ namespace StoxTax.View.Alarms
 {
     class AddAlarmViewModel
     {
-        private readonly AlarmsClient client;
+        private readonly AlarmsApiClient client;
         private readonly ILogger logger;
 
-        public AddAlarmViewModel(AlarmsClient client, ILogger logger)
+        public AddAlarmViewModel(AlarmsApiClient client, ILogger logger)
         {
             this.client = client;
             this.logger = logger;
@@ -26,8 +27,7 @@ namespace StoxTax.View.Alarms
                     return;
                 }
 
-                var threshold = decimal.Parse(alarm.Threshold!);
-                await client.AddAlarmAsync(alarm.Name!, alarm.Symbol!, threshold, alarm.Currency!, alarm.Range, tokenSource.Token);
+                await client.AddAlarmAsync(alarm.Name!, alarm.Symbol!, alarm.Threshold!.Value, alarm.Currency!, alarm.Type, tokenSource.Token);
             }
         }
     }

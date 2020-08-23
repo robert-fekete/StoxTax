@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using StoxTax.NotificationService.AlarmsApi;
 
 namespace StoxTax.NotificationService
 {
@@ -16,6 +17,7 @@ namespace StoxTax.NotificationService
             services.AddGrpc();
 
             services.AddSingleton<ILogger>(sp => new Logger(@".\Application.log"));
+            services.AddSingleton<AlarmsRepo>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -30,7 +32,7 @@ namespace StoxTax.NotificationService
 
             app.UseEndpoints(endpoints =>
             {
-                endpoints.MapGrpcService<AlarmsApi.Server.AlarmsApiService>();
+                endpoints.MapGrpcService<AlarmsApiService>();
 
                 endpoints.MapGet("/", async context =>
                 {
