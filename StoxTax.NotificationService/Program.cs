@@ -1,13 +1,30 @@
+using Common.UserInterface.SplashScreen;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace StoxTax.NotificationService
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
-            CreateHostBuilder(args).Build().Run();
+            var host = CreateHostBuilder(args).Build();
+
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+            {
+                var initializables = host.Services.GetRequiredService<IEnumerable<IInitializable>>();
+                foreach (var initializable in initializables)
+                {
+                    await initializable.InitAsync(tokenSource.Token);
+                }
+            }
+
+            await host.RunAsync();
         }
 
         // Additional configuration is required to successfully run gRPC on macOS.
