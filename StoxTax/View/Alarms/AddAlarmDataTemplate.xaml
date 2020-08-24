@@ -21,7 +21,7 @@
     <DataTemplate x:Key="AddAlarmDataTemplate">
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="120"/>
                 <ColumnDefinition Width="200"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
@@ -41,11 +41,11 @@
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>
 
-            <Label Content="Symbol"
+            <Label Content="Stock symbol"
                    Grid.Row="1"
                    Grid.Column="0"
                    Style="{StaticResource DefaultLabelStyle}"/>
-            <TextBox Text="{Binding Symbol, UpdateSourceTrigger=PropertyChanged}"
+            <TextBox Text="{Binding StockSymbol, UpdateSourceTrigger=PropertyChanged}"
                      Grid.Row="1"
                      Grid.Column="1"
                      Style="{StaticResource DefaultTextBoxStyle}"/>

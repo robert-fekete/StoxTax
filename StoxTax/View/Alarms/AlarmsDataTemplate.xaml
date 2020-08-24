@@ -69,10 +69,10 @@
                                             Binding="{Binding Name}"
                                             IsReadOnly="True"
                                             Width="200"/>
-                        <DataGridTextColumn Header="Symbol"
-                                            Binding="{Binding Symbol}"
+                        <DataGridTextColumn Header="Stock symbol"
+                                            Binding="{Binding StockSymbol}"
                                             IsReadOnly="True"
-                                            Width="90"/>
+                                            Width="110"/>
                         <DataGridTextColumn Header="Type"
                                             Binding="{Binding Type}"
                                             IsReadOnly="True"

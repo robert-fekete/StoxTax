@@ -11,7 +11,7 @@ namespace StoxTax.View.Alarms
 
         private long id = -1;
         private string? name;
-        private string? symbol;
+        private string? stockSymbol;
         private string? thresholdString;
         private AlarmType type;
         private string? currency;
@@ -23,7 +23,7 @@ namespace StoxTax.View.Alarms
         {
             id = alarm.ID;
             Name = alarm.Name;
-            Symbol = alarm.StockSymbol;
+            StockSymbol = alarm.StockSymbol;
             Threshold = alarm.Threshold;
             Type = alarm.Type;
             Currency = alarm.Currency;
@@ -51,13 +51,13 @@ namespace StoxTax.View.Alarms
             }
         }
 
-        public string? Symbol
+        public string? StockSymbol
         {
-            get => symbol;
+            get => stockSymbol;
             set
             {
-                symbol = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Symbol)));
+                stockSymbol = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(StockSymbol)));
             }
         }
 
@@ -104,7 +104,7 @@ namespace StoxTax.View.Alarms
                 message = "Alarm name has to be set.";
                 return false;
             }
-            else if (string.IsNullOrEmpty(Symbol))
+            else if (string.IsNullOrEmpty(StockSymbol))
             {
                 message = "Alarm stock symbol has to be set.";
                 return false;

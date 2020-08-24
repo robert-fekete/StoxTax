@@ -39,7 +39,7 @@ namespace StoxTax.View.Inventory
             {
                 Currency = Data.StockPrice.Currency,
                 Name = Data.Name,
-                Symbol = Data.Symbol
+                StockSymbol = Data.Symbol
             };
 
         private async Task AddAlarmSuccessAsync(object arg)

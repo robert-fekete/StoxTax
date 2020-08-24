@@ -27,7 +27,7 @@ namespace StoxTax.View.Alarms
                     return;
                 }
 
-                await client.AddAlarmAsync(alarm.Name!, alarm.Symbol!, alarm.Threshold!.Value, alarm.Currency!, alarm.Type, tokenSource.Token);
+                await client.AddAlarmAsync(alarm.Name!, alarm.StockSymbol!, alarm.Threshold!.Value, alarm.Currency!, alarm.Type, tokenSource.Token);
             }
         }
     }
