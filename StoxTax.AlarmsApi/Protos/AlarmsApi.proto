@@ -11,12 +11,7 @@ service AlarmsApi {
 }
 
 message AddAlarmRequest {
-    int64 id = 1;
-    string name = 2;
-    string stockSymbol = 3;
-    string thresholdSerialized = 4;
-    string currency = 5;
-    int32 typeSerialized = 6;
+    Alarm alarm = 1;
 }
 
 message AddAlarmResult {
@@ -36,6 +31,10 @@ message ReadAlarmsRequest{
 }
 
 message ReadAlarmsResponse{
+    Alarm alarm = 1;
+}
+
+message Alarm{
     int64 id = 1;
     string name = 2;
     string stockSymbol = 3;

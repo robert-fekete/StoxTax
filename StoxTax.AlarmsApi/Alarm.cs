@@ -1,11 +1,11 @@
 ﻿namespace StoxTax.AlarmsApi
 {
-    public class Alarm
+    public partial class Alarm
     {
         public Alarm(long id, string name, string stockSymbol, decimal threshold, string currency, AlarmType type)
             : this(name, stockSymbol, threshold, currency, type)
         {
-            ID = id;
+            Id = id;
         }
 
         internal Alarm(string name, string stockSymbol, decimal threshold, string currency, AlarmType type)
@@ -17,77 +17,21 @@
             Type = type;
         }
 
-        internal Alarm(AddAlarmRequest request)
+        public decimal Threshold 
         {
-            ID = request.Id;
-            Name = request.Name;
-            StockSymbol = request.StockSymbol;
-            Threshold = DeserializeThreshold(request.ThresholdSerialized);
-            Currency = request.Currency;
-            Type = DeserializeType(request.TypeSerialized);
-        }
-
-        internal Alarm(ReadAlarmsResponse response)
-        {
-            ID = response.Id;
-            Name = response.Name;
-            StockSymbol = response.StockSymbol;
-            Threshold = DeserializeThreshold(response.ThresholdSerialized);
-            Currency = response.Currency;
-            Type = DeserializeType(response.TypeSerialized);
-        }
-
-        public long ID { get; }
-        public string Name { get; }
-        public string StockSymbol { get; }
-        public decimal Threshold { get; }
-        public string Currency { get; }
-        public AlarmType Type { get; }
-
-        internal AddAlarmRequest ToAddAlarmRequest()
-        {
-            return new AddAlarmRequest()
+            get => decimal.Parse(ThresholdSerialized);
+            set
             {
-                Id = ID,
-                Name = Name,
-                StockSymbol = StockSymbol,
-                ThresholdSerialized = SerializeThreshold(Threshold),
-                Currency = Currency,
-                TypeSerialized = SerializeType(Type)
-            };
+                ThresholdSerialized = value.ToString();
+            }
         }
-
-        internal ReadAlarmsResponse ToReadAlarmResponse()
+        public AlarmType Type 
         {
-            return new ReadAlarmsResponse()
+            get => (AlarmType)TypeSerialized;
+            set
             {
-                Id = ID,
-                Name = Name,
-                StockSymbol = StockSymbol,
-                ThresholdSerialized = SerializeThreshold(Threshold),
-                Currency = Currency,
-                TypeSerialized = SerializeType(Type)
-            };
-        }
-
-        private static decimal DeserializeThreshold(string threshold)
-        {
-            return decimal.Parse(threshold);
-        }
-
-        private static string SerializeThreshold(decimal threshold)
-        {
-            return threshold.ToString();
-        }
-
-        private static AlarmType DeserializeType(int type)
-        {
-            return (AlarmType)type;
-        }
-
-        private static int SerializeType(AlarmType type)
-        {
-            return (int)type;
+                TypeSerialized = (int)value;
+            }
         }
     }
 }

@@ -23,7 +23,7 @@ namespace StoxTax.AlarmsApi.Client
             {
                 var client = new AlarmsApi.AlarmsApiClient(channel);
                 var newAlarm = new Alarm(name, stockSymbol, threshold, currency, type);
-                var request = newAlarm.ToAddAlarmRequest();
+                var request = new AddAlarmRequest() { Alarm = newAlarm };
 
                 await client.AddAlarmAsync(request, cancellationToken: cancellationToken);
             }
@@ -41,7 +41,7 @@ namespace StoxTax.AlarmsApi.Client
                 var alarms = new List<Alarm>();
                 await foreach (var response in call.ResponseStream.ReadAllAsync())
                 {
-                    var alarm = new Alarm(response);
+                    var alarm = response.Alarm;
                     alarms.Add(alarm);
                 }
 

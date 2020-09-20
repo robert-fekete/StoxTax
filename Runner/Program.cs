@@ -31,7 +31,7 @@ namespace Runner
                 var alarms = await client.ReadAllAlarmsAsync(tokenSource.Token);
                 foreach (var alarm in alarms)
                 {
-                    Console.WriteLine($"{alarm.ID}: {alarm.Name}");
+                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
                 }
                 Console.WriteLine();
 
@@ -40,7 +40,7 @@ namespace Runner
                 var alarms2 = await client.ReadAllAlarmsAsync(tokenSource.Token);
                 foreach (var alarm in alarms2)
                 {
-                    Console.WriteLine($"{alarm.ID}: {alarm.Name}");
+                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
                 }
                 Console.WriteLine();
 
@@ -49,7 +49,7 @@ namespace Runner
                 var alarms3 = await client.ReadAllAlarmsAsync(tokenSource.Token);
                 foreach (var alarm in alarms3)
                 {
-                    Console.WriteLine($"{alarm.ID}: {alarm.Name}");
+                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
                 }
                 Console.WriteLine();
             }

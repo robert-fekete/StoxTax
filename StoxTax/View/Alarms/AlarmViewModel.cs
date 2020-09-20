@@ -21,7 +21,7 @@ namespace StoxTax.View.Alarms
 
         public AlarmViewModel(Alarm alarm)
         {
-            id = alarm.ID;
+            id = alarm.Id;
             Name = alarm.Name;
             StockSymbol = alarm.StockSymbol;
             Threshold = alarm.Threshold;

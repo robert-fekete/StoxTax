@@ -9,9 +9,7 @@ namespace StoxTax.AlarmsApi.Server
     {
         public override async Task<AddAlarmResult> AddAlarm(AddAlarmRequest request, ServerCallContext context)
         {
-            var newAlarm = new Alarm(request);
-
-            await AddAlarmAsync(newAlarm, context.CancellationToken);
+            await AddAlarmAsync(request.Alarm, context.CancellationToken);
 
             return new AddAlarmResult();
         }
@@ -22,7 +20,7 @@ namespace StoxTax.AlarmsApi.Server
             
             foreach(var alarm in alarms)
             {
-                await responseStream.WriteAsync(alarm.ToReadAlarmResponse());
+                await responseStream.WriteAsync(new ReadAlarmsResponse { Alarm = alarm });
             }
         }
 
