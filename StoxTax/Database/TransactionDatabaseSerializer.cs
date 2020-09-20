@@ -15,7 +15,6 @@ namespace StoxTax.Database
         public IReadOnlyCollection<DbParameter> GetInsertParameters(Transaction item)
         {
             var parameters = new List<SQLiteParameter>();
-            parameters.Add(new SQLiteParameter("@ID", item.OrderNumber));
             parameters.Add(new SQLiteParameter("@TYPE", item.Type.ToString()));
             parameters.Add(new SQLiteParameter("@BLOB", Serialize(item)));
 

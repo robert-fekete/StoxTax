@@ -26,17 +26,17 @@ namespace StoxTax.NotificationService
         // This method gets called by the runtime. Use this method to add services to the container.
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
         public void ConfigureServices(IServiceCollection services)
-        {
+        { 
+            services.AddGrpc();
+            
             services.AddSingleton<ILogProvider>(sp => new FileLogProvider(@".\Application.log"));
             services.AddTransient<ILogger, Logger>();
 
-            services.AddSingleton<IDatabaseSerializer<Alarm>, AlarmDatabaseSerializer>();
-            services.AddSingleton<ITableDefinition<Alarm>, AlarmsTableDefinition>();
+            services.AddSingleton<IDatabaseSerializer<AlarmDTO>, AlarmDatabaseSerializer>();
+            services.AddSingleton<ITableDefinition<AlarmDTO>, AlarmsTableDefinition>();
 
             services.RegisterDatabaseConfig(Configuration);
-            services.RegisterDatabaseComponent<Alarm>();
-
-            services.AddGrpc();
+            services.RegisterDatabaseComponent<AlarmDTO>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
