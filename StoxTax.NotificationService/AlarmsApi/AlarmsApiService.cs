@@ -16,7 +16,6 @@ namespace StoxTax.NotificationService.AlarmsApi
         private readonly IDatabaseComponent<AlarmDTO> alarmsComponent;
         private readonly ILogger logger;
         
-        // TODO: Create Common.Primitive and remove the reference to Common.UserInterface
         public AlarmsApiService(IDatabaseComponent<AlarmDTO> alarmsComponent, ILogger logger)
         {
             this.alarmsComponent = alarmsComponent;
@@ -25,6 +24,7 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         public override async Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken)
         {
+            // TODO Add logging
             System.Console.WriteLine();
             System.Console.WriteLine($"New alarm: {newAlarm.Name}");
             System.Console.WriteLine();
@@ -49,7 +49,16 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         public override async Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
         {
-            await alarmsComponent.DeleteItemAsync(id.ToString(), cancellationToken);
+            // TODO Add logging
+            try
+            { 
+               await alarmsComponent.DeleteItemAsync(id.ToString(), cancellationToken);
+            }
+            catch(InvalidOperationException ex)
+            {
+                // TODO proper exception handling
+                await logger.LogWarningAsync("Alarm was not found with the given id", ex);
+            }
         }
 
         private async Task<long> GetNextIdAsync(CancellationToken cancellationToken)
