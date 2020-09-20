@@ -46,7 +46,7 @@ namespace StoxTax
             {
                 return AlarmsTemplate;
             }
-            else if (item is Logger)
+            else if (item is LoggerViewModel)
             {
                 return LogMessageTemplate;
             }

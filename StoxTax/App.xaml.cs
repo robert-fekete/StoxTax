@@ -1,4 +1,5 @@
 ﻿using Common.Database;
+using Common.Primitives.Log;
 using Common.UserInterface.Log;
 using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
@@ -52,8 +53,10 @@ namespace StoxTax
         {
             services.RegisterAlarmsApiClient(configuration);
 
-            services.AddSingleton(sp => new Logger(@".\Application.log"));
-            services.AddSingleton<ILogger>(sp => sp.GetRequiredService<Logger>());
+            services.AddSingleton<LoggerViewModel>();
+            services.AddSingleton<ILogProvider>(sp => sp.GetRequiredService<LoggerViewModel>());
+            services.AddSingleton<ILogProvider>(sp => new FileLogProvider(@".\Application.log"));
+            services.AddTransient<ILogger, Logger>();
 
             services.AddSingleton<Window, MainWindow>();
             services.AddSingleton<SplashWindow>();
@@ -82,7 +85,6 @@ namespace StoxTax
             services.RegisterDatabaseComponent<Transaction>();
             services.AddSingleton<IDatabaseSerializer<Transaction>, TransactionDatabaseSerializer>();
             services.AddSingleton<ITableDefinition<Transaction>, TransactionTableDefinition>();
-            services.AddSingleton<IInitializable, InitializationWrapper<Transaction>>();
         }
     }
 }

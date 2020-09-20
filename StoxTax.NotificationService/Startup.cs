@@ -1,6 +1,6 @@
 ﻿using Common.Database;
-using Common.UserInterface.Log;
-using Common.UserInterface.SplashScreen;
+using Common.Primitives.Initializable;
+using Common.Primitives.Log;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -27,15 +27,16 @@ namespace StoxTax.NotificationService
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddGrpc();
+            services.AddSingleton<ILogProvider>(sp => new FileLogProvider(@".\Application.log"));
+            services.AddTransient<ILogger, Logger>();
 
-            services.AddSingleton<ILogger>(sp => new Logger(@".\Application.log"));
+            services.AddSingleton<IDatabaseSerializer<Alarm>, AlarmDatabaseSerializer>();
+            services.AddSingleton<ITableDefinition<Alarm>, AlarmsTableDefinition>();
 
             services.RegisterDatabaseConfig(Configuration);
             services.RegisterDatabaseComponent<Alarm>();
-            services.AddSingleton<IDatabaseSerializer<Alarm>, AlarmDatabaseSerializer>();
-            services.AddSingleton<ITableDefinition<Alarm>, AlarmsTableDefinition>();
-            services.AddSingleton<IInitializable, InitializationWrapper<Alarm>>();
+
+            services.AddGrpc();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

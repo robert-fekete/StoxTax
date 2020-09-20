@@ -14,8 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj" />
-    <ProjectReference Include="..\Submodules\common.database\Common.Database.csproj" />
-    <ProjectReference Include="..\Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj" />
+    <ProjectReference Include="..\Submodules\common.database\Common.Database\Common.Database.csproj" />
   </ItemGroup>
-
 </Project>

@@ -1,4 +1,4 @@
-﻿using Common.UserInterface.Log;
+﻿using Common.Primitives.Log;
 using StoxTax.AlarmsApi.Client;
 using System;
 using System.Threading;

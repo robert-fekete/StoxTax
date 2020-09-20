@@ -1,5 +1,5 @@
 ﻿using Common.Database;
-using Common.UserInterface.Log;
+using Common.Primitives.Log;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using System;

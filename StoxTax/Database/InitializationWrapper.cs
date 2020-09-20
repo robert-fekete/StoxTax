@@ -1,5 +1,5 @@
 ﻿using Common.Database;
-using Common.UserInterface.SplashScreen;
+using Common.Primitives.Initializable;
 using System.Threading;
 using System.Threading.Tasks;
 

@@ -1,6 +1,5 @@
 ﻿using Common.Database;
-using Common.UserInterface.Log;
-using Common.UserInterface.SplashScreen;
+using Common.Primitives.Log;
 using StoxTax.AlarmsApi;
 using StoxTax.AlarmsApi.Server;
 using System.Collections.Generic;

@@ -1,4 +1,4 @@
-﻿using Common.UserInterface.Log;
+﻿using Common.Primitives.Log;
 using StoxTax.Core.Accounting;
 using StoxTax.View.Alarms;
 using StoxTax.View.Inventory.GetProfit;

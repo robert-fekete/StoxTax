@@ -1,10 +1,9 @@
 ﻿using Common.Database;
-using Common.UserInterface.Log;
+using Common.Primitives.Log;
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
-using StoxTax.View.Inventory.GetProfit;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

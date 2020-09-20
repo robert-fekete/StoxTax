@@ -16,7 +16,7 @@ namespace StoxTax
                                    InventoryViewModel inventoryViewModel,
                                    SalesMenuViewModel salesViewModel,
                                    AlarmsViewModel alarmsViewModel,
-                                   Logger logger)
+                                   LoggerViewModel logger)
         {
             MenuItems = new List<MenuItem>()
             {

@@ -4,3 +4,6 @@
 [submodule "Submodules/common.database"]
 	path = Submodules/common.database
 	url = ../common.database.git
+[submodule "Submodules/common.primitives"]
+	path = Submodules/common.primitives
+	url = ../common.primitives.git
