@@ -1,6 +1,7 @@
 ﻿using Common.Database;
 using Common.Primitives.Initializable;
 using Common.Primitives.Log;
+using Common.Service.Scheduling;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -10,6 +11,7 @@ using Microsoft.Extensions.Hosting;
 using StoxTax.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
+using StoxTax.NotificationService.CapitalGain;
 
 namespace StoxTax.NotificationService
 {
@@ -36,6 +38,9 @@ namespace StoxTax.NotificationService
 
             services.RegisterDatabaseConfig(Configuration);
             services.RegisterDatabaseComponent<AlarmDTO>();
+
+            services.AddSingleton<IScheduledWork, CapitalGainReminder>();
+            services.AddHostedService<SchedulingService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

@@ -7,3 +7,6 @@
 [submodule "Submodules/common.primitives"]
 	path = Submodules/common.primitives
 	url = ../common.primitives.git
+[submodule "Submodules/common.service"]
+	path = Submodules/common.service
+	url = ../common.service.git
