@@ -53,10 +53,8 @@ namespace StoxTax
         {
             services.RegisterAlarmsApiClient(configuration);
 
+            services.RegisterLogger(configuration);
             services.AddSingleton<LoggerViewModel>();
-            services.AddSingleton<ILogProvider>(sp => sp.GetRequiredService<LoggerViewModel>());
-            services.AddSingleton<ILogProvider>(sp => new FileLogProvider(@".\Application.log"));
-            services.AddTransient<ILogger, Logger>();
 
             services.AddSingleton<Window, MainWindow>();
             services.AddSingleton<SplashWindow>();

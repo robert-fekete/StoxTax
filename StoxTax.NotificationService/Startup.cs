@@ -28,9 +28,8 @@ namespace StoxTax.NotificationService
         public void ConfigureServices(IServiceCollection services)
         { 
             services.AddGrpc();
-            
-            services.AddSingleton<ILogProvider>(sp => new FileLogProvider(@".\Application.log"));
-            services.AddTransient<ILogger, Logger>();
+
+            services.RegisterLogger(Configuration);
 
             services.AddSingleton<IDatabaseSerializer<AlarmDTO>, AlarmDatabaseSerializer>();
             services.AddSingleton<ITableDefinition<AlarmDTO>, AlarmsTableDefinition>();

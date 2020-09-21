@@ -1,4 +1,18 @@
 ﻿{
+  "Logging": {
+    "Providers": [
+      {
+        "Type": "File",
+        "Level": "Info",
+        "Path": ".\\Application.log"
+      },
+      {
+        "Type": "UI",
+        "Level": "Debug",
+        "Path": ".\\Application.log"
+      }
+    ]
+  },
   "Database": {
     //"Path": "E:\\Documents\\Investment\\Data.db"
     "Path": "E:\\StoxTax\\Data_Debug.db"

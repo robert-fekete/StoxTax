@@ -1,4 +1,5 @@
 using Common.Primitives.Initializable;
+using Common.Primitives.Log;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -24,6 +25,7 @@ namespace StoxTax.NotificationService
                 }
             }
 
+            await host.Services.GetRequiredService<ILogger>().LogDebugAsync("Service has started");
             await host.RunAsync();
         }
 
