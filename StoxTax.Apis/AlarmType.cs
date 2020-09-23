@@ -1,4 +1,4 @@
-﻿namespace StoxTax.AlarmsApi
+﻿namespace StoxTax.Apis
 {
     public enum AlarmType
     {

@@ -1,8 +1,8 @@
 ﻿using Common.Primitives.Log;
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
-using StoxTax.AlarmsApi;
-using StoxTax.AlarmsApi.Client;
+using StoxTax.Apis;
+using StoxTax.Apis.Client;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

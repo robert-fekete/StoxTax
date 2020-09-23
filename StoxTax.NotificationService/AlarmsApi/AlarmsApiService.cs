@@ -1,7 +1,7 @@
 ﻿using Common.Database;
 using Common.Primitives.Log;
-using StoxTax.AlarmsApi;
-using StoxTax.AlarmsApi.Server;
+using StoxTax.Apis;
+using StoxTax.Apis.Server;
 using System;
 using System.Collections.Generic;
 using System.Threading;

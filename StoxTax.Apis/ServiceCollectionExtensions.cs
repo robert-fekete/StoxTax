@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using StoxTax.AlarmsApi.Client;
-using StoxTax.AlarmsApi.Configuration;
+using StoxTax.Apis.Client;
+using StoxTax.Apis.Configuration;
 
-namespace StoxTax.AlarmsApi
+namespace StoxTax.Apis
 {
     public static class ServiceCollectionExtensions
     {

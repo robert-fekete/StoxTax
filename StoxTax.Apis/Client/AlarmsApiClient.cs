@@ -1,12 +1,11 @@
 ﻿using Grpc.Core;
 using Grpc.Net.Client;
-using StoxTax.AlarmsApi.Configuration;
-using System;
+using StoxTax.Apis.Configuration;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace StoxTax.AlarmsApi.Client
+namespace StoxTax.Apis.Client
 {
     public class AlarmsApiClient
     {

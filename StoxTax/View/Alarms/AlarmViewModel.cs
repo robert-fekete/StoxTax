@@ -1,5 +1,5 @@
 ﻿using Common.UserInterface.ModalWindows;
-using StoxTax.AlarmsApi;
+using StoxTax.Apis;
 using System;
 using System.ComponentModel;
 

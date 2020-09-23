@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj" />
+    <ProjectReference Include="..\StoxTax.Apis\StoxTax.Apis.csproj" />
     <ProjectReference Include="..\Submodules\common.database\Common.Database\Common.Database.csproj" />
     <ProjectReference Include="..\Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj" />
   </ItemGroup>

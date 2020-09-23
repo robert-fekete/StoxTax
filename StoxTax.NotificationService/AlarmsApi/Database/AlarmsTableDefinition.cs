@@ -1,5 +1,5 @@
 ﻿using Common.Database;
-using StoxTax.AlarmsApi;
+using StoxTax.Apis;
 using System.Collections.Generic;
 
 namespace StoxTax.NotificationService.AlarmsApi.Database

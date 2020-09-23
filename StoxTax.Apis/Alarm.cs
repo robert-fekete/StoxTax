@@ -1,4 +1,4 @@
-﻿namespace StoxTax.AlarmsApi
+﻿namespace StoxTax.Apis
 {
     public partial class Alarm
     {

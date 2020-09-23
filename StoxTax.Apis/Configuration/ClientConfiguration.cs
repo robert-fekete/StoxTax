@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace StoxTax.AlarmsApi.Configuration
+namespace StoxTax.Apis.Configuration
 {
     internal class ClientConfiguration
     {
