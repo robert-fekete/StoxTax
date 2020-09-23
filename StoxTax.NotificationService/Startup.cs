@@ -48,6 +48,9 @@ namespace StoxTax.NotificationService
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<CapitalGainConfiguration>>().Value);
 
             services.AddSingleton<IDatabaseComponent<AccountDTO>, FakeAccountRepo>();
+            services.AddSingleton<IDatabaseSerializer<CapitalDataDTO>, CapitalDataDatabaseSerializer>();
+            services.AddSingleton<ITableDefinition<CapitalDataDTO>, CapitalDataTableDefinition>();
+            services.RegisterDatabaseComponent<CapitalDataDTO>();
             services.AddSingleton<MessageTemplate>();
             services.AddSingleton<IScheduledWork, ScheduledReminder>();
             services.AddSingleton<IScheduledWork, ScheduledEmailSerialization>();

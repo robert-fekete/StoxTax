@@ -8,9 +8,11 @@ namespace StoxTax.NotificationService.CapitalGain.Database
         {
             Name = name;
             Amount = amount;
+            Date = date;
         }
 
-        public string Name { get; set; }
-        public int Amount { get; set; }
+        public string Name { get; }
+        public int Amount { get; }
+        public DateTime Date { get; }
     }
 }
