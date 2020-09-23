@@ -13,7 +13,7 @@ namespace StoxTax.NotificationService.CapitalGain.Database
             var parameters = new List<SQLiteParameter>();
             parameters.Add(new SQLiteParameter("@NAME", item.Name));
             parameters.Add(new SQLiteParameter("@AMOUNT", item.Amount));
-            parameters.Add(new SQLiteParameter("@DATE", item.Date.ToString()));
+            parameters.Add(new SQLiteParameter("@DATE", SerializeDate(item.Date)));
 
             return parameters;
         }
@@ -22,9 +22,19 @@ namespace StoxTax.NotificationService.CapitalGain.Database
         {
             var name = reader.GetString(1);
             var amount = reader.GetInt32(2);
-            var date = DateTime.Parse(reader.GetString(3));
+            var date = DeserializeDate(reader.GetString(3));
 
             return new CapitalDataDTO(name, amount, date);
+        }
+
+        private static string SerializeDate(DateTime date)
+        {
+            return date.ToString();
+        }
+
+        private static DateTime DeserializeDate(string date)
+        {
+            return DateTime.Parse(date);
         }
     }
 }
