@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Linq;
 using StoxTax.NotificationService.CapitalGain.Database;
+using System;
 
 namespace StoxTax.NotificationService.CapitalGain
 {
@@ -39,7 +40,9 @@ namespace StoxTax.NotificationService.CapitalGain
             var doc = new HtmlDocument();
             doc.LoadHtml(body);
             var accounts = doc.DocumentNode.SelectNodes("//div/table/tbody/tr")
-                          .Select(n => new CapitalDataDTO(n.ChildNodes.First(td => td.Name == "td").InnerText.Trim(), int.Parse(n.ChildNodes.Last(td => td.Name == "td").InnerText)));
+                          .Select(n => new CapitalDataDTO(n.ChildNodes.First(td => td.Name == "td").InnerText.Trim(),
+                                                          int.Parse(n.ChildNodes.Last(td => td.Name == "td").InnerText),
+                                                          DateTime.Today));
 
             return accounts;
         }

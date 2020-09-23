@@ -1,8 +1,10 @@
-﻿namespace StoxTax.NotificationService.CapitalGain.Database
+﻿using System;
+
+namespace StoxTax.NotificationService.CapitalGain.Database
 {
     class CapitalDataDTO
     {
-        public CapitalDataDTO(string name, int amount)
+        public CapitalDataDTO(string name, int amount, DateTime date)
         {
             Name = name;
             Amount = amount;
