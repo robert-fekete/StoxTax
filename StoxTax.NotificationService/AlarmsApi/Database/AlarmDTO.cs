@@ -5,9 +5,8 @@ namespace StoxTax.NotificationService.AlarmsApi.Database
 {
     internal class AlarmDTO
     {
-        public AlarmDTO(long id, Alarm alarm)
+        public AlarmDTO(Alarm alarm)
         {
-            ID = id;
             Name = alarm.Name;
             StockSymbol = alarm.StockSymbol;
             Threshold = alarm.Threshold;
@@ -16,9 +15,8 @@ namespace StoxTax.NotificationService.AlarmsApi.Database
         }
 
         [JsonConstructor]
-        public AlarmDTO(long id, string name, string stockSymbol, decimal threshold, string currency, AlarmType type)
+        public AlarmDTO(string name, string stockSymbol, decimal threshold, string currency, AlarmType type)
         {
-            ID = id;
             Name = name;
             StockSymbol = stockSymbol;
             Threshold = threshold;
@@ -26,16 +24,15 @@ namespace StoxTax.NotificationService.AlarmsApi.Database
             Type = type;
         }
 
-        public long ID { get; }
         public string Name { get; }
         public string StockSymbol { get; }
         public decimal Threshold { get; }
         public string Currency { get; }
         public AlarmType Type { get; }
 
-        public Alarm ToAlarm()
+        public Alarm ToAlarm(long id)
         {
-            return new Alarm(ID, Name, StockSymbol, Threshold, Currency, Type);
+            return new Alarm(id, Name, StockSymbol, Threshold, Currency, Type);
         }
     }
 }

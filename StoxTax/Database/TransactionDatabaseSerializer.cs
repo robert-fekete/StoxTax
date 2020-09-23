@@ -10,11 +10,10 @@ namespace StoxTax.Database
 {
     class TransactionDatabaseSerializer : IDatabaseSerializer<Transaction>
     {
-        public string GetId(Transaction item) => item.OrderNumber;
-
         public IReadOnlyCollection<DbParameter> GetInsertParameters(Transaction item)
         {
             var parameters = new List<SQLiteParameter>();
+            parameters.Add(new SQLiteParameter("@ORDERNUMBER", item.OrderNumber));
             parameters.Add(new SQLiteParameter("@TYPE", item.Type.ToString()));
             parameters.Add(new SQLiteParameter("@BLOB", Serialize(item)));
 
@@ -23,9 +22,9 @@ namespace StoxTax.Database
 
         public Transaction GetItem(DbDataReader reader)
         {
-            var serializedType = reader.GetString(1);
+            var serializedType = reader.GetString(2);
             var type = (TransactionType) Enum.Parse(typeof(TransactionType), serializedType);
-            var blob = reader.GetString(2);
+            var blob = reader.GetString(3);
 
             return Deserialize(type, blob);
         }

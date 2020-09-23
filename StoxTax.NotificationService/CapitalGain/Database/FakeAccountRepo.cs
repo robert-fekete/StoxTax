@@ -13,7 +13,7 @@ namespace StoxTax.NotificationService.CapitalGain.Database
             throw new NotImplementedException();
         }
 
-        public Task DeleteItemAsync(string id, CancellationToken cancellationToken)
+        public Task DeleteItemAsync(long id, CancellationToken cancellationToken)
         {
             throw new NotImplementedException();
         }
@@ -31,7 +31,7 @@ namespace StoxTax.NotificationService.CapitalGain.Database
             });
         }
 
-        public Task<IReadOnlyCollection<string>> GetIdsAsync(CancellationToken cancellationToken)
+        public Task<long> GetLastIdAsync(CancellationToken cancellationToken)
         {
             throw new NotImplementedException();
         }

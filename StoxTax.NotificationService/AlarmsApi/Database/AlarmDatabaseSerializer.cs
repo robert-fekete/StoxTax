@@ -1,28 +1,31 @@
 ﻿using Common.Database;
 using Newtonsoft.Json;
+using StoxTax.AlarmsApi;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Data.SQLite;
 
 namespace StoxTax.NotificationService.AlarmsApi.Database
 {
-    class AlarmDatabaseSerializer : IDatabaseSerializer<AlarmDTO>
+    class AlarmDatabaseSerializer : IDatabaseSerializer<Alarm>
     {
-        public string GetId(AlarmDTO item) => item.ID.ToString();
-
-        public IReadOnlyCollection<DbParameter> GetInsertParameters(AlarmDTO item)
+        public IReadOnlyCollection<DbParameter> GetInsertParameters(Alarm item)
         {
+            var alarmDto = new AlarmDTO(item);
             var parameters = new List<SQLiteParameter>();
-            parameters.Add(new SQLiteParameter("@BLOB", Serialize(item)));
+            parameters.Add(new SQLiteParameter("@BLOB", Serialize(alarmDto)));
 
             return parameters;
         }
 
-        public AlarmDTO GetItem(DbDataReader reader)
+        public Alarm GetItem(DbDataReader reader)
         {
+            var id = long.Parse(reader.GetString(0));
             var blob = reader.GetString(1);
 
-            return Deserialize(blob);
+            var alarmDto = Deserialize(blob);
+
+            return alarmDto.ToAlarm(id);
         }
 
         private string Serialize(AlarmDTO item)

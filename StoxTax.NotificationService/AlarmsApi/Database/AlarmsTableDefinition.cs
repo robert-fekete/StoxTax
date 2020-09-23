@@ -1,13 +1,14 @@
 ﻿using Common.Database;
+using StoxTax.AlarmsApi;
 using System.Collections.Generic;
 
 namespace StoxTax.NotificationService.AlarmsApi.Database
 {
-    class AlarmsTableDefinition : ITableDefinition<AlarmDTO>
+    class AlarmsTableDefinition : ITableDefinition<Alarm>
     {
-        public IReadOnlyCollection<(string Name, string Type)> Columns => new (string, string)[]
+        public IReadOnlyCollection<ColumnDefinition> Columns => new ColumnDefinition[]
         {
-            ("BLOB", "TEXT")
+            new ColumnDefinition("BLOB", "TEXT")
         };
     }
 }

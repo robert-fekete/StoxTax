@@ -39,9 +39,9 @@ namespace StoxTax.NotificationService
             services.RegisterDatabaseConfig(Configuration);
             services.RegisterLogger(Configuration);
 
-            services.AddSingleton<IDatabaseSerializer<AlarmDTO>, AlarmDatabaseSerializer>();
-            services.AddSingleton<ITableDefinition<AlarmDTO>, AlarmsTableDefinition>();
-            services.RegisterDatabaseComponent<AlarmDTO>();
+            services.AddSingleton<IDatabaseSerializer<Alarm>, AlarmDatabaseSerializer>();
+            services.AddSingleton<ITableDefinition<Alarm>, AlarmsTableDefinition>();
+            services.RegisterDatabaseComponent<Alarm>();
 
 
             services.Configure<CapitalGainConfiguration>(Configuration.GetSection("CapitalGain"));

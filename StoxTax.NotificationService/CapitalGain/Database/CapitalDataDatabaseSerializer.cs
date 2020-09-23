@@ -8,11 +8,6 @@ namespace StoxTax.NotificationService.CapitalGain.Database
 {
     class CapitalDataDatabaseSerializer : IDatabaseSerializer<CapitalDataDTO>
     {
-        public string GetId(CapitalDataDTO item)
-        {
-            throw new NotImplementedException();
-        }
-
         public IReadOnlyCollection<DbParameter> GetInsertParameters(CapitalDataDTO item)
         {
             var parameters = new List<SQLiteParameter>();

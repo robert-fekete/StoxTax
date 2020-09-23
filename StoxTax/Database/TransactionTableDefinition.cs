@@ -6,10 +6,11 @@ namespace StoxTax.Database
 {
     class TransactionTableDefinition : ITableDefinition<Transaction>
     {
-        public IReadOnlyCollection<(string Name, string Type)> Columns => new (string, string)[]
+        public IReadOnlyCollection<ColumnDefinition> Columns => new ColumnDefinition[]
         {
-            ("TYPE", "TEXT"),
-            ("BLOB", "TEXT")
+            new ColumnDefinition("ORDERNUMBER", "TEXT", true),
+            new ColumnDefinition("TYPE", "TEXT"),
+            new ColumnDefinition("BLOB", "TEXT")
         };
     }
 }

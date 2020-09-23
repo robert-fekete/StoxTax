@@ -5,11 +5,11 @@ namespace StoxTax.NotificationService.CapitalGain.Database
 {
     class CapitalDataTableDefinition : ITableDefinition<CapitalDataDTO>
     {
-        public IReadOnlyCollection<(string Name, string Type)> Columns => new (string, string)[]
+        public IReadOnlyCollection<ColumnDefinition> Columns => new ColumnDefinition[]
         {
-            ("NAME", "TEXT"),
-            ("AMOUNT", "NUMBER"),
-            ("DATE", "TEXT"),
+            new ColumnDefinition("NAME", "TEXT"),
+            new ColumnDefinition("AMOUNT", "INTEGER"),
+            new ColumnDefinition("DATE", "TEXT"),
         };
     }
 }
