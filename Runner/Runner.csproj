@@ -24,12 +24,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="3.1.6" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="3.1.6" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="3.1.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="3.1.8" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj" />
+    <ProjectReference Include="..\StoxTax.NotificationService\StoxTax.NotificationService.csproj" />
+    <ProjectReference Include="..\Submodules\common.core\Common.Core\Common.Core.csproj" />
   </ItemGroup>
 
 </Project>

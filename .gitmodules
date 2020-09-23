@@ -10,3 +10,6 @@
 [submodule "Submodules/common.service"]
 	path = Submodules/common.service
 	url = ../common.service.git
+[submodule "Submodules/common.core"]
+	path = Submodules/common.core
+	url = ../common.core.git

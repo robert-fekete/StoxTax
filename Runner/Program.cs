@@ -1,9 +1,11 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Common.Core.Email;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using StoxTax.AlarmsApi;
-using StoxTax.AlarmsApi.Client;
+using StoxTax.NotificationService;
+using StoxTax.NotificationService.CapitalGain;
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -21,38 +23,47 @@ namespace Runner
             var configuration = builder.Build();
 
             var serviceCollection = new ServiceCollection();
-            serviceCollection.RegisterAlarmsApiClient(configuration);
 
-            var serviceProvider = serviceCollection.BuildServiceProvider();
-            var client = serviceProvider.GetRequiredService<AlarmsApiClient>();
+            var startup = new Startup(configuration);
+            startup.ConfigureServices(serviceCollection);
 
-            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromMinutes(10)))
-            {
-                var alarms = await client.ReadAllAlarmsAsync(tokenSource.Token);
-                foreach (var alarm in alarms)
-                {
-                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
-                }
-                Console.WriteLine();
+            //var serviceProvider = serviceCollection.BuildServiceProvider();
+            //var emailAgent = serviceProvider.GetRequiredService<IEmailAgent>();
+            //var subject = "[CapitalGain]";
+            //var accountNames = new[] 
+            //{
+            //    "Min-konto",
+            //    "Plus-konto",
+            //    "Aktiesprog-konto"
+            //};
 
-                await client.AddAlarmAsync("Sell Microsoft", "MSFT", 12.3456789M, "USD", AlarmType.Above, tokenSource.Token);
+            //var messageTemplate = new MessageTemplate();
+            //var message = messageTemplate.CreateMessage(accountNames);
+            //await emailAgent.SendHtmlMessageAsync("rofekete@gmail.com", $"{subject} Test", message);
+            //while (true)
+            //{
+            //    var messages = await emailAgent.GetMessagesAsync(new CancellationToken());
+            //    if (messages.Any())
+            //    {
+            //        foreach(var m in messages)
+            //        {
+            //            var accounts = messageTemplate.ParseMessage(m.HtmlBody);
+            //            Console.WriteLine(string.Join("\n", accounts.Select(a => $"{a.Name}: {a.Amount}")));
+            //            Console.WriteLine();
+            //        }
 
-                var alarms2 = await client.ReadAllAlarmsAsync(tokenSource.Token);
-                foreach (var alarm in alarms2)
-                {
-                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
-                }
-                Console.WriteLine();
+            //        await emailAgent.DeleteMessageAsync(messages.Select(m => m.Id), new CancellationToken());
+            //        break;
+            //    }
+            //    else
+            //    {
+            //        await Task.Delay(2000);
+            //    }
+            //}
 
-                await client.DeleteAlarmAsync(2, tokenSource.Token);
+            ////var reminder = serviceProvider.GetRequiredService<CapitalGainReminder>();
 
-                var alarms3 = await client.ReadAllAlarmsAsync(tokenSource.Token);
-                foreach (var alarm in alarms3)
-                {
-                    Console.WriteLine($"{alarm.Id}: {alarm.Name}");
-                }
-                Console.WriteLine();
-            }
+            ////await reminder.ExecuteAsync(new CancellationToken());
         }
     }
 }
