@@ -1,7 +1,9 @@
 ﻿using Common.Core.Email;
+using Common.Database;
 using Common.Primitives.Log;
 using Common.Service.Scheduling;
 using StoxTax.NotificationService.CapitalGain.Configuration;
+using StoxTax.NotificationService.CapitalGain.Database;
 using System;
 using System.Linq;
 using System.Threading;
@@ -12,6 +14,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
     class ScheduledEmailSerialization : IScheduledWork
     {
         private readonly IEmailAgent emailAgent;
+        private readonly IDatabaseComponent<CapitalDataDTO> capitalDataComponent;
         private readonly MessageTemplate messageTemplate;
         private readonly CapitalGainConfiguration configuration;
         private readonly ILogger logger;
@@ -20,10 +23,12 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
 
         public ScheduledEmailSerialization(CapitalGainConfiguration configuration,
                                            IEmailAgent emailAgent,
+                                           IDatabaseComponent<CapitalDataDTO> capitalDataComponent,
                                            MessageTemplate messageTemplate,
                                            ILogger logger)
         {
             this.emailAgent = emailAgent;
+            this.capitalDataComponent = capitalDataComponent;
             this.messageTemplate = messageTemplate;
             this.configuration = configuration;
             this.logger = logger;
@@ -48,6 +53,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                 foreach(var account in accounts)
                 {
                     await logger.LogDebugAsync($"{account.Name}: {account.Amount}");
+                    await capitalDataComponent.CreateItemAsync(account, cancellationToken);
                 }
             }
 
