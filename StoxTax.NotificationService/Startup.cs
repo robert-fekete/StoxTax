@@ -1,4 +1,5 @@
-﻿using Common.Database;
+﻿using Common.Core;
+using Common.Database;
 using Common.Primitives.Initializable;
 using Common.Primitives.Log;
 using Common.Service.Scheduling;
@@ -8,10 +9,14 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using StoxTax.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
 using StoxTax.NotificationService.CapitalGain;
+using StoxTax.NotificationService.CapitalGain.Configuration;
+using StoxTax.NotificationService.CapitalGain.Database;
+using StoxTax.NotificationService.CapitalGain.Reminder;
 
 namespace StoxTax.NotificationService
 {
@@ -31,15 +36,24 @@ namespace StoxTax.NotificationService
         { 
             services.AddGrpc();
 
+            services.RegisterDatabaseConfig(Configuration);
             services.RegisterLogger(Configuration);
 
             services.AddSingleton<IDatabaseSerializer<AlarmDTO>, AlarmDatabaseSerializer>();
             services.AddSingleton<ITableDefinition<AlarmDTO>, AlarmsTableDefinition>();
-
-            services.RegisterDatabaseConfig(Configuration);
             services.RegisterDatabaseComponent<AlarmDTO>();
 
-            services.AddSingleton<IScheduledWork, CapitalGainReminder>();
+
+            services.Configure<CapitalGainConfiguration>(Configuration.GetSection("CapitalGain"));
+            services.AddSingleton(sp => sp.GetRequiredService<IOptions<CapitalGainConfiguration>>().Value);
+
+            services.AddSingleton<IDatabaseComponent<AccountDTO>, FakeAccountRepo>();
+            services.AddSingleton<MessageTemplate>();
+            services.AddSingleton<IScheduledWork, ScheduledReminder>();
+            services.AddSingleton<IScheduledWork, ScheduledEmailSerialization>();
+
+            services.RegisterEmail(Configuration);
+
             services.AddHostedService<SchedulingService>();
         }
 

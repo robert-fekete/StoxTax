@@ -9,12 +9,14 @@
   <ItemGroup>
     <PackageReference Include="Common.Primitives" Version="1.0.3" />
     <PackageReference Include="Grpc.AspNetCore" Version="2.24.0" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.11.24" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="3.1.7" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\StoxTax.AlarmsApi\StoxTax.AlarmsApi.csproj" />
+    <ProjectReference Include="..\Submodules\common.core\Common.Core\Common.Core.csproj" />
     <ProjectReference Include="..\Submodules\common.database\Common.Database\Common.Database.csproj" />
     <ProjectReference Include="..\Submodules\common.service\Common.Service\Common.Service.csproj" />
   </ItemGroup>
