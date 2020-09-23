@@ -1,6 +1,5 @@
 ﻿using Common.Core;
 using Common.Database;
-using Common.Primitives.Initializable;
 using Common.Primitives.Log;
 using Common.Service.Scheduling;
 using Microsoft.AspNetCore.Builder;
@@ -10,7 +9,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
-using StoxTax.Apis;
+using StoxTax.Apis.Alarms;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
 using StoxTax.NotificationService.CapitalGain;

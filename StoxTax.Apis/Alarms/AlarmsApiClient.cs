@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace StoxTax.Apis.Client
+namespace StoxTax.Apis.Alarms
 {
     public class AlarmsApiClient
     {

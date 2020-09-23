@@ -1,5 +1,5 @@
 ﻿using Newtonsoft.Json;
-using StoxTax.Apis;
+using StoxTax.Apis.Alarms;
 
 namespace StoxTax.NotificationService.AlarmsApi.Database
 {

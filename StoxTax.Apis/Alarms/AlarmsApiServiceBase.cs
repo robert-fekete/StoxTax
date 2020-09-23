@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace StoxTax.Apis.Server
+namespace StoxTax.Apis.Alarms
 {
     public abstract class AlarmsApiServiceBase : AlarmsApi.AlarmsApiBase
     {

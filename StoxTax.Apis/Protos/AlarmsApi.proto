@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option csharp_namespace = "StoxTax.Apis";
+option csharp_namespace = "StoxTax.Apis.Alarms";
 
 package stoxtax_apis;
 

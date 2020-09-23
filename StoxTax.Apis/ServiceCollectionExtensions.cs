@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using StoxTax.Apis.Client;
+using StoxTax.Apis.Alarms;
 using StoxTax.Apis.Configuration;
 
 namespace StoxTax.Apis

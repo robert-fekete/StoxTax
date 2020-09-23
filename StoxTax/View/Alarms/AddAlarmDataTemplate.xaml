@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:alarmsApi="clr-namespace:StoxTax.AlarmsApi;assembly=StoxTax.AlarmsApi"
+                    xmlns:alarmsApi="clr-namespace:StoxTax.Apis.Alarms;assembly=StoxTax.Apis"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime">
     
     <ResourceDictionary.MergedDictionaries>
