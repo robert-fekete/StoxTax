@@ -25,7 +25,7 @@
                 <ResourceDictionary Source="View/Inventory/InventoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Sales/SalesMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Alarms/AlarmsDataTemplate.xaml"/>
-                <ResourceDictionary Source="View/CapitalData/CapitalGainDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/CapitalGain/CapitalGainDataTemplate.xaml"/>
                 <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
             </ResourceDictionary.MergedDictionaries>
 
