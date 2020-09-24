@@ -25,6 +25,7 @@
                 ThresholdSerialized = value.ToString();
             }
         }
+
         public AlarmType Type 
         {
             get => (AlarmType)TypeSerialized;
