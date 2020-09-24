@@ -10,10 +10,21 @@ namespace StoxTax.View
         {
             try
             {
-                var value = (decimal)values[0];
                 var currency = (string)values[1];
+                if (values[0] is decimal decimalValue)
+                {
+                    return $"{decimalValue:#,0.##} {currency}";
+                }
+                else if (values[0] is int integerValue)
+                {
+                    return $"{integerValue} {currency}";
+                }
+                else if (values[0] is string stringValue)
+                {
+                    return $"{stringValue} {currency}";
+                }
 
-                return $"{value:#,0.##} {currency}";
+                return null;
             }
             catch (InvalidCastException)
             {
