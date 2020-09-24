@@ -20,7 +20,7 @@ namespace StoxTax.NotificationService.AlarmsApi.Database
 
         public Alarm GetItem(DbDataReader reader)
         {
-            var id = long.Parse(reader.GetString(0));
+            var id = reader.GetInt64(0);
             var blob = reader.GetString(1);
 
             var alarmDto = Deserialize(blob);

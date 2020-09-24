@@ -21,7 +21,7 @@ namespace StoxTax.NotificationService.CapitalGain.Database
 
         public CapitalData GetItem(DbDataReader reader)
         {
-            var id = long.Parse(reader.GetString(0));
+            var id = reader.GetInt64(0);
             var accountName = reader.GetString(1);
             var amount = reader.GetInt32(2);
             var date = DeserializeDate(reader.GetString(3));
