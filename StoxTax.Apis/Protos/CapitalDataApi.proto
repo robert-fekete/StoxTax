@@ -1,0 +1,33 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "StoxTax.Apis.CapitalData";
+
+package stoxtax_apis;
+
+service CapitalDataApi {
+  rpc AddCapitalData (AddCapitalDataRequest) returns (AddCapitalDataResponse);
+  rpc ReadCapitalData (ReadCapitalDataRequest) returns (stream ReadCapitalDataResponse);
+}
+
+
+message AddCapitalDataRequest{
+    CapitalData data = 1;
+}
+
+message AddCapitalDataResponse{
+
+}
+
+message ReadCapitalDataRequest{
+
+}
+
+message ReadCapitalDataResponse{
+    CapitalData data = 1;
+}
+
+message CapitalData{
+    string accountName = 1;
+    int32 amount = 2;
+    string dateSerialized = 3;
+}
