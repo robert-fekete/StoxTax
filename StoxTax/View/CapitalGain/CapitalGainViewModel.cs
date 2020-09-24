@@ -14,7 +14,7 @@ namespace StoxTax.View.CapitalGain
             Date = date;
         }
 
-        public CapitalGainViewModel(Apis.CapitalData.CapitalData c)
+        public CapitalGainViewModel(Apis.CapitalGain.CapitalData c)
         {
             AccountName = c.AccountName;
             Amount = c.Amount.ToString();

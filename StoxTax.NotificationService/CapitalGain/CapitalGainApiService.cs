@@ -1,6 +1,6 @@
 ﻿using Common.Database;
 using Common.Primitives.Log;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -8,18 +8,18 @@ using System.Threading.Tasks;
 
 namespace StoxTax.NotificationService.CapitalGain
 {
-    class CapitalDataApiService : CapitalDataApiServiceBase
+    class CapitalGainApiService : CapitalGainApiServiceBase
     {
         private readonly IDatabaseComponent<CapitalData> capitalDataComponent;
         private readonly ILogger logger;
 
-        public CapitalDataApiService(IDatabaseComponent<CapitalData> capitalDataComponent, ILogger logger)
+        public CapitalGainApiService(IDatabaseComponent<CapitalData> capitalDataComponent, ILogger logger)
         {
             this.capitalDataComponent = capitalDataComponent;
             this.logger = logger;
         }
 
-        public override async Task AddCapitalDataAsync(CapitalData newData, CancellationToken cancellationToken)
+        public override async Task AddCapitalGainAsync(CapitalData newData, CancellationToken cancellationToken)
         {
             await logger.LogDebugAsync($"Adding capital data {newData.AccountName}: {newData.Amount}");
             try
@@ -33,7 +33,7 @@ namespace StoxTax.NotificationService.CapitalGain
             }
         }
 
-        public override async Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalDataAsync(CancellationToken cancellationToken)
+        public override async Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalGainAsync(CancellationToken cancellationToken)
         {
             return await capitalDataComponent.GetAllItemsAsync(cancellationToken);
         }

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace StoxTax.Apis.CapitalData
+namespace StoxTax.Apis.CapitalGain
 {
     public partial class CapitalData
     {

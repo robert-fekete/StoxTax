@@ -10,7 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using StoxTax.Apis.Alarms;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
 using StoxTax.NotificationService.CapitalGain;
@@ -73,7 +73,7 @@ namespace StoxTax.NotificationService
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapGrpcService<AlarmsApiService>();
-                endpoints.MapGrpcService<CapitalDataApiService>();
+                endpoints.MapGrpcService<CapitalGainApiService>();
 
                 endpoints.MapGet("/", async context =>
                 {

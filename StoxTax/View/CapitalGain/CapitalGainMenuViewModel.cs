@@ -1,7 +1,7 @@
 ﻿using Common.Primitives.Log;
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,12 +18,12 @@ namespace StoxTax.View.CapitalGain
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly List<string> accounts = new List<string>();
-        private readonly CapitalDataApiClient client;
+        private readonly CapitalGainApiClient client;
         private readonly ILogger logger;
 
         private List<CapitalGainViewModel> data = new List<CapitalGainViewModel>();
 
-        public CapitalGainMenuViewModel(CapitalDataApiClient client, ILogger logger)
+        public CapitalGainMenuViewModel(CapitalGainApiClient client, ILogger logger)
         {
             this.client = client;
             this.logger = logger;
@@ -48,7 +48,7 @@ namespace StoxTax.View.CapitalGain
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
                 {
                     var loadDialog = new LoadingWindow("Loading capital data...");
-                    var task = Task.Run(async () => await client.ReadAllCapitalDataAsync(tokenSource.Token), tokenSource.Token);
+                    var task = Task.Run(async () => await client.ReadAllCapitalGainAsync(tokenSource.Token), tokenSource.Token);
                     var data = await loadDialog.ShowDialogAsync(task);
                     RefreshCollectionView(data);
                     
@@ -70,7 +70,7 @@ namespace StoxTax.View.CapitalGain
             }
         }
 
-        private void RefreshCollectionView(IReadOnlyCollection<Apis.CapitalData.CapitalData> capitalData)
+        private void RefreshCollectionView(IReadOnlyCollection<Apis.CapitalGain.CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
             // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
@@ -113,8 +113,8 @@ namespace StoxTax.View.CapitalGain
 
                 foreach (var account in addCapitalData.Accounts)
                 {
-                    Apis.CapitalData.CapitalData newCapitalData = new Apis.CapitalData.CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
-                    await client.AddCapitalDataAsync(newCapitalData, tokenSource.Token);
+                    Apis.CapitalGain.CapitalData newCapitalData = new Apis.CapitalGain.CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
+                    await client.AddCapitalGainAsync(newCapitalData, tokenSource.Token);
                     data.Add(new CapitalGainViewModel(newCapitalData));
                 }
 

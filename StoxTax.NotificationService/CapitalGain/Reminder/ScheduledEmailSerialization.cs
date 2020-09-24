@@ -2,7 +2,7 @@
 using Common.Database;
 using Common.Primitives.Log;
 using Common.Service.Scheduling;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using StoxTax.NotificationService.CapitalGain.Configuration;
 using StoxTax.NotificationService.CapitalGain.Database;
 using System;

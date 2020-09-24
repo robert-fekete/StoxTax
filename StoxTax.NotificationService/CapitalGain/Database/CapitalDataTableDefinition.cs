@@ -1,5 +1,5 @@
 ﻿using Common.Database;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using System.Collections.Generic;
 
 namespace StoxTax.NotificationService.CapitalGain.Database

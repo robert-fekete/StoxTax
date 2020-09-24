@@ -5,36 +5,36 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace StoxTax.Apis.CapitalData
+namespace StoxTax.Apis.CapitalGain
 {
-    public class CapitalDataApiClient
+    public class CapitalGainApiClient
     {
         private readonly ClientConfiguration configuration;
 
-        internal CapitalDataApiClient(ClientConfiguration configuration)
+        internal CapitalGainApiClient(ClientConfiguration configuration)
         {
             this.configuration = configuration;
         }
 
-        public async Task AddCapitalDataAsync(CapitalData data, CancellationToken cancellationToken)
+        public async Task AddCapitalGainAsync(CapitalData data, CancellationToken cancellationToken)
         {
             using (var channel = CreateChannel())
             {
-                var client = new CapitalDataApi.CapitalDataApiClient(channel);
-                var request = new AddCapitalDataRequest() { Data = data };
+                var client = new CapitalGainApi.CapitalGainApiClient(channel);
+                var request = new AddCapitalGainRequest() { Data = data };
 
-                await client.AddCapitalDataAsync(request, cancellationToken: cancellationToken);
+                await client.AddCapitalGainAsync(request, cancellationToken: cancellationToken);
             }
         }
 
-        public async Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalDataAsync(CancellationToken cancellationToken)
+        public async Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalGainAsync(CancellationToken cancellationToken)
         {
             using (var channel = CreateChannel())
             {
-                var client = new CapitalDataApi.CapitalDataApiClient(channel);
-                var request = new ReadCapitalDataRequest();
+                var client = new CapitalGainApi.CapitalGainApiClient(channel);
+                var request = new ReadCapitalGainRequest();
 
-                var call = client.ReadCapitalData(request, cancellationToken: cancellationToken);
+                var call = client.ReadCapitalGain(request, cancellationToken: cancellationToken);
 
                 var result = new List<CapitalData>();
                 await foreach (var response in call.ResponseStream.ReadAllAsync())

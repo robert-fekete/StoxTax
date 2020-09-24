@@ -4,7 +4,7 @@ using System.Text;
 using System.Linq;
 using StoxTax.NotificationService.CapitalGain.Database;
 using System;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 
 namespace StoxTax.NotificationService.CapitalGain
 {

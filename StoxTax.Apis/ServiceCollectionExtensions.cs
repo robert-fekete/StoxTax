@@ -2,7 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using StoxTax.Apis.Alarms;
-using StoxTax.Apis.CapitalData;
+using StoxTax.Apis.CapitalGain;
 using StoxTax.Apis.Configuration;
 
 namespace StoxTax.Apis
@@ -14,7 +14,7 @@ namespace StoxTax.Apis
             services.Configure<ClientConfiguration>(configuration.GetSection("NotificationService"));
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<ClientConfiguration>>().Value);
             services.AddSingleton(sp => new AlarmsApiClient(sp.GetRequiredService<ClientConfiguration>()));
-            services.AddSingleton(sp => new CapitalDataApiClient(sp.GetRequiredService<ClientConfiguration>()));
+            services.AddSingleton(sp => new CapitalGainApiClient(sp.GetRequiredService<ClientConfiguration>()));
         }
     }
 }
