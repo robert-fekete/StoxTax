@@ -53,8 +53,15 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                 var accounts = messageTemplate.ParseMessage(m.HtmlBody);
                 foreach(var account in accounts)
                 {
-                    await logger.LogDebugAsync($"{account.AccountName}: {account.Amount}");
-                    await capitalDataComponent.CreateItemAsync(account, cancellationToken);
+                    try
+                    {
+                        await logger.LogDebugAsync($"{account.AccountName}: {account.Amount}");
+                        await capitalDataComponent.CreateItemAsync(account, cancellationToken);
+                    }
+                    catch(Exception ex)
+                    {
+                        await logger.LogErrorAsync("Failed to add capital data", ex, cancellationToken);
+                    }
                 }
             }
 
