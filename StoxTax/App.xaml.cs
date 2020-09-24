@@ -51,7 +51,7 @@ namespace StoxTax
 
         private void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
-            services.RegisterAlarmsApiClient(configuration);
+            services.RegisterApiClients(configuration);
 
             services.RegisterLogger(configuration);
             services.AddSingleton<LoggerViewModel>();
