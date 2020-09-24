@@ -47,6 +47,19 @@ namespace StoxTax.Apis.CapitalData
             }
         }
 
+        public Task<IReadOnlyCollection<string>> GetAccountNamesAsync(CancellationToken cancellation)
+        {
+            return Task.FromResult<IReadOnlyCollection<string>>(new[]
+            {
+                "Min-konto",
+                "Plus-konto",
+                "Stox-konto",
+                "Aktiesparekonto",
+                "Aktiespare depot",
+                "Normal depot",
+            });
+        }
+
         private GrpcChannel CreateChannel()
         {
             return GrpcChannel.ForAddress(configuration.Endpoint);
