@@ -4,6 +4,7 @@ using System.Text;
 using System.Linq;
 using StoxTax.NotificationService.CapitalGain.Database;
 using System;
+using StoxTax.Apis.CapitalData;
 
 namespace StoxTax.NotificationService.CapitalGain
 {
@@ -35,14 +36,14 @@ namespace StoxTax.NotificationService.CapitalGain
             return builder.ToString();
         }
 
-        public IEnumerable<CapitalDataDTO> ParseMessage(string body)
+        public IEnumerable<CapitalData> ParseMessage(string body)
         {
             var doc = new HtmlDocument();
             doc.LoadHtml(body);
             var accounts = doc.DocumentNode.SelectNodes("//div/table/tbody/tr")
-                          .Select(n => new CapitalDataDTO(n.ChildNodes.First(td => td.Name == "td").InnerText.Trim(),
-                                                          int.Parse(n.ChildNodes.Last(td => td.Name == "td").InnerText),
-                                                          DateTime.Today));
+                          .Select(n => new CapitalData(n.ChildNodes.First(td => td.Name == "td").InnerText.Trim(),
+                                                       int.Parse(n.ChildNodes.Last(td => td.Name == "td").InnerText),
+                                                       DateTime.Today));
 
             return accounts;
         }

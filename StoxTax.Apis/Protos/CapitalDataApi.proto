@@ -27,7 +27,8 @@ message ReadCapitalDataResponse{
 }
 
 message CapitalData{
-    string accountName = 1;
-    int32 amount = 2;
-    string dateSerialized = 3;
+    int64 id = 1;
+    string accountName = 2;
+    int32 amount = 3;
+    string dateSerialized = 4;
 }

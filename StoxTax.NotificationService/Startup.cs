@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using StoxTax.Apis.Alarms;
+using StoxTax.Apis.CapitalData;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
 using StoxTax.NotificationService.CapitalGain;
@@ -47,9 +48,9 @@ namespace StoxTax.NotificationService
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<CapitalGainConfiguration>>().Value);
 
             services.AddSingleton<IDatabaseComponent<AccountDTO>, FakeAccountRepo>();
-            services.AddSingleton<IDatabaseSerializer<CapitalDataDTO>, CapitalDataDatabaseSerializer>();
-            services.AddSingleton<ITableDefinition<CapitalDataDTO>, CapitalDataTableDefinition>();
-            services.RegisterDatabaseComponent<CapitalDataDTO>();
+            services.AddSingleton<IDatabaseSerializer<CapitalData>, CapitalDataDatabaseSerializer>();
+            services.AddSingleton<ITableDefinition<CapitalData>, CapitalDataTableDefinition>();
+            services.RegisterDatabaseComponent<CapitalData>();
             services.AddSingleton<MessageTemplate>();
             services.AddSingleton<IScheduledWork, ScheduledReminder>();
             services.AddSingleton<IScheduledWork, ScheduledEmailSerialization>();
@@ -72,6 +73,7 @@ namespace StoxTax.NotificationService
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapGrpcService<AlarmsApiService>();
+                endpoints.MapGrpcService<CapitalDataApiService>();
 
                 endpoints.MapGet("/", async context =>
                 {
