@@ -17,6 +17,7 @@ namespace StoxTax.View.CapitalData
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        private readonly List<string> accounts = new List<string>();
         private readonly CapitalDataApiClient client;
         private readonly ILogger logger;
 
@@ -30,15 +31,15 @@ namespace StoxTax.View.CapitalData
             CapitalDataView = new CollectionViewSource().View;
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
-            //AddCapitalDataSuccessCommand = new CustomCommand(AddCapitalDataSuccessAsync, logger);
-            //AddCapitalDataFailureCommand = new CustomCommand(AddCapitalDataFailureAsync, logger);
+            AddCapitalDataSuccessCommand = new CustomCommand(AddCapitalDataSuccessAsync, logger);
+            AddCapitalDataFailureCommand = new CustomCommand(AddCapitalDataFailureAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
         public ICommand AddCapitalDataSuccessCommand { get; }
         public ICommand AddCapitalDataFailureCommand { get; }
         public ICollectionView CapitalDataView { get; private set; }
-        public AddCapitalDataViewModel? NewCapitalData { get; }
+        public AddCapitalDataViewModel? NewCapitalData { get; private set; }
         
         private async Task OnLoadAsync(object arg)
         {
@@ -46,11 +47,17 @@ namespace StoxTax.View.CapitalData
             {
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
                 {
-                    var loadDialog = new LoadingWindow("Loading...");
+                    var loadDialog = new LoadingWindow("Loading capital data...");
                     var task = Task.Run(async () => await client.ReadAllCapitalDataAsync(tokenSource.Token), tokenSource.Token);
                     var data = await loadDialog.ShowDialogAsync(task);
-
                     RefreshCollectionView(data);
+                    
+                    var loadDialog2 = new LoadingWindow("Loading accounts...");
+                    var task2 = Task.Run(async () => await client.GetAccountNamesAsync(tokenSource.Token), tokenSource.Token);
+                    var accountResult = await loadDialog2.ShowDialogAsync(task2);
+                    accounts.Clear();
+                    accounts.AddRange(accountResult);
+                    ResetNewCapitalData();
                 }
             }
             catch (TaskCanceledException)
@@ -66,9 +73,11 @@ namespace StoxTax.View.CapitalData
         private void RefreshCollectionView(IReadOnlyCollection<Apis.CapitalData.CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalDataViewModel(c)).ToList();
+            // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
             CapitalDataView = CollectionViewSource.GetDefaultView(data);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CapitalDataView)));
 
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalDataViewModel.Date), ListSortDirection.Descending));
             CapitalDataView.Refresh();
         }
 
@@ -87,28 +96,43 @@ namespace StoxTax.View.CapitalData
         //    }
         //}
 
-        //private async Task AddCapitalDataSuccessAsync(object arg)
-        //{
-        //    if (!(arg is AddCapitalDataViewModel alarm))
-        //    {
-        //        return;
-        //    }
-
-        //    await addAlarmViewModel.AddAlarmAsync(alarm);
-
-        //    alarms.Add(alarm);
-        //    CapitalDataView.Refresh();
-        //    ResetAlarm();
-        //}
-
-        //private Task AddCapitalDataFailureAsync(object arg)
-        //{
-        //    ResetAlarm();
-        //    return Task.CompletedTask;
-        //}
-
-        private void ResetAlarm()
+        private async Task AddCapitalDataSuccessAsync(object arg)
         {
+            if (!(arg is AddCapitalDataViewModel addCapitalData))
+            {
+                return;
+            }
+
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+            {
+                if (!addCapitalData.IsValid(out var message))
+                {
+                    await logger.LogInfoAsync($"Invalid capital data wasn't saved: {message}", tokenSource.Token);
+                    return;
+                }
+
+                foreach (var account in addCapitalData.Accounts)
+                {
+                    Apis.CapitalData.CapitalData newCapitalData = new Apis.CapitalData.CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
+                    await client.AddCapitalDataAsync(newCapitalData, tokenSource.Token);
+                    data.Add(new CapitalDataViewModel(newCapitalData));
+                }
+
+            }
+
+            CapitalDataView.Refresh();
+            ResetNewCapitalData();
+        }
+
+        private Task AddCapitalDataFailureAsync(object arg)
+        {
+            ResetNewCapitalData();
+            return Task.CompletedTask;
+        }
+
+        private void ResetNewCapitalData()
+        {
+            NewCapitalData = new AddCapitalDataViewModel(accounts);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NewCapitalData)));
         }
     }

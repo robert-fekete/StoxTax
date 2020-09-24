@@ -1,9 +1,13 @@
 ﻿using System;
+using System.ComponentModel;
 
 namespace StoxTax.View.CapitalData
 {
-    class CapitalDataViewModel
+    class CapitalDataViewModel : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private string amount = string.Empty;
+
         public CapitalDataViewModel(string accountName, DateTime date)
         {
             AccountName = accountName;
@@ -18,7 +22,16 @@ namespace StoxTax.View.CapitalData
         }
 
         public string AccountName { get; }
-        public string? Amount { get; set; }
+        public string Amount 
+        {
+            get => amount;
+            set
+            {
+                amount = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Amount)));
+            }
+        }
         public DateTime Date { get; }
+
     }
 }
