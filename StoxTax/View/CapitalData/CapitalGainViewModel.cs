@@ -1,20 +1,20 @@
 ﻿using System;
 using System.ComponentModel;
 
-namespace StoxTax.View.CapitalData
+namespace StoxTax.View.CapitalGain
 {
-    class CapitalDataViewModel : INotifyPropertyChanged
+    class CapitalGainViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         private string amount = string.Empty;
 
-        public CapitalDataViewModel(string accountName, DateTime date)
+        public CapitalGainViewModel(string accountName, DateTime date)
         {
             AccountName = accountName;
             Date = date;
         }
 
-        public CapitalDataViewModel(Apis.CapitalData.CapitalData c)
+        public CapitalGainViewModel(Apis.CapitalData.CapitalData c)
         {
             AccountName = c.AccountName;
             Amount = c.Amount.ToString();

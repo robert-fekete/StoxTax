@@ -37,7 +37,7 @@
     <Page Update="View\Alarms\AlarmsDataTemplate.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="View\CapitalData\CapitalDataDataTemplate.xaml">
+    <Page Update="View\CapitalData\CapitalGainDataTemplate.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="View\Sales\SalesMenuDataTemplate.xaml">

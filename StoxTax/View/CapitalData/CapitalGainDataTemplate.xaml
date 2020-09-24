@@ -10,7 +10,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
-        <ResourceDictionary Source="AddCapitalDataDataTemplate.xaml"/>
+        <ResourceDictionary Source="AddCapitalGainDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
@@ -30,7 +30,7 @@
         </Label>
     </DataTemplate>-->
 
-    <DataTemplate x:Key="CapitalDataDataTemplate">
+    <DataTemplate x:Key="CapitalGainDataTemplate">
         <Grid>
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded" >
@@ -52,7 +52,7 @@
                     <Button.Command>
                         <dialogs:ModalWindowCommand Title="Add capital"
                                                     Content="{Binding NewCapitalData}"
-                                                    ContentTemplate="{StaticResource AddCapitalDataDataTemplate}"
+                                                    ContentTemplate="{StaticResource AddCapitalGainDataTemplate}"
                                                     OkCommand="{Binding AddCapitalDataSuccessCommand}"
                                                     CancelCommand="{Binding AddCapitalDataFailureCommand}"
                                                     ButtonType="OkCancelButtons"/>

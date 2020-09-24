@@ -3,18 +3,18 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace StoxTax.View.CapitalData
+namespace StoxTax.View.CapitalGain
 {
-    class AddCapitalDataViewModel : INotifyPropertyChanged, IValidatable
+    class AddCapitalGainViewModel : INotifyPropertyChanged, IValidatable
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public AddCapitalDataViewModel(IEnumerable<string> accounts)
+        public AddCapitalGainViewModel(IEnumerable<string> accounts)
         {
-            var temp = new List<CapitalDataViewModel>();
+            var temp = new List<CapitalGainViewModel>();
             foreach (var account in accounts)
             {
-                var viewModel = new CapitalDataViewModel(account, DateTime.Today);
+                var viewModel = new CapitalGainViewModel(account, DateTime.Today);
                 viewModel.PropertyChanged += OnAccountChanged;
                 temp.Add(viewModel);
             }
@@ -27,7 +27,7 @@ namespace StoxTax.View.CapitalData
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Accounts)));
         }
 
-        public IEnumerable<CapitalDataViewModel> Accounts { get; }
+        public IEnumerable<CapitalGainViewModel> Accounts { get; }
 
         public bool IsValid(out string message)
         {

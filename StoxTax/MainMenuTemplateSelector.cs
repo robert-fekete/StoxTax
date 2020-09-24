@@ -1,6 +1,6 @@
 ﻿using Common.UserInterface.Log;
 using StoxTax.View.Alarms;
-using StoxTax.View.CapitalData;
+using StoxTax.View.CapitalGain;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
@@ -48,7 +48,7 @@ namespace StoxTax
             {
                 return AlarmsTemplate;
             }
-            else if(item is CapitalDataMenuViewModel)
+            else if(item is CapitalGainMenuViewModel)
             {
                 return CapitalDataTemplate;
             }

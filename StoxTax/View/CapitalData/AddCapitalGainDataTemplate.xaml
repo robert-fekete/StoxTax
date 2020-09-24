@@ -22,7 +22,7 @@
         </Setter>
     </Style>
     
-    <DataTemplate x:Key="AddCapitalDataDataTemplate">
+    <DataTemplate x:Key="AddCapitalGainDataTemplate">
         <Grid>
             <ListView ItemsSource="{Binding Accounts}"
                       Background="Transparent"

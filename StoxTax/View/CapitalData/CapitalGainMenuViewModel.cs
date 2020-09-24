@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Input;
 
-namespace StoxTax.View.CapitalData
+namespace StoxTax.View.CapitalGain
 {
-    class CapitalDataMenuViewModel : INotifyPropertyChanged
+    class CapitalGainMenuViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -21,9 +21,9 @@ namespace StoxTax.View.CapitalData
         private readonly CapitalDataApiClient client;
         private readonly ILogger logger;
 
-        private List<CapitalDataViewModel> data = new List<CapitalDataViewModel>();
+        private List<CapitalGainViewModel> data = new List<CapitalGainViewModel>();
 
-        public CapitalDataMenuViewModel(CapitalDataApiClient client, ILogger logger)
+        public CapitalGainMenuViewModel(CapitalDataApiClient client, ILogger logger)
         {
             this.client = client;
             this.logger = logger;
@@ -39,7 +39,7 @@ namespace StoxTax.View.CapitalData
         public ICommand AddCapitalDataSuccessCommand { get; }
         public ICommand AddCapitalDataFailureCommand { get; }
         public ICollectionView CapitalDataView { get; private set; }
-        public AddCapitalDataViewModel? NewCapitalData { get; private set; }
+        public AddCapitalGainViewModel? NewCapitalData { get; private set; }
         
         private async Task OnLoadAsync(object arg)
         {
@@ -72,12 +72,12 @@ namespace StoxTax.View.CapitalData
 
         private void RefreshCollectionView(IReadOnlyCollection<Apis.CapitalData.CapitalData> capitalData)
         {
-            data = capitalData.Select(c => new CapitalDataViewModel(c)).ToList();
+            data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
             // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
             CapitalDataView = CollectionViewSource.GetDefaultView(data);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CapitalDataView)));
 
-            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalDataViewModel.Date), ListSortDirection.Descending));
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Date), ListSortDirection.Descending));
             CapitalDataView.Refresh();
         }
 
@@ -98,7 +98,7 @@ namespace StoxTax.View.CapitalData
 
         private async Task AddCapitalDataSuccessAsync(object arg)
         {
-            if (!(arg is AddCapitalDataViewModel addCapitalData))
+            if (!(arg is AddCapitalGainViewModel addCapitalData))
             {
                 return;
             }
@@ -115,7 +115,7 @@ namespace StoxTax.View.CapitalData
                 {
                     Apis.CapitalData.CapitalData newCapitalData = new Apis.CapitalData.CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
                     await client.AddCapitalDataAsync(newCapitalData, tokenSource.Token);
-                    data.Add(new CapitalDataViewModel(newCapitalData));
+                    data.Add(new CapitalGainViewModel(newCapitalData));
                 }
 
             }
@@ -132,7 +132,7 @@ namespace StoxTax.View.CapitalData
 
         private void ResetNewCapitalData()
         {
-            NewCapitalData = new AddCapitalDataViewModel(accounts);
+            NewCapitalData = new AddCapitalGainViewModel(accounts);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NewCapitalData)));
         }
     }
