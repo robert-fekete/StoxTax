@@ -1,0 +1,131 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:dialogs="clr-namespace:Common.UserInterface.ModalWindows;assembly=Common.UserInterface"
+                    xmlns:view="clr-namespace:StoxTax.View"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <ResourceDictionary.MergedDictionaries>
+        <themes:ThemeResourceDictionary/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+        <ResourceDictionary Source="AddCapitalDataDataTemplate.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <view:CurrencyConverter x:Key="CurrencyConverter"/>
+    
+    <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
+
+    <system:String x:Key="DKK">DKK</system:String>
+    
+    <!--<DataTemplate x:Key="DeleteConfirmationWindow">
+        <Label Margin="6, 0, 10, 10"
+               Width="260"
+               Style="{StaticResource DefaultLabelStyle}">
+            <Label.Content>
+                <AccessText TextWrapping="Wrap" 
+                            Text="{Binding Name, StringFormat=Do you want to delete \'{0}\'?}"/>
+            </Label.Content>
+        </Label>
+    </DataTemplate>-->
+
+    <DataTemplate x:Key="CapitalDataDataTemplate">
+        <Grid>
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Loaded" >
+                    <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button Content="Add Capital data..."
+                        Grid.Row="0"
+                        Width="140"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource DefaultButtonStyle}">
+                    <Button.Command>
+                        <dialogs:ModalWindowCommand Title="Add capital"
+                                                    Content="{Binding NewCapitalData}"
+                                                    ContentTemplate="{StaticResource AddCapitalDataDataTemplate}"
+                                                    OkCommand="{Binding AddCapitalDataSuccessCommand}"
+                                                    CancelCommand="{Binding AddCapitalDataFailureCommand}"
+                                                    ButtonType="OkCancelButtons"/>
+                    </Button.Command>
+                </Button>
+
+
+                <DataGrid ItemsSource="{Binding CapitalDataView}"
+                          Grid.Row="1"
+                          CanUserAddRows="False"
+                          Style="{StaticResource DefaultTableStyle}"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Account name"
+                                            Binding="{Binding AccountName}"
+                                            IsReadOnly="True"
+                                            Width="200"/>
+
+                        <DataGridTextColumn Header="Amount"
+                                            IsReadOnly="True"
+                                            Width="120">
+                            <DataGridTextColumn.Binding>
+                                <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                    <Binding Path="Amount"/>
+                                    <Binding Source="{StaticResource DKK}"/>
+                                </MultiBinding>
+                            </DataGridTextColumn.Binding>
+                        </DataGridTextColumn>
+                        
+                        <DataGridTextColumn Header="Date"
+                                            Binding="{Binding Date, StringFormat='dd/MM/yy'}"
+                                            IsReadOnly="True"
+                                            Width="120"/>
+                        
+                        <!--<DataGridTemplateColumn Header="Delete"
+                                                IsReadOnly="True"
+                                                Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    --><!--<Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource DefaultButtonStyle}">--><!--
+                                    <Button Style="{StaticResource DefaultButtonStyle}">
+                                        <Button.Command>
+                                            <dialogs:ModalWindowCommand Title="Delete alarm"
+                                                                        Content="{Binding}"
+                                                                        ContentTemplate="{StaticResource DeleteConfirmationWindow}"
+                                                                        OkCommand="{ Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                                                        ButtonType="OkCancelButtons"/>
+                                        </Button.Command>
+                                        <Button.Template>
+                                            <ControlTemplate>
+                                                <Border Background="Transparent">
+                                                    <Path Style="{StaticResource DeleteSymbol}"
+                                                          Stretch="Uniform">
+                                                    </Path>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource HighlightForeground}"/>
+                                                        <Setter Property="Cursor" Value="Hand"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>-->
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

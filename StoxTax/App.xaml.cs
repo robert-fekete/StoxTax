@@ -10,6 +10,7 @@ using StoxTax.Core.Accounting;
 using StoxTax.Core.Import;
 using StoxTax.Database;
 using StoxTax.View.Alarms;
+using StoxTax.View.CapitalData;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
@@ -78,6 +79,8 @@ namespace StoxTax
 
             services.AddSingleton<AlarmsViewModel>();
             services.AddSingleton<AddAlarmViewModel>();
+
+            services.AddSingleton<CapitalDataMenuViewModel>();
 
             services.RegisterDatabaseConfig(configuration);
             services.RegisterDatabaseComponent<Transaction>();
