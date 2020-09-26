@@ -28,8 +28,11 @@ namespace StoxTax.NotificationService.CapitalGain
             }
             catch(InvalidOperationException ex)
             {
-                // TODO proper exception handling
                 await logger.LogWarningAsync("Duplicate capital data", ex);
+            }
+            catch (Exception ex)
+            {
+                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
             }
         }
 

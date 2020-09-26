@@ -21,19 +21,18 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         public override async Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken)
         {
-            // TODO Add logging
-            System.Console.WriteLine();
-            System.Console.WriteLine($"New alarm: {newAlarm.Name}");
-            System.Console.WriteLine();
-
+            await logger.LogInfoAsync($"Adding new alarm: '{newAlarm.Name}' for '{newAlarm.StockSymbol}'.");
             try
             {
                 await alarmsComponent.CreateItemAsync(newAlarm, cancellationToken);
             }
             catch(InvalidOperationException ex)
             {
-                // TODO proper exception handling
-                await logger.LogWarningAsync("Duplicate alarm id", ex);
+                await logger.LogWarningAsync("Duplicate alarm id", ex, cancellationToken);
+            }
+            catch (Exception ex)
+            {
+                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
             }
         }
 
@@ -44,15 +43,18 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         public override async Task DeleteAlarmAsync(long id, CancellationToken cancellationToken)
         {
-            // TODO Add logging
+            await logger.LogInfoAsync($"Deleting alarm with id '{id}'", cancellationToken);
             try
             { 
                await alarmsComponent.DeleteItemAsync(id, cancellationToken);
             }
             catch(InvalidOperationException ex)
             {
-                // TODO proper exception handling
-                await logger.LogWarningAsync("Alarm was not found with the given id", ex);
+                await logger.LogWarningAsync("Alarm was not found with the given id", ex, cancellationToken);
+            }
+            catch(Exception ex)
+            {
+                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
             }
         }
     }
