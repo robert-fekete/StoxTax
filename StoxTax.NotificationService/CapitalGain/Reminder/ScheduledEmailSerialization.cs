@@ -6,6 +6,7 @@ using StoxTax.Apis.CapitalGain;
 using StoxTax.NotificationService.CapitalGain.Configuration;
 using StoxTax.NotificationService.CapitalGain.Database;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -38,7 +39,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
         public async Task ExecuteAsync(CancellationToken cancellationToken)
         {
             lastExecution = DateTime.Now;
-            await logger.LogDebugAsync("Checking for capital gain mail.");
+            await logger.LogDebugAsync("Checking for capital gain mail.", cancellationToken);
 
             var messages = await emailAgent.GetMessagesAsync(configuration.SubjectTag, cancellationToken);
             if (!messages.Any())
@@ -46,23 +47,35 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                 return;
             }
 
-            await logger.LogInfoAsync($"New capital gain data: {messages.Count}");
+            await logger.LogInfoAsync($"New capital gain data: {messages.Count}", cancellationToken);
 
             foreach (var m in messages)
             {
                 var accounts = messageTemplate.ParseMessage(m.HtmlBody);
+                var accountsWithError = new List<string>();
                 foreach(var account in accounts)
                 {
                     try
                     {
-                        await logger.LogDebugAsync($"{account.AccountName}: {account.Amount}");
-                        await capitalDataComponent.CreateItemAsync(account, cancellationToken);
+                        await logger.LogDebugAsync($"{account.AccountName}: {account.Value}", cancellationToken);
+                        if (account.Value == MessageTemplate.ValueToken || !int.TryParse(account.Value, out int amount))
+                        {
+                            await logger.LogWarningAsync($"Incorrect capital for {account.AccountName}: '{account.Value}'", cancellationToken);
+                            accountsWithError.Add(account.AccountName);
+                        }
+                        else
+                        {
+                            await capitalDataComponent.CreateItemAsync(new CapitalData(account.AccountName, amount, DateTime.Today), cancellationToken);
+                        }
                     }
                     catch(Exception ex)
                     {
                         await logger.LogErrorAsync("Failed to add capital data", ex, cancellationToken);
                     }
                 }
+
+                var message = messageTemplate.CreateMessage(accountsWithError);
+                await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
             }
 
             await emailAgent.DeleteMessageAsync(messages.Select(m => m.Id), cancellationToken);
@@ -79,5 +92,6 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                 lastExecution.Month == now.Month &&
                 lastExecution.Day == now.Day;
         }
+        private string GetSubject() => $"{configuration.SubjectTag} Re-send ({DateTime.Now.ToString("dd/MM/yy")})";
     }
 }
