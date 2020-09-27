@@ -21,7 +21,7 @@ namespace StoxTax.NotificationService.AlarmsApi
 
         public override async Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken)
         {
-            await logger.LogInfoAsync($"Adding new alarm: '{newAlarm.Name}' for '{newAlarm.StockSymbol}'.");
+            await logger.LogInfoAsync($"Adding new alarm: '{newAlarm.Name}' for '{newAlarm.StockSymbol}'.", cancellationToken);
             try
             {
                 await alarmsComponent.CreateItemAsync(newAlarm, cancellationToken);

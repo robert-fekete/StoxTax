@@ -25,8 +25,10 @@ namespace StoxTax.NotificationService
                 }
             }
 
-            await host.Services.GetRequiredService<ILogger>().LogDebugAsync("Service has started");
+            var logger = host.Services.GetRequiredService<ILogger>();
+            await logger.LogInfoAsync("NotificationService has started");
             await host.RunAsync();
+            await logger.LogInfoAsync("NotificationService has stopped");
         }
 
         // Additional configuration is required to successfully run gRPC on macOS.

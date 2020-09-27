@@ -21,14 +21,14 @@ namespace StoxTax.NotificationService.CapitalGain
 
         public override async Task AddCapitalGainAsync(CapitalData newData, CancellationToken cancellationToken)
         {
-            await logger.LogDebugAsync($"Adding capital data {newData.AccountName}: {newData.Amount}");
+            await logger.LogDebugAsync($"Adding capital data {newData.AccountName}: {newData.Amount}", cancellationToken);
             try
             {
                 await capitalDataComponent.CreateItemAsync(newData, cancellationToken);
             }
             catch(InvalidOperationException ex)
             {
-                await logger.LogWarningAsync("Duplicate capital data", ex);
+                await logger.LogWarningAsync("Duplicate capital data", ex, cancellationToken);
             }
             catch (Exception ex)
             {
