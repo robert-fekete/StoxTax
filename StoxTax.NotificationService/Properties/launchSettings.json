@@ -3,7 +3,7 @@
     "StoxTax.NotificationService": {
       "commandName": "Project",
       "launchBrowser": false,
-      "applicationUrl": "https://localhost:29940",
+      "applicationUrl": "https://localhost:00",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
