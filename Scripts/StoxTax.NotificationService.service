@@ -1,0 +1,18 @@
+[Unit]
+Description=Server component of the StoxTax application
+
+[Service]
+WorkingDirectory=/app/stoxtax/bin
+User=stoxtax
+Group=file_shares
+UMask=007
+ExecStart=/usr/bin/dotnet StoxTax.NotificationService.dll
+Restart=always
+# Restart service after 10 seconds if the dotnet service crashes:
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=StoxTax.NotificationService
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
