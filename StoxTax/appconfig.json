@@ -18,6 +18,7 @@
     "Path": "E:\\StoxTax\\Data_Debug.db"
   },
   "NotificationService": {
-    "Endpoint": "https://localhost:29940"
+    "Endpoint": "http://localhost:29940"
+    //"Endpoint": "http://csokiserver:29940"
   }
 }
