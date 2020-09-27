@@ -74,9 +74,12 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                     }
                 }
 
-                var message = messageTemplate.CreateMessage(accountsWithError);
-                await logger.LogWarningAsync($"Resending capital gain e-mail for missing accounts.", cancellationToken);
-                await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                if (accountsWithError.Any()) 
+                {
+                    var message = messageTemplate.CreateMessage(accountsWithError);
+                    await logger.LogWarningAsync($"Resending capital gain e-mail for missing accounts.", cancellationToken);
+                    await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                }
             }
 
             await emailAgent.DeleteMessageAsync(messages.Select(m => m.Id), cancellationToken);
