@@ -4,7 +4,8 @@
                     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
                     xmlns:dialogs="clr-namespace:Common.UserInterface.ModalWindows;assembly=Common.UserInterface"
                     xmlns:view="clr-namespace:StoxTax.View"
-                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:charts="clr-namespace:Common.UserInterface.Charts;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
@@ -14,8 +15,10 @@
     </ResourceDictionary.MergedDictionaries>
 
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
-    
+
     <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
+    <SolidColorBrush x:Key="ChartColor" Color="{StaticResource RedChartColor}"/>
+    <SolidColorBrush x:Key="ChartColor2" Color="{StaticResource GreenChartColor}"/>
 
     <system:String x:Key="DKK">DKK</system:String>
     
@@ -41,8 +44,13 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"/>
+                    <RowDefinition Height="300"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
                 <Button Content="Add Capital data..."
                         Grid.Row="0"
@@ -59,9 +67,25 @@
                     </Button.Command>
                 </Button>
 
+                <charts:LineChart Grid.Row="1"
+                                  Grid.Column="0"
+                                  Margin="20"
+                                  ItemSource="{Binding CapitalData}"
+                                  DomainDataTransformer="{Binding DateDataTransformer}"
+                                  ValueDataTransformer="{Binding AmountDataTransformer}"
+                                  ChartBrush="{StaticResource ChartColor}"/>
+                
+                <charts:LineChart Grid.Row="1"
+                                  Grid.Column="1"
+                                  Margin="20"
+                                  ItemSource="{Binding DepotCapitalData}"
+                                  DomainDataTransformer="{Binding DateDataTransformer}"
+                                  ValueDataTransformer="{Binding DepotAmountDataTransformer}"
+                                  ChartBrush="{StaticResource ChartColor2}"/>
 
                 <DataGrid ItemsSource="{Binding CapitalDataView}"
-                          Grid.Row="1"
+                          Grid.Row="2"
+                          Grid.ColumnSpan="2"
                           CanUserAddRows="False"
                           Style="{StaticResource DefaultTableStyle}"
                           SelectionMode="Single">

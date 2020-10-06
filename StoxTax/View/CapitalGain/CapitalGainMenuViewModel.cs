@@ -1,4 +1,5 @@
 ﻿using Common.Primitives.Log;
+using Common.UserInterface.Charts.DataTransformers;
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Apis.CapitalGain;
@@ -38,9 +39,14 @@ namespace StoxTax.View.CapitalGain
         public ICommand LoadedCommand { get; }
         public ICommand AddCapitalDataSuccessCommand { get; }
         public ICommand AddCapitalDataFailureCommand { get; }
+        public IDataTransformer? DateDataTransformer { get; set; }
+        public IDataTransformer? AmountDataTransformer { get; set; }
+        public IDataTransformer? DepotAmountDataTransformer { get; set; }
         public ICollectionView CapitalDataView { get; private set; }
+        public IEnumerable<(object X, object Y)>? CapitalData { get; set; }
+        public IEnumerable<(object X, object Y)>? DepotCapitalData { get; set; }
         public AddCapitalGainViewModel? NewCapitalData { get; private set; }
-        
+
         private async Task OnLoadAsync(object arg)
         {
             try
@@ -51,7 +57,8 @@ namespace StoxTax.View.CapitalGain
                     var task = Task.Run(async () => await client.ReadAllCapitalGainAsync(tokenSource.Token), tokenSource.Token);
                     var data = await loadDialog.ShowDialogAsync(task);
                     RefreshCollectionView(data);
-                    
+                    RefreshCharts(data);
+
                     var loadDialog2 = new LoadingWindow("Loading accounts...");
                     var task2 = Task.Run(async () => await client.GetAccountNamesAsync(tokenSource.Token), tokenSource.Token);
                     var accountResult = await loadDialog2.ShowDialogAsync(task2);
@@ -69,8 +76,12 @@ namespace StoxTax.View.CapitalGain
                 await logger.LogErrorAsync("Error during fetching capital data", ex);
             }
         }
-
-        private void RefreshCollectionView(IReadOnlyCollection<Apis.CapitalGain.CapitalData> capitalData)
+        
+        // TODO Add group by date for datagrid
+        // TODO Add legend
+        // TODO Delete by date-group
+        // TODO Hide background while loading
+        private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
             // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
@@ -79,6 +90,36 @@ namespace StoxTax.View.CapitalGain
 
             CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Date), ListSortDirection.Descending));
             CapitalDataView.Refresh();
+        }
+
+        private void RefreshCharts(IReadOnlyCollection<CapitalData> capitalData)
+        {
+            var aggregatedData = capitalData.GroupBy(d => d.Date)
+                                                        .Select<IGrouping<DateTime, CapitalData>, (DateTime Date, int Amount)>(g => (g.Key, g.Sum(d => d.Amount)));
+            var aggregatedDepotData = capitalData.Where(d => d.AccountName.EndsWith("depot"))
+                                                 .GroupBy(d => d.Date)
+                                                 .Select<IGrouping<DateTime, CapitalData>, (DateTime Date, int Amount)>(g => (g.Key, g.Sum(d => d.Amount)));
+
+            var minDate = aggregatedData.Min(d => d.Date);
+            var maxDate = aggregatedData.Max(d => d.Date);
+            DateDataTransformer = new DateDataTransformer(minDate, maxDate);
+
+            var minAmount = aggregatedData.Min(d => d.Amount);
+            var maxAmount = aggregatedData.Max(d => d.Amount);
+            AmountDataTransformer = new IntegerDataTransformer(minAmount, maxAmount);
+
+            var minDepotAmount = aggregatedDepotData.Min(d => d.Amount);
+            var maxDepotAmount = aggregatedDepotData.Max(d => d.Amount);
+            DepotAmountDataTransformer = new IntegerDataTransformer(minDepotAmount, maxDepotAmount);
+
+            CapitalData = aggregatedData.Select<(DateTime, int), (object, object)>(d => d).ToArray();
+            DepotCapitalData = aggregatedDepotData.Select<(DateTime, int), (object, object)>(d => d).ToArray();
+
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DateDataTransformer)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AmountDataTransformer)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DepotAmountDataTransformer)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CapitalData)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DepotCapitalData)));
         }
 
         //private async Task DeleteAlarmAsync(object arg)
@@ -113,7 +154,7 @@ namespace StoxTax.View.CapitalGain
 
                 foreach (var account in addCapitalData.Accounts)
                 {
-                    Apis.CapitalGain.CapitalData newCapitalData = new Apis.CapitalGain.CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
+                    CapitalData newCapitalData = new CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
                     await client.AddCapitalGainAsync(newCapitalData, tokenSource.Token);
                     data.Add(new CapitalGainViewModel(newCapitalData));
                 }

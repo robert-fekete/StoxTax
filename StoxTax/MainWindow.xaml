@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         x:ClassModifier="internal"
         Title="Tax tracker"
-        Height="700" 
+        Height="1000" 
         Width="1150"
         Top="65"
         Left="1931">
