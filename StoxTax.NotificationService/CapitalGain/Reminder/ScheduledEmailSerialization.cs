@@ -51,6 +51,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
 
             foreach (var m in messages)
             {
+                var date = m.TimeStamp.Date;
                 var accounts = messageTemplate.ParseMessage(m.HtmlBody);
                 var accountsWithError = new List<string>();
                 foreach(var account in accounts)
@@ -65,7 +66,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                         }
                         else
                         {
-                            await capitalDataComponent.CreateItemAsync(new CapitalData(account.AccountName, amount, DateTime.Today), cancellationToken);
+                            await capitalDataComponent.CreateItemAsync(new CapitalData(account.AccountName, amount, date), cancellationToken);
                         }
                     }
                     catch(Exception ex)
