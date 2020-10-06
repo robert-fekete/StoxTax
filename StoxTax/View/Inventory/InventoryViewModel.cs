@@ -97,8 +97,8 @@ namespace StoxTax.View.Inventory
             InventoryItems.SortDescriptions.Clear();
             if (isGrouped)
             {
-                InventoryItems.GroupDescriptions.Add(new PropertyGroupDescription(nameof(InventoryItem.DepotNumber)));
-                InventoryItems.SortDescriptions.Add(new SortDescription(nameof(InventoryItem.DepotNumber), ListSortDirection.Ascending));
+                InventoryItems.GroupDescriptions.Add(new PropertyGroupDescription($"{nameof(InventoryItemViewModel.Data)}.{nameof(InventoryItem.DepotNumber)}"));
+                InventoryItems.SortDescriptions.Add(new SortDescription($"{nameof(InventoryItemViewModel.Data)}.{nameof(InventoryItem.DepotNumber)}", ListSortDirection.Ascending));
                 InventoryItems.SortDescriptions.Add(DefaultSorting);
             }
             else
