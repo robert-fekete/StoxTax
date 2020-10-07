@@ -7,8 +7,8 @@ package stoxtax_apis;
 service CapitalGainApi {
   rpc AddCapitalGain (AddCapitalGainRequest) returns (AddCapitalGainResponse);
   rpc ReadCapitalGain (ReadCapitalGainRequest) returns (stream ReadCapitalGainResponse);
+  rpc DeleteCapitalGain (DeleteCapitalGainRequest) returns (DeleteCapitalGainResponse);
 }
-
 
 message AddCapitalGainRequest{
     CapitalData data = 1;
@@ -24,6 +24,14 @@ message ReadCapitalGainRequest{
 
 message ReadCapitalGainResponse{
     CapitalData data = 1;
+}
+
+message DeleteCapitalGainRequest{
+    int64 id =1;
+}
+
+message DeleteCapitalGainResponse{
+
 }
 
 message CapitalData{

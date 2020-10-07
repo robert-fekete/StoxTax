@@ -47,6 +47,17 @@ namespace StoxTax.Apis.CapitalGain
             }
         }
 
+        public async Task DeleteCapitalGainAsync(long id, CancellationToken cancellationToken)
+        {
+            using (var channel = CreateChannel())
+            {
+                var client = new CapitalGainApi.CapitalGainApiClient(channel);
+                var request = new DeleteCapitalGainRequest() { Id = id };
+
+                await client.DeleteCapitalGainAsync(request, cancellationToken: cancellationToken);
+            }
+        }
+
         public Task<IReadOnlyCollection<string>> GetAccountNamesAsync(CancellationToken cancellation)
         {
             return Task.FromResult<IReadOnlyCollection<string>>(new[]

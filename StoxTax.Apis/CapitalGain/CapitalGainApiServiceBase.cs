@@ -24,7 +24,15 @@ namespace StoxTax.Apis.CapitalGain
             }
         }
 
+        public override async Task<DeleteCapitalGainResponse> DeleteCapitalGain(DeleteCapitalGainRequest request, ServerCallContext context)
+        {
+            await DeleteCapitalGainAsync(request.Id, context.CancellationToken);
+
+            return new DeleteCapitalGainResponse();
+        }
+
         public abstract Task AddCapitalGainAsync(CapitalData newGain, CancellationToken cancellationToken);
         public abstract Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalGainAsync(CancellationToken cancellationToken);
+        public abstract Task DeleteCapitalGainAsync(long id, CancellationToken cancellationToken);
     }
 }

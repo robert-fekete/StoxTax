@@ -40,5 +40,11 @@ namespace StoxTax.NotificationService.CapitalGain
         {
             return await capitalDataComponent.GetAllItemsAsync(cancellationToken);
         }
+
+        public override async Task DeleteCapitalGainAsync(long id, CancellationToken cancellationToken)
+        {
+            await logger.LogDebugAsync($"Deleting capital data {id}", cancellationToken);
+            await capitalDataComponent.DeleteItemAsync(id, cancellationToken);
+        }
     }
 }
