@@ -88,7 +88,9 @@ namespace StoxTax.View.CapitalGain
             CapitalDataView = CollectionViewSource.GetDefaultView(data);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CapitalDataView)));
 
-            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Date), ListSortDirection.Descending));
+            CapitalDataView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(CapitalGainViewModel.DateDisplay)));
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.DateDisplay), ListSortDirection.Descending));
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.AccountName), ListSortDirection.Ascending));
             CapitalDataView.Refresh();
         }
 

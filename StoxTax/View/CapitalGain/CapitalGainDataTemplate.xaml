@@ -11,6 +11,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
         <ResourceDictionary Source="AddCapitalGainDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
@@ -105,12 +106,7 @@
                                 </MultiBinding>
                             </DataGridTextColumn.Binding>
                         </DataGridTextColumn>
-                        
-                        <DataGridTextColumn Header="Date"
-                                            Binding="{Binding Date, StringFormat='dd/MM/yy'}"
-                                            IsReadOnly="True"
-                                            Width="120"/>
-                        
+                                                
                         <!--<DataGridTemplateColumn Header="Delete"
                                                 IsReadOnly="True"
                                                 Width="70">
