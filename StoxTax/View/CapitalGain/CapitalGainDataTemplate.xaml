@@ -6,7 +6,8 @@
                     xmlns:tables="clr-namespace:Common.UserInterface.Tables;assembly=Common.UserInterface"
                     xmlns:view="clr-namespace:StoxTax.View"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime"
-                    xmlns:charts="clr-namespace:Common.UserInterface.Charts;assembly=Common.UserInterface">
+                    xmlns:charts="clr-namespace:Common.UserInterface.Charts;assembly=Common.UserInterface"
+                    xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
@@ -18,6 +19,9 @@
     </ResourceDictionary.MergedDictionaries>
 
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
+    <converters:BoolToVisibilityConverter x:Key="IsLoadingConverter" 
+                                          TrueVisibility="Collapsed"
+                                          FalseVisibility="Visible"/>
 
     <SolidColorBrush x:Key="HighlightForeground" Color="{StaticResource HighlightForegroundColor}"/>
     <SolidColorBrush x:Key="ChartColor" Color="{StaticResource RedChartColor}"/>
@@ -53,7 +57,7 @@
                 </i:EventTrigger>
             </i:Interaction.Triggers>
 
-            <Grid>
+            <Grid Visibility="{Binding IsLoading, Converter={StaticResource IsLoadingConverter}}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="50"/>
                     <RowDefinition Height="300"/>

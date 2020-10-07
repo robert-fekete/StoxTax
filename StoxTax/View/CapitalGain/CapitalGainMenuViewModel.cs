@@ -23,6 +23,7 @@ namespace StoxTax.View.CapitalGain
         private readonly ILogger logger;
 
         private List<CapitalGainViewModel> data = new List<CapitalGainViewModel>();
+        private bool isLoading;
 
         public CapitalGainMenuViewModel(CapitalGainApiClient client, ILogger logger)
         {
@@ -48,6 +49,15 @@ namespace StoxTax.View.CapitalGain
         public IEnumerable<(object X, object Y)>? CapitalData { get; set; }
         public IEnumerable<(object X, object Y)>? DepotCapitalData { get; set; }
         public AddCapitalGainViewModel? NewCapitalData { get; private set; }
+        public bool IsLoading
+        {
+            get => isLoading;
+            set
+            {
+                isLoading = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
+            }
+        }
 
         private async Task OnLoadAsync(object arg)
         {
@@ -55,6 +65,7 @@ namespace StoxTax.View.CapitalGain
             {
                 using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
                 {
+                    IsLoading = true;
                     var loadDialog = new LoadingWindow("Loading capital data...");
                     var task = Task.Run(async () => await client.ReadAllCapitalGainAsync(tokenSource.Token), tokenSource.Token);
                     var data = await loadDialog.ShowDialogAsync(task);
@@ -67,6 +78,7 @@ namespace StoxTax.View.CapitalGain
                     accounts.Clear();
                     accounts.AddRange(accountResult);
                     ResetNewCapitalData();
+                    IsLoading = false;
                 }
             }
             catch (TaskCanceledException)
@@ -79,7 +91,6 @@ namespace StoxTax.View.CapitalGain
             }
         }
         
-        // TODO Hide background while loading
         // TODO Add legend
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
