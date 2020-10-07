@@ -34,11 +34,13 @@ namespace StoxTax.View.CapitalGain
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
             AddCapitalDataSuccessCommand = new CustomCommand(AddCapitalDataSuccessAsync, logger);
             AddCapitalDataFailureCommand = new CustomCommand(AddCapitalDataFailureAsync, logger);
+            DeleteCapitalDataCommand = new CustomCommand(DeleteCapitalGainAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
         public ICommand AddCapitalDataSuccessCommand { get; }
         public ICommand AddCapitalDataFailureCommand { get; }
+        public ICommand DeleteCapitalDataCommand { get; }
         public IDataTransformer? DateDataTransformer { get; set; }
         public IDataTransformer? AmountDataTransformer { get; set; }
         public IDataTransformer? DepotAmountDataTransformer { get; set; }
@@ -77,10 +79,8 @@ namespace StoxTax.View.CapitalGain
             }
         }
         
-        // TODO Add group by date for datagrid
-        // TODO Add legend
-        // TODO Delete by date-group
         // TODO Hide background while loading
+        // TODO Add legend
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
@@ -124,20 +124,37 @@ namespace StoxTax.View.CapitalGain
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(DepotCapitalData)));
         }
 
-        //private async Task DeleteAlarmAsync(object arg)
-        //{
-        //    if (!(arg is AddCapitalDataViewModel alarm))
-        //    {
-        //        return;
-        //    }
+        private async Task DeleteCapitalGainAsync(object arg)
+        {
+            if (arg is CapitalGainViewModel capitalGain)
+            {
+                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                {
+                    await DeleteCapitalGainItemAsync(capitalGain, tokenSource.Token);
+                    CapitalDataView.Refresh();
+                }
+            }
+            else if (arg is CollectionViewGroup group)
+            {
+                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                {
+                    foreach (var item in group.Items)
+                    {
+                        if (item is CapitalGainViewModel capitalGainItem)
+                        {
+                            await DeleteCapitalGainItemAsync(capitalGainItem, tokenSource.Token);
+                        }
+                    }
+                }
+                CapitalDataView.Refresh();
+            }
+        }
 
-        //    using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
-        //    {
-        //        await client.DeleteAlarmAsync(alarm.ID, tokenSource.Token);
-        //        alarms.Remove(alarm);
-        //        CapitalDataView.Refresh();
-        //    }
-        //}
+        private async Task DeleteCapitalGainItemAsync(CapitalGainViewModel capitalGain, CancellationToken cancellationToken)
+        {
+            await client.DeleteCapitalGainAsync(capitalGain.Id, cancellationToken);
+            data.Remove(capitalGain);
+        }
 
         private async Task AddCapitalDataSuccessAsync(object arg)
         {

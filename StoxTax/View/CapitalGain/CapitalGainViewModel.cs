@@ -14,13 +14,15 @@ namespace StoxTax.View.CapitalGain
             Date = date;
         }
 
-        public CapitalGainViewModel(Apis.CapitalGain.CapitalData c)
+        public CapitalGainViewModel(Apis.CapitalGain.CapitalData capitalData)
         {
-            AccountName = c.AccountName;
-            Amount = c.Amount.ToString();
-            Date = c.Date;
+            Id = capitalData.Id;
+            AccountName = capitalData.AccountName;
+            Amount = capitalData.Amount.ToString();
+            Date = capitalData.Date;
         }
 
+        public long Id { get; }
         public string AccountName { get; }
         public string Amount 
         {
@@ -32,6 +34,7 @@ namespace StoxTax.View.CapitalGain
             }
         }
         public DateTime Date { get; }
+        public string DateDisplay => Date.ToString("MM/dd/yy");
 
     }
 }
