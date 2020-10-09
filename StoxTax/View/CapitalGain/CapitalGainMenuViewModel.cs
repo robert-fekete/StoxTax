@@ -24,6 +24,7 @@ namespace StoxTax.View.CapitalGain
 
         private List<CapitalGainViewModel> data = new List<CapitalGainViewModel>();
         private bool isLoading;
+        private bool isEditing;
 
         public CapitalGainMenuViewModel(CapitalGainApiClient client, ILogger logger)
         {
@@ -49,6 +50,15 @@ namespace StoxTax.View.CapitalGain
         public IEnumerable<(object X, object Y)>? CapitalData { get; set; }
         public IEnumerable<(object X, object Y)>? DepotCapitalData { get; set; }
         public AddCapitalGainViewModel? NewCapitalData { get; private set; }
+        public bool IsEditing 
+        {
+            get => isEditing;
+            set
+            {
+                isEditing = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsEditing)));
+            }
+        }
         public bool IsLoading
         {
             get => isLoading;
