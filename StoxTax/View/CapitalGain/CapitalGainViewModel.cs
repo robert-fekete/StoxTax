@@ -18,19 +18,23 @@ namespace StoxTax.View.CapitalGain
         {
             Id = capitalData.Id;
             AccountName = capitalData.AccountName;
-            Amount = capitalData.Amount.ToString();
+            amount = capitalData.Amount.ToString();
             Date = capitalData.Date;
         }
 
         public long Id { get; }
         public string AccountName { get; }
-        public string Amount 
+        public int Amount => int.TryParse(AmountText, out var a) ? a : 0;
+        public string AmountText 
         {
             get => amount;
             set
             {
-                amount = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Amount)));
+                if (string.IsNullOrEmpty(value) || int.TryParse(value, out var _))
+                {
+                    amount = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AmountText)));
+                }
             }
         }
         public DateTime Date { get; }

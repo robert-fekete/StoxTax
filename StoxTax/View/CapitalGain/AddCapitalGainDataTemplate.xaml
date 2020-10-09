@@ -42,7 +42,7 @@
                             <Label Content="{Binding AccountName}"
                                    Grid.Column="0"
                                    Style="{StaticResource DefaultLabelStyle}"/>
-                            <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"
+                            <TextBox Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}"
                                      Grid.Column="1"
                                      Style="{StaticResource DefaultTextBoxStyle}"/>
                         </Grid>

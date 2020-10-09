@@ -33,7 +33,7 @@ namespace StoxTax.View.CapitalGain
         {
             foreach(var account in Accounts)
             {
-                if (!int.TryParse(account.Amount, out var _))
+                if (!int.TryParse(account.AmountText, out var _))
                 {
                     message = $"Assign amount to {account.AccountName}";
                     return false;

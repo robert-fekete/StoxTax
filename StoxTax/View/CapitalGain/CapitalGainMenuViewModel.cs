@@ -91,7 +91,9 @@ namespace StoxTax.View.CapitalGain
             }
         }
         
-        // TODO Add legend
+        // TODO Toggle for edit
+        // TODO Add date for "Add capital data"
+        // TODO Add refresh button?
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
@@ -182,11 +184,11 @@ namespace StoxTax.View.CapitalGain
                     return;
                 }
 
-                foreach (var account in addCapitalData.Accounts)
+                foreach (var capitalData in addCapitalData.Accounts)
                 {
-                    CapitalData newCapitalData = new CapitalData(account.AccountName, int.Parse(account.Amount), account.Date);
+                    CapitalData newCapitalData = new CapitalData(capitalData.AccountName, capitalData.Amount, capitalData.Date);
                     await client.AddCapitalGainAsync(newCapitalData, tokenSource.Token);
-                    data.Add(new CapitalGainViewModel(newCapitalData));
+                    data.Add(capitalData);
                 }
 
             }
