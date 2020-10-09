@@ -117,6 +117,7 @@
                               Grid.ColumnSpan="2"
                               CanUserAddRows="False"
                               Style="{StaticResource DefaultTableStyle}"
+                              tables:DataGridAttachedBehaviors.DisableScrolling="True"
                               tables:DataGridAttachedBehaviors.HeaderTemplate="{StaticResource GroupingHeaderTemplate}"
                               SelectionMode="Single">
                         <DataGrid.Columns>
@@ -141,9 +142,6 @@
                                                     Width="70">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <!--<Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
-                                                CommandParameter="{Binding}"
-                                                Style="{StaticResource DefaultButtonStyle}">-->
                                         <Button Style="{StaticResource DefaultButtonStyle}"
                                                 Template="{StaticResource DeleteButtonTemplate}">
                                             <Button.Command>
