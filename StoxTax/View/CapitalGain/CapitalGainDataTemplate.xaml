@@ -79,7 +79,6 @@
                                 Grid.Row="0">
                         <Button Content="Add Capital data..."
                                 Width="140"
-                                HorizontalAlignment="Left"
                                 Style="{StaticResource DefaultButtonStyle}">
                             <Button.Command>
                                 <dialogs:ModalWindowCommand Title="Add capital"
@@ -89,6 +88,11 @@
                                                             CancelCommand="{Binding AddCapitalDataFailureCommand}"
                                                             ButtonType="OkCancelButtons"/>
                             </Button.Command>
+                        </Button>
+                        <Button Content="Refresh"
+                                Width="80"
+                                Style="{StaticResource DefaultButtonStyle}"
+                                Command="{Binding LoadedCommand}">
                         </Button>
                         <ToggleButton IsChecked="{Binding IsEditing}"
                                       Style="{StaticResource OnOffToggleButtonStyle}"
