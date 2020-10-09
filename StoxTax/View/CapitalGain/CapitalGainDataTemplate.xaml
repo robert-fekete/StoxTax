@@ -7,7 +7,8 @@
                     xmlns:view="clr-namespace:StoxTax.View"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime"
                     xmlns:charts="clr-namespace:Common.UserInterface.Charts;assembly=Common.UserInterface"
-                    xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface">
+                    xmlns:converters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
+                    xmlns:legend="clr-namespace:Common.UserInterface.Charts.Legend;assembly=Common.UserInterface">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
@@ -57,96 +58,109 @@
                 </i:EventTrigger>
             </i:Interaction.Triggers>
 
-            <Grid Visibility="{Binding IsLoading, Converter={StaticResource IsLoadingConverter}}">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="50"/>
-                    <RowDefinition Height="300"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+            <ScrollViewer>
+                <Grid Visibility="{Binding IsLoading, Converter={StaticResource IsLoadingConverter}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50"/>
+                        <RowDefinition Height="300"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
 
-                <Button Content="Add Capital data..."
-                        Grid.Row="0"
-                        Width="140"
-                        HorizontalAlignment="Left"
-                        Style="{StaticResource DefaultButtonStyle}">
-                    <Button.Command>
-                        <dialogs:ModalWindowCommand Title="Add capital"
-                                                    Content="{Binding NewCapitalData}"
-                                                    ContentTemplate="{StaticResource AddCapitalGainDataTemplate}"
-                                                    OkCommand="{Binding AddCapitalDataSuccessCommand}"
-                                                    CancelCommand="{Binding AddCapitalDataFailureCommand}"
-                                                    ButtonType="OkCancelButtons"/>
-                    </Button.Command>
-                </Button>
+                    <Button Content="Add Capital data..."
+                            Grid.Row="0"
+                            Width="140"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource DefaultButtonStyle}">
+                        <Button.Command>
+                            <dialogs:ModalWindowCommand Title="Add capital"
+                                                        Content="{Binding NewCapitalData}"
+                                                        ContentTemplate="{StaticResource AddCapitalGainDataTemplate}"
+                                                        OkCommand="{Binding AddCapitalDataSuccessCommand}"
+                                                        CancelCommand="{Binding AddCapitalDataFailureCommand}"
+                                                        ButtonType="OkCancelButtons"/>
+                        </Button.Command>
+                    </Button>
 
-                <charts:LineChart Grid.Row="1"
-                                  Grid.Column="0"
-                                  Margin="20"
-                                  ItemSource="{Binding CapitalData}"
-                                  DomainDataTransformer="{Binding DateDataTransformer}"
-                                  ValueDataTransformer="{Binding AmountDataTransformer}"
-                                  ChartBrush="{StaticResource ChartColor}"/>
+                    <charts:LineChart Grid.Row="1"
+                                      Grid.Column="0"
+                                      Margin="20, 0"
+                                      ItemSource="{Binding CapitalData}"
+                                      DomainDataTransformer="{Binding DateDataTransformer}"
+                                      ValueDataTransformer="{Binding AmountDataTransformer}"
+                                      ChartBrush="{StaticResource ChartColor}"/>
                 
-                <charts:LineChart Grid.Row="1"
-                                  Grid.Column="1"
-                                  Margin="20"
-                                  ItemSource="{Binding DepotCapitalData}"
-                                  DomainDataTransformer="{Binding DateDataTransformer}"
-                                  ValueDataTransformer="{Binding DepotAmountDataTransformer}"
-                                  ChartBrush="{StaticResource ChartColor2}"/>
+                    <charts:LineChart Grid.Row="1"
+                                      Grid.Column="1"
+                                      Margin="20, 0"
+                                      ItemSource="{Binding DepotCapitalData}"
+                                      DomainDataTransformer="{Binding DateDataTransformer}"
+                                      ValueDataTransformer="{Binding DepotAmountDataTransformer}"
+                                      ChartBrush="{StaticResource ChartColor2}"/>
 
-                <DataGrid ItemsSource="{Binding CapitalDataView}"
-                          Grid.Row="2"
-                          Grid.ColumnSpan="2"
-                          CanUserAddRows="False"
-                          Style="{StaticResource DefaultTableStyle}"
-                          tables:DataGridAttachedBehaviors.HeaderTemplate="{StaticResource GroupingHeaderTemplate}"
-                          SelectionMode="Single">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Account name"
-                                            Binding="{Binding AccountName}"
-                                            IsReadOnly="True"
-                                            Width="200"/>
-
-                        <DataGridTextColumn Header="Amount"
-                                            IsReadOnly="True"
-                                            Width="120">
-                            <DataGridTextColumn.Binding>
-                                <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                                    <Binding Path="Amount"/>
-                                    <Binding Source="{StaticResource DKK}"/>
-                                </MultiBinding>
-                            </DataGridTextColumn.Binding>
-                        </DataGridTextColumn>
-                                                
-                        <DataGridTemplateColumn Header="Delete"
+                    <legend:ChartLegend Grid.Row="2"
+                                        Grid.ColumnSpan="2"
+                                        Margin="40, 0, 0, 0"
+                                        HorizontalAlignment="Center">
+                        <legend:LegendItem Title="Total capital"
+                                           Color="{StaticResource ChartColor}"/>
+                        <legend:LegendItem Title="Stock investment"
+                                           Color="{StaticResource ChartColor2}"/>
+                    </legend:ChartLegend>
+                
+                    <DataGrid ItemsSource="{Binding CapitalDataView}"
+                              Grid.Row="3"
+                              Grid.ColumnSpan="2"
+                              CanUserAddRows="False"
+                              Style="{StaticResource DefaultTableStyle}"
+                              tables:DataGridAttachedBehaviors.HeaderTemplate="{StaticResource GroupingHeaderTemplate}"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Account name"
+                                                Binding="{Binding AccountName}"
                                                 IsReadOnly="True"
-                                                Width="70">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <!--<Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
-                                            CommandParameter="{Binding}"
-                                            Style="{StaticResource DefaultButtonStyle}">-->
-                                    <Button Style="{StaticResource DefaultButtonStyle}"
-                                            Template="{StaticResource DeleteButtonTemplate}">
-                                        <Button.Command>
-                                            <dialogs:ModalWindowCommand Title="Delete capital gain"
-                                                                        Content="{Binding}"
-                                                                        ContentTemplate="{StaticResource DeleteConfirmationWindow}"
-                                                                        OkCommand="{Binding DataContext.DeleteCapitalDataCommand, ElementName=Root}"
-                                                                        ButtonType="OkCancelButtons"/>
-                                        </Button.Command>
-                                    </Button>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </Grid>
+                                                Width="200"/>
+
+                            <DataGridTextColumn Header="Amount"
+                                                IsReadOnly="True"
+                                                Width="120">
+                                <DataGridTextColumn.Binding>
+                                    <MultiBinding Converter="{StaticResource CurrencyConverter}">
+                                        <Binding Path="Amount"/>
+                                        <Binding Source="{StaticResource DKK}"/>
+                                    </MultiBinding>
+                                </DataGridTextColumn.Binding>
+                            </DataGridTextColumn>
+                                                
+                            <DataGridTemplateColumn Header="Delete"
+                                                    IsReadOnly="True"
+                                                    Width="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <!--<Button Command="{Binding DataContext.DeleteAlarmCommand, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource DefaultButtonStyle}">-->
+                                        <Button Style="{StaticResource DefaultButtonStyle}"
+                                                Template="{StaticResource DeleteButtonTemplate}">
+                                            <Button.Command>
+                                                <dialogs:ModalWindowCommand Title="Delete capital gain"
+                                                                            Content="{Binding}"
+                                                                            ContentTemplate="{StaticResource DeleteConfirmationWindow}"
+                                                                            OkCommand="{Binding DataContext.DeleteCapitalDataCommand, ElementName=Root}"
+                                                                            ButtonType="OkCancelButtons"/>
+                                            </Button.Command>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </ScrollViewer>
         </Grid>
     </DataTemplate>
 
