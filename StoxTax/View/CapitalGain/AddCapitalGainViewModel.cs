@@ -11,29 +11,22 @@ namespace StoxTax.View.CapitalGain
 
         public AddCapitalGainViewModel(IEnumerable<string> accounts)
         {
-            var temp = new List<CapitalGainViewModel>();
-            foreach (var account in accounts)
+            foreach (var accountName in accounts)
             {
-                var viewModel = new CapitalGainViewModel(account, DateTime.Today);
-                viewModel.PropertyChanged += OnAccountChanged;
-                temp.Add(viewModel);
+                var capitalData = new CapitalDataEntry(accountName);
+                capitalData.PropertyChanged += OnAccountChanged;
+                Accounts.Add(capitalData);
             }
-
-            Accounts = temp;
         }
 
-        private void OnAccountChanged(object sender, PropertyChangedEventArgs e)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Accounts)));
-        }
-
-        public IEnumerable<CapitalGainViewModel> Accounts { get; }
+        public List<CapitalDataEntry> Accounts { get; } = new List<CapitalDataEntry>();
+        public DateTime Date { get; set; } = DateTime.Today;
 
         public bool IsValid(out string message)
         {
             foreach(var account in Accounts)
             {
-                if (!int.TryParse(account.AmountText, out var _))
+                if (!int.TryParse(account.Amount, out var _))
                 {
                     message = $"Assign amount to {account.AccountName}";
                     return false;
@@ -42,6 +35,36 @@ namespace StoxTax.View.CapitalGain
 
             message = string.Empty;
             return true;
+        }
+
+        private void OnAccountChanged(object sender, PropertyChangedEventArgs e)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Accounts)));
+        }
+
+        public class CapitalDataEntry : INotifyPropertyChanged
+        {
+            public event PropertyChangedEventHandler? PropertyChanged;
+            private string amount = string.Empty;
+
+            public CapitalDataEntry(string accountName)
+            {
+                AccountName = accountName;
+            }
+
+            public string AccountName { get; set; }
+            public string Amount
+            {
+                get => amount;
+                set
+                {
+                    if (string.IsNullOrEmpty(value) || int.TryParse(value, out var _))
+                    {
+                        amount = value;
+                        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Amount)));
+                    }
+                }
+            }
         }
     }
 }

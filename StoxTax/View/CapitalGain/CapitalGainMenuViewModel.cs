@@ -101,9 +101,7 @@ namespace StoxTax.View.CapitalGain
             }
         }
         
-        // TODO Toggle for edit
         // TODO Add date for "Add capital data"
-        // TODO Add refresh button?
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();
@@ -111,8 +109,8 @@ namespace StoxTax.View.CapitalGain
             CapitalDataView = CollectionViewSource.GetDefaultView(data);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CapitalDataView)));
 
-            CapitalDataView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(CapitalGainViewModel.DateDisplay)));
-            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.DateDisplay), ListSortDirection.Descending));
+            CapitalDataView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(CapitalGainViewModel.Date)));
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Date), ListSortDirection.Descending));
             CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.AccountName), ListSortDirection.Ascending));
             CapitalDataView.Refresh();
         }
@@ -196,9 +194,9 @@ namespace StoxTax.View.CapitalGain
 
                 foreach (var capitalData in addCapitalData.Accounts)
                 {
-                    CapitalData newCapitalData = new CapitalData(capitalData.AccountName, capitalData.Amount, capitalData.Date);
+                    CapitalData newCapitalData = new CapitalData(capitalData.AccountName, int.Parse(capitalData.Amount), addCapitalData.Date);
                     await client.AddCapitalGainAsync(newCapitalData, tokenSource.Token);
-                    data.Add(capitalData);
+                    data.Add(new CapitalGainViewModel(newCapitalData));
                 }
 
             }
