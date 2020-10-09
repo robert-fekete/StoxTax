@@ -101,7 +101,6 @@ namespace StoxTax.View.CapitalGain
             }
         }
         
-        // TODO Add date for "Add capital data"
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();

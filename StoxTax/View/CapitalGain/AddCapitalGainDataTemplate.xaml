@@ -4,6 +4,7 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/DatePickerStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
 
@@ -25,7 +26,25 @@
     
     <DataTemplate x:Key="AddCapitalGainDataTemplate">
         <Grid KeyboardNavigation.IsTabStop="False">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal"
+                        Grid.Row="0">
+                <Label Content="Date"
+                       Width="130"
+                       Style="{StaticResource DefaultLabelStyle}"/>
+                <DatePicker SelectedDate="{Binding Date}"
+                            DisplayDateEnd="{Binding Date}"
+                            Margin="10, 5, 10, 5"
+                            Height="30"
+                            Width="140"
+                            Style="{StaticResource DefaultDatePickerStyle}"/>
+            </StackPanel>
             <ListView ItemsSource="{Binding Accounts}"
+                      Grid.Row="1"
                       Background="Transparent"
                       ItemContainerStyle="{StaticResource ListViewItemStyle}"
                       BorderThickness="0"
@@ -36,7 +55,7 @@
                         <Grid KeyboardNavigation.IsTabStop="False">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="150"/>
-                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="160"/>
                             </Grid.ColumnDefinitions>
 
                             <Label Content="{Binding AccountName}"
