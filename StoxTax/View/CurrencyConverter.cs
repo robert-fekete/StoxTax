@@ -17,7 +17,7 @@ namespace StoxTax.View
                 }
                 else if (values[0] is int integerValue)
                 {
-                    return $"{integerValue} {currency}";
+                    return $"{integerValue:#,##0} {currency}";
                 }
                 else if (values[0] is string stringValue)
                 {
