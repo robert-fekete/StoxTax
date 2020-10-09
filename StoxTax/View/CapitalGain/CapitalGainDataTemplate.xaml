@@ -129,12 +129,19 @@
                               Grid.Row="3"
                               Grid.ColumnSpan="2"
                               CanUserAddRows="False"
+                              Width="440"
+                              HorizontalAlignment="Left"
                               Style="{StaticResource DefaultTableStyle}"
                               tables:DataGridAttachedBehaviors.DisableScrolling="True"
                               tables:DataGridAttachedBehaviors.HeaderTemplate="{StaticResource GroupingHeaderTemplate}"
                               SelectionMode="Single"
                               Visibility="{Binding IsEditing, Converter={StaticResource IsEditingConverter}}">
                         <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                IsReadOnly="True"
+                                                Width="50"/>
+                            
                             <DataGridTextColumn Header="Account name"
                                                 Binding="{Binding AccountName}"
                                                 IsReadOnly="True"

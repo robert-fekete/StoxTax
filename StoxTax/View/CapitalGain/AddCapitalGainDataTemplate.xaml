@@ -32,15 +32,18 @@
             </Grid.RowDefinitions>
 
             <StackPanel Orientation="Horizontal"
+                        KeyboardNavigation.IsTabStop="False"
                         Grid.Row="0">
                 <Label Content="Date"
                        Width="130"
+                            KeyboardNavigation.IsTabStop="False"
                        Style="{StaticResource DefaultLabelStyle}"/>
                 <DatePicker SelectedDate="{Binding Date}"
                             DisplayDateEnd="{Binding Date}"
                             Margin="10, 5, 10, 5"
                             Height="30"
                             Width="140"
+                            KeyboardNavigation.IsTabStop="False"
                             Style="{StaticResource DefaultDatePickerStyle}"/>
             </StackPanel>
             <ListView ItemsSource="{Binding Accounts}"

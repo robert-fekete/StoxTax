@@ -110,7 +110,7 @@ namespace StoxTax.View.CapitalGain
 
             CapitalDataView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(CapitalGainViewModel.Date)));
             CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Date), ListSortDirection.Descending));
-            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.AccountName), ListSortDirection.Ascending));
+            CapitalDataView.SortDescriptions.Add(new SortDescription(nameof(CapitalGainViewModel.Id), ListSortDirection.Ascending));
             CapitalDataView.Refresh();
         }
 
