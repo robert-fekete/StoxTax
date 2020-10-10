@@ -13,7 +13,7 @@ namespace StoxTax.Apis
     {
         public static void RegisterApiClients(this IServiceCollection services, IConfiguration configuration)
         {
-            https://docs.microsoft.com/en-us/aspnet/core/grpc/troubleshoot?view=aspnetcore-3.0#call-insecure-grpc-services-with-net-core-client
+            //https://docs.microsoft.com/en-us/aspnet/core/grpc/troubleshoot?view=aspnetcore-3.0#call-insecure-grpc-services-with-net-core-client
             AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
             
             services.Configure<ClientConfiguration>(configuration.GetSection("NotificationService"));

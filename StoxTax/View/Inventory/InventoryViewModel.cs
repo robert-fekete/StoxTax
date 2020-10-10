@@ -54,25 +54,25 @@ namespace StoxTax.View.Inventory
 
         private async Task OnLoadedAsync(object arg)
         {
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+                try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
                     var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
                     var transactions = await loadingDialog.ShowDialogAsync(task);
                     RefreshCollectionView(transactions);
                 }
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Transaction query has timed out.", tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during querying transactions", ex, tokenSource.Token);
+                }
+                await logger.LogDebugAsync("Loaded transactions for inventory", tokenSource.Token);
             }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Transaction query has timed out.");
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Error during querying transactions", ex);
-            }
-            await logger.LogDebugAsync("Loaded transactions for inventory");
         }
 
         private void RefreshCollectionView(IReadOnlyCollection<Transaction> transactions)
@@ -88,7 +88,7 @@ namespace StoxTax.View.Inventory
 
         private void RefreshGrouping(bool isGrouped)
         {
-            if(InventoryItems is null)
+            if (InventoryItems is null)
             {
                 return;
             }
@@ -113,7 +113,7 @@ namespace StoxTax.View.Inventory
                                      .GroupBy(t => (t.DepotNumber, t.Name));
 
             var inventory = new List<InventoryItemViewModel>();
-            foreach(var group in groups)
+            foreach (var group in groups)
             {
                 if (!group.Any())
                 {

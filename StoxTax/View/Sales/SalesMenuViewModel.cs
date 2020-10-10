@@ -45,14 +45,14 @@ namespace StoxTax.View.Sales
         {
             set
             {
-                foreach(var tab in Tabs)
+                foreach (var tab in Tabs)
                 {
                     tab.TypedData.IsGrouped = value;
                 }
             }
         }
 
-        public HomogenousTabItem<SalesViewModel>? SelectedTab 
+        public HomogenousTabItem<SalesViewModel>? SelectedTab
         {
             get => selectedTab;
             set
@@ -66,25 +66,25 @@ namespace StoxTax.View.Sales
 
         private async Task OnLoadedAsync(object arg)
         {
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+                try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
                     var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
                     var transactions = await loadingDialog.ShowDialogAsync(task);
                     InitializeTabs(transactions);
                 }
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Transaction query has timed out.", tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during querying transactions", ex, tokenSource.Token);
+                }
+                await logger.LogDebugAsync("Loaded transactions for sales", tokenSource.Token);
             }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Transaction query has timed out.");
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Error during querying transactions", ex);
-            }
-            await logger.LogDebugAsync("Loaded transactions for sales");
         }
 
         private void InitializeTabs(IReadOnlyCollection<Transaction> transactions)
@@ -92,7 +92,7 @@ namespace StoxTax.View.Sales
             var tabs = new List<HomogenousTabItem<SalesViewModel>>();
             var salesItems = CalculateSalesItems(transactions);
             var groups = salesItems.GroupBy(t => t.TradingTime.Year).OrderBy(g => g.Key);
-            foreach(var group in groups)
+            foreach (var group in groups)
             {
                 var tab = new HomogenousTabItem<SalesViewModel>(group.Key.ToString(), new SalesViewModel(group.ToArray()));
                 tabs.Add(tab);

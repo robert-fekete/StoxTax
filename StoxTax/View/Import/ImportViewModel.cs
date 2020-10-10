@@ -33,7 +33,7 @@ namespace StoxTax.View.Import
         public ICommand PasteCommand { get; }
         public ICommand ImportCommand { get; }
         public Transaction? Transaction { get; set; }
-               
+
         private Task OnLoadAsync(object arg)
         {
             Transaction = null;
@@ -59,26 +59,26 @@ namespace StoxTax.View.Import
                 return;
             }
 
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+                try
                 {
                     await databaseComponent.CreateItemAsync(Transaction, tokenSource.Token);
                     Transaction = null;
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Transaction)));
                 }
-            }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Transaction import has timed out.");
-            }
-            catch (InvalidOperationException ex)
-            {
-                await logger.LogWarningAsync("Duplicate transaction", ex);
-            }
-            catch(Exception ex)
-            {
-                await logger.LogErrorAsync("Error during import", ex);
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Transaction import has timed out.", tokenSource.Token);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    await logger.LogWarningAsync("Duplicate transaction", ex, tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during import", ex, tokenSource.Token);
+                }
             }
         }
     }

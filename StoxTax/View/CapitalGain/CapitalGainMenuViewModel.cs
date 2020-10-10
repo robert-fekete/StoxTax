@@ -50,7 +50,7 @@ namespace StoxTax.View.CapitalGain
         public IEnumerable<(object X, object Y)>? CapitalData { get; set; }
         public IEnumerable<(object X, object Y)>? DepotCapitalData { get; set; }
         public AddCapitalGainViewModel? NewCapitalData { get; private set; }
-        public bool IsEditing 
+        public bool IsEditing
         {
             get => isEditing;
             set
@@ -71,9 +71,9 @@ namespace StoxTax.View.CapitalGain
 
         private async Task OnLoadAsync(object arg)
         {
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                try
                 {
                     IsLoading = true;
                     var loadDialog = new LoadingWindow("Loading capital data...");
@@ -90,17 +90,17 @@ namespace StoxTax.View.CapitalGain
                     ResetNewCapitalData();
                     IsLoading = false;
                 }
-            }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Fetching capital data has timed out.");
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Error during fetching capital data", ex);
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Fetching capital data has timed out.", tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during fetching capital data", ex, tokenSource.Token);
+                }
             }
         }
-        
+
         private void RefreshCollectionView(IReadOnlyCollection<CapitalData> capitalData)
         {
             data = capitalData.Select(c => new CapitalGainViewModel(c)).ToList();

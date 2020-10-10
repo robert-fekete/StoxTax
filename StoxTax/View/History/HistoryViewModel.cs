@@ -96,9 +96,9 @@ namespace StoxTax.View.History
             selectedDepot = AllDepot;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedDepot)));
 
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                try
                 {
                     var loadDialog = new LoadingWindow("Loading...");
                     var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
@@ -107,14 +107,14 @@ namespace StoxTax.View.History
                     RefreshCollectionView(transactions);
                     RefrestDepots(transactions);
                 }
-            }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Transaction query has timed out.");
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Error during querying transactions", ex);
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Transaction query has timed out.", tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during querying transactions", ex, tokenSource.Token);
+                }
             }
         }
 

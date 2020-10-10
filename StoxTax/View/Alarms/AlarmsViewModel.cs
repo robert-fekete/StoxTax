@@ -43,12 +43,12 @@ namespace StoxTax.View.Alarms
         public ICommand DeleteAlarmCommand { get; }
         public ICollectionView AlarmsView { get; private set; }
         public AlarmViewModel NewAlarm => new AlarmViewModel();
-        
+
         private async Task OnLoadAsync(object arg)
         {
-            try
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
-                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                try
                 {
                     var loadDialog = new LoadingWindow("Loading...");
                     var task = Task.Run(async () => await client.ReadAllAlarmsAsync(tokenSource.Token), tokenSource.Token);
@@ -56,14 +56,14 @@ namespace StoxTax.View.Alarms
 
                     RefreshCollectionView(alarms);
                 }
-            }
-            catch (TaskCanceledException)
-            {
-                await logger.LogErrorAsync("Fetching alarms has timed out.");
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Error during fetching alarms", ex);
+                catch (TaskCanceledException)
+                {
+                    await logger.LogErrorAsync("Fetching alarms has timed out.", tokenSource.Token);
+                }
+                catch (Exception ex)
+                {
+                    await logger.LogErrorAsync("Error during fetching alarms", ex, tokenSource.Token);
+                }
             }
         }
 
