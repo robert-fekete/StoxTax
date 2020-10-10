@@ -12,7 +12,8 @@
         Height="1000" 
         Width="1150"
         Top="65"
-        Left="1931">
+        Left="1931"
+        Visibility="Collapsed">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

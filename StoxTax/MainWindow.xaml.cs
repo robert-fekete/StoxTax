@@ -11,6 +11,14 @@ namespace StoxTax
         {
             InitializeComponent();
             DataContext = viewModel;
+
+            Loaded += OnLoaded;
+
+        }
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Visibility = Visibility.Visible;
         }
     }
 }
