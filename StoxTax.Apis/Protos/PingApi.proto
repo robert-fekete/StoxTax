@@ -1,0 +1,17 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "StoxTax.Apis.Ping";
+
+package stoxtax_apis;
+
+service PingApi {
+  rpc Ping (PingRequest) returns (PingResponse);
+}
+
+message PingRequest{
+
+}
+
+message PingResponse{
+    string dateSerialized = 1;
+}

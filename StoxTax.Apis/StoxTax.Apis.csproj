@@ -7,6 +7,7 @@
   <ItemGroup>
     <None Remove="Protos\AlarmsApi.proto" />
     <None Remove="Protos\CapitalGainApi.proto" />
+    <None Remove="Protos\PingApi.proto" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,6 +27,7 @@
   <ItemGroup>
     <Protobuf Include="Protos\AlarmsApi.proto" GrpcServices="Both" />
     <Protobuf Include="Protos\CapitalGainApi.proto" GrpcServices="Both" />
+    <Protobuf Include="Protos\PingApi.proto" GrpcServices="Both" />
   </ItemGroup>
 
 </Project>

@@ -1,8 +1,6 @@
-﻿using Common.Core;
-using Common.Core.Email;
+﻿using Common.Core.Email;
 using Common.Core.Log;
 using Common.Database;
-using Common.Primitives.Log;
 using Common.Service.Scheduling;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -13,6 +11,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using StoxTax.Apis.Alarms;
 using StoxTax.Apis.CapitalGain;
+using StoxTax.Apis.Ping;
 using StoxTax.NotificationService.AlarmsApi;
 using StoxTax.NotificationService.AlarmsApi.Database;
 using StoxTax.NotificationService.CapitalGain;
@@ -57,6 +56,8 @@ namespace StoxTax.NotificationService
             services.AddSingleton<IScheduledWork, ScheduledReminder>();
             services.AddSingleton<IScheduledWork, ScheduledEmailSerialization>();
 
+            services.AddSingleton(new StartTimeProvider());
+
             services.RegisterEmail(Configuration);
 
             services.AddHostedService<SchedulingService>();
@@ -76,6 +77,7 @@ namespace StoxTax.NotificationService
             {
                 endpoints.MapGrpcService<AlarmsApiService>();
                 endpoints.MapGrpcService<CapitalGainApiService>();
+                endpoints.MapGrpcService<PingApiService>();
 
                 endpoints.MapGet("/", async context =>
                 {

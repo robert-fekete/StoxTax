@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using StoxTax.Apis.Alarms;
 using StoxTax.Apis.CapitalGain;
 using StoxTax.Apis.Configuration;
+using StoxTax.Apis.Ping;
 using System;
 
 namespace StoxTax.Apis
@@ -19,6 +20,7 @@ namespace StoxTax.Apis
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<ClientConfiguration>>().Value);
             services.AddSingleton(sp => new AlarmsApiClient(sp.GetRequiredService<ClientConfiguration>()));
             services.AddSingleton(sp => new CapitalGainApiClient(sp.GetRequiredService<ClientConfiguration>()));
+            services.AddSingleton(sp => new PingApiClient(sp.GetRequiredService<ClientConfiguration>()));
         }
     }
 }
