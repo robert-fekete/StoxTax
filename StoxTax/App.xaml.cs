@@ -1,4 +1,5 @@
-﻿using Common.Database;
+﻿using Common.Core.Log;
+using Common.Database;
 using Common.Primitives.Log;
 using Common.UserInterface.Log;
 using Common.UserInterface.SplashScreen;
