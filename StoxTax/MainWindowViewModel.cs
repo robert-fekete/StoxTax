@@ -5,6 +5,7 @@ using StoxTax.View.CapitalGain;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
+using StoxTax.View.Overview;
 using StoxTax.View.Sales;
 using System.Collections.Generic;
 
@@ -12,7 +13,8 @@ namespace StoxTax
 {
     internal class MainWindowViewModel
     {
-        public MainWindowViewModel(ImportViewModel importViewModel,
+        public MainWindowViewModel(OverviewMenuViewModel overviewViewModel,
+                                   ImportViewModel importViewModel,
                                    HistoryViewModel historyViewModel,
                                    InventoryViewModel inventoryViewModel,
                                    SalesMenuViewModel salesViewModel,
@@ -22,7 +24,7 @@ namespace StoxTax
         {
             MenuItems = new List<MenuItem>()
             {
-                new MenuItem("Overview", null),
+                new MenuItem("Overview", overviewViewModel),
                 new MenuItem("Import", importViewModel),
                 new MenuItem("History", historyViewModel),
                 new MenuItem("Inventory", inventoryViewModel),

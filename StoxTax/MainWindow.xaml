@@ -20,16 +20,17 @@
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Log/LogViewDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/Overview/OverviewMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Import/ImportDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/History/HistoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Inventory/InventoryDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Sales/SalesMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Alarms/AlarmsDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/CapitalGain/CapitalGainDataTemplate.xaml"/>
-                <!--<ResourceDictionary Source="Overview/OverviewDataTemplate.xaml"/>-->
             </ResourceDictionary.MergedDictionaries>
 
             <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
+                                            OverviewTemplate="{StaticResource OverviewMenuDataTemplate}"
                                             ImportTemplate="{StaticResource ImportDataTemplate}"
                                             HistoryTemplate="{StaticResource HistoryDataTemplate}"
                                             InventoryTemplate="{StaticResource InventoryDataTemplate}"

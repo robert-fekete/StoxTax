@@ -4,6 +4,7 @@ using StoxTax.View.CapitalGain;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
+using StoxTax.View.Overview;
 using StoxTax.View.Sales;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,12 +24,11 @@ namespace StoxTax
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
         {
-            //if (item is OverviewViewModel)
-            //{
-            //    return OverviewTemplate;
-            //}
-            //else 
-            if (item is ImportViewModel)
+            if (item is OverviewMenuViewModel)
+            {
+                return OverviewTemplate;
+            }
+            else if (item is ImportViewModel)
             {
                 return ImportTemplate;
             }
