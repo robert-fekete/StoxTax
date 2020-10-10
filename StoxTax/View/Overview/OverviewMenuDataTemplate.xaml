@@ -1,6 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface">
+                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
@@ -8,61 +9,69 @@
 
     <SolidColorBrush x:Key="ServerStatusGreen" Color="{StaticResource GreenColor}"/>
     <SolidColorBrush x:Key="ServerStatusRed" Color="{StaticResource RedColor}"/>
-    
+
     <DataTemplate x:Key="OverviewMenuDataTemplate">
         <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="100"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="50"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Loaded" >
+                    <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-            <ContentControl Grid.Row="0"
+                <ContentControl Grid.Row="0"
                             Grid.Column="1"
-                            ToolTip="{Binding UptimeDate}"
+                            ToolTip="{Binding ServerStatus.StartTime}"
                             Content="{Binding}">
-                <ContentControl.ContentTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <Label x:Name="ServerStatus" 
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Label x:Name="ServerStatus" 
                                    Content="Offline"
                                    Width="55"
                                    Style="{StaticResource DefaultLabelStyle}"/>
-                            <Ellipse x:Name="ServerStatusIndicator" 
+                                <Ellipse x:Name="ServerStatusIndicator" 
                                      Width="10"
                                      VerticalAlignment="Center"
                                      Height="10"
                                      Fill="{StaticResource ServerStatusRed}"/>
-                        </StackPanel>
-                        <DataTemplate.Triggers>
-                            <DataTrigger Binding="{Binding IsServerUp}" Value="True">
-                                <Setter TargetName="ServerStatus" Property="Content" Value="Online"/>
-                                <Setter TargetName="ServerStatusIndicator" Property="Fill" Value="{StaticResource ServerStatusGreen}"/>
-                            </DataTrigger>
-                        </DataTemplate.Triggers>
-                    </DataTemplate>
-                </ContentControl.ContentTemplate>
-            </ContentControl>
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding ServerStatus.IsOnline}" Value="True">
+                                    <Setter TargetName="ServerStatus" Property="Content" Value="Online"/>
+                                    <Setter TargetName="ServerStatusIndicator" Property="Fill" Value="{StaticResource ServerStatusGreen}"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
 
-            <StackPanel Orientation="Vertical"
+                <StackPanel Orientation="Vertical"
                         Grid.Row="1"
                         Grid.ColumnSpan="1">
-                <Label Content="Total capital"
+                    <Label Content="Total capital"
                        Style="{StaticResource DefaultLabelStyle}"/>
-                <Label Content="Cash (total amount on bank accounts)"
+                    <Label Content="Cash (total amount on bank accounts)"
                        Style="{StaticResource DefaultLabelStyle}"/>
-                <Label Content="Liquid cash (cash - security deposit)"
+                    <Label Content="Liquid cash (cash - security deposit)"
                        Style="{StaticResource DefaultLabelStyle}"/>
-                <Label Content="Realized profit this year"
+                    <Label Content="Realized profit this year"
                        Style="{StaticResource DefaultLabelStyle}"/>
-                <Label Content="Unrealized profit this year"
+                    <Label Content="Unrealized profit this year"
                        Style="{StaticResource DefaultLabelStyle}"/>
-                <Label Content="Tax due this year"
+                    <Label Content="Tax due this year"
                        Style="{StaticResource DefaultLabelStyle}"/>
-            </StackPanel>
+                </StackPanel>
+            </Grid>
         </Grid>
     </DataTemplate>
 </ResourceDictionary>
