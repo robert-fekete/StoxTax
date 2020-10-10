@@ -33,14 +33,23 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
             this.logger = logger;
         }
 
+        public string Name => "Reminder for capital gain";
+
         public async Task ExecuteAsync(CancellationToken cancellationToken)
         {
-            lastExecution = DateTime.Now;
-            await logger.LogInfoAsync("Sending reminder mail for capital gain.", cancellationToken);
+            try
+            {
+                lastExecution = DateTime.Now;
+                await logger.LogInfoAsync("Sending reminder mail for capital gain.", cancellationToken);
 
-            var accounts = await accountsComponent.GetAllItemsAsync(cancellationToken);
-            var message = messageTemplate.CreateMessage(accounts.Select(a => a.Name));
-            await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                var accounts = await accountsComponent.GetAllItemsAsync(cancellationToken);
+                var message = messageTemplate.CreateMessage(accounts.Select(a => a.Name));
+                await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+            }
+            catch(Exception ex)
+            {
+                await logger.LogErrorAsync("Unexpected error while sending capital gain reminder", ex, cancellationToken);
+            }
         }
 
         public bool IsDue(DateTime now)

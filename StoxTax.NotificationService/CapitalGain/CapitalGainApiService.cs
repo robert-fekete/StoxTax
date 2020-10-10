@@ -11,12 +11,11 @@ namespace StoxTax.NotificationService.CapitalGain
     class CapitalGainApiService : CapitalGainApiServiceBase
     {
         private readonly IDatabaseComponent<CapitalData> capitalDataComponent;
-        private readonly ILogger logger;
 
         public CapitalGainApiService(IDatabaseComponent<CapitalData> capitalDataComponent, ILogger logger)
+            : base(logger)
         {
             this.capitalDataComponent = capitalDataComponent;
-            this.logger = logger;
         }
 
         public override async Task AddCapitalGainAsync(CapitalData newData, CancellationToken cancellationToken)
@@ -30,10 +29,6 @@ namespace StoxTax.NotificationService.CapitalGain
             {
                 await logger.LogWarningAsync("Duplicate capital data", ex, cancellationToken);
             }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
-            }
         }
 
         public override async Task<IReadOnlyCollection<CapitalData>> ReadAllCapitalGainAsync(CancellationToken cancellationToken)
@@ -43,8 +38,15 @@ namespace StoxTax.NotificationService.CapitalGain
 
         public override async Task DeleteCapitalGainAsync(long id, CancellationToken cancellationToken)
         {
-            await logger.LogDebugAsync($"Deleting capital data {id}", cancellationToken);
-            await capitalDataComponent.DeleteItemAsync(id, cancellationToken);
+            try 
+            { 
+                await logger.LogDebugAsync($"Deleting capital data {id}", cancellationToken);
+                await capitalDataComponent.DeleteItemAsync(id, cancellationToken);
+            }
+            catch (InvalidOperationException ex)
+            {
+                await logger.LogWarningAsync($"Capital data was not found with the given id: {id}", ex, cancellationToken);
+            }
         }
     }
 }

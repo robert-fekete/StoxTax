@@ -11,12 +11,11 @@ namespace StoxTax.NotificationService.AlarmsApi
     internal class AlarmsApiService : AlarmsApiServiceBase
     {
         private readonly IDatabaseComponent<Alarm> alarmsComponent;
-        private readonly ILogger logger;
         
         public AlarmsApiService(IDatabaseComponent<Alarm> alarmsComponent, ILogger logger)
+            :base(logger)
         {
             this.alarmsComponent = alarmsComponent;
-            this.logger = logger;
         }
 
         public override async Task AddAlarmAsync(Alarm newAlarm, CancellationToken cancellationToken)
@@ -29,10 +28,6 @@ namespace StoxTax.NotificationService.AlarmsApi
             catch(InvalidOperationException ex)
             {
                 await logger.LogWarningAsync("Duplicate alarm id", ex, cancellationToken);
-            }
-            catch (Exception ex)
-            {
-                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
             }
         }
 
@@ -50,11 +45,7 @@ namespace StoxTax.NotificationService.AlarmsApi
             }
             catch(InvalidOperationException ex)
             {
-                await logger.LogWarningAsync("Alarm was not found with the given id", ex, cancellationToken);
-            }
-            catch(Exception ex)
-            {
-                await logger.LogErrorAsync("Unexpected error", ex, cancellationToken);
+                await logger.LogWarningAsync($"Alarm was not found with the given id: {id}", ex, cancellationToken);
             }
         }
     }

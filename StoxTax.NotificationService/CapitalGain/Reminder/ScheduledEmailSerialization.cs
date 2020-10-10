@@ -36,6 +36,8 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
             this.logger = logger;
         }
 
+        public string Name => "Parsing capital gain data";
+
         public async Task ExecuteAsync(CancellationToken cancellationToken)
         {
             lastExecution = DateTime.Now;
@@ -51,35 +53,42 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
 
             foreach (var m in messages)
             {
-                var date = m.TimeStamp.Date;
-                var accounts = messageTemplate.ParseMessage(m.HtmlBody);
-                var accountsWithError = new List<string>();
-                foreach(var account in accounts)
+                try
                 {
-                    try
+                    var date = m.TimeStamp.Date;
+                    var accounts = messageTemplate.ParseMessage(m.HtmlBody);
+                    var accountsWithError = new List<string>();
+                    foreach (var account in accounts)
                     {
-                        await logger.LogDebugAsync($"{account.AccountName}: {account.Value}", cancellationToken);
-                        if (account.Value == MessageTemplate.ValueToken || !int.TryParse(account.Value, out int amount))
+                        try
                         {
-                            await logger.LogWarningAsync($"Incorrect capital for {account.AccountName}: '{account.Value}'", cancellationToken);
-                            accountsWithError.Add(account.AccountName);
+                            await logger.LogDebugAsync($"{account.AccountName}: {account.Value}", cancellationToken);
+                            if (account.Value == MessageTemplate.ValueToken || !int.TryParse(account.Value, out int amount))
+                            {
+                                await logger.LogWarningAsync($"Incorrect capital for {account.AccountName}: '{account.Value}'", cancellationToken);
+                                accountsWithError.Add(account.AccountName);
+                            }
+                            else
+                            {
+                                await capitalDataComponent.CreateItemAsync(new CapitalData(account.AccountName, amount, date), cancellationToken);
+                            }
                         }
-                        else
+                        catch (Exception ex)
                         {
-                            await capitalDataComponent.CreateItemAsync(new CapitalData(account.AccountName, amount, date), cancellationToken);
+                            await logger.LogErrorAsync("Failed to add capital data", ex, cancellationToken);
                         }
                     }
-                    catch(Exception ex)
+
+                    if (accountsWithError.Any())
                     {
-                        await logger.LogErrorAsync("Failed to add capital data", ex, cancellationToken);
+                        var message = messageTemplate.CreateMessage(accountsWithError);
+                        await logger.LogWarningAsync($"Resending capital gain e-mail for missing accounts.", cancellationToken);
+                        await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
                     }
                 }
-
-                if (accountsWithError.Any()) 
+                catch(Exception ex)
                 {
-                    var message = messageTemplate.CreateMessage(accountsWithError);
-                    await logger.LogWarningAsync($"Resending capital gain e-mail for missing accounts.", cancellationToken);
-                    await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                    await logger.LogErrorAsync("Unexpected error while parsing messages", ex, cancellationToken);
                 }
             }
 
@@ -88,7 +97,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
 
         public bool IsDue(DateTime now)
         {
-            return !IsSameDay(lastExecution, now) && now.TimeOfDay.Hours >= 22;
+            return !IsSameDay(lastExecution, now) && now.TimeOfDay.Hours >= 11;
         }
 
         private bool IsSameDay(DateTime lastExecution, DateTime now)
