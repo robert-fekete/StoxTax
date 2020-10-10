@@ -43,8 +43,9 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                 await logger.LogInfoAsync("Sending reminder mail for capital gain.", cancellationToken);
 
                 var accounts = await accountsComponent.GetAllItemsAsync(cancellationToken);
-                var message = messageTemplate.CreateMessage(accounts.Select(a => a.Name));
-                await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                var accountNames = accounts.Select(a => a.Name).Where(n => !string.IsNullOrEmpty(n));
+                var message = messageTemplate.CreateMessage(accountNames!);
+                await emailAgent.SendHtmlMessageAsync(configuration.Email!, GetSubject(), message);
             }
             catch(Exception ex)
             {

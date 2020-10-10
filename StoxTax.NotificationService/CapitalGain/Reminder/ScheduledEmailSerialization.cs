@@ -4,7 +4,6 @@ using Common.Primitives.Log;
 using Common.Service.Scheduling;
 using StoxTax.Apis.CapitalGain;
 using StoxTax.NotificationService.CapitalGain.Configuration;
-using StoxTax.NotificationService.CapitalGain.Database;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,7 +42,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
             lastExecution = DateTime.Now;
             await logger.LogDebugAsync("Checking for capital gain mail.", cancellationToken);
 
-            var messages = await emailAgent.GetMessagesAsync(configuration.SubjectTag, cancellationToken);
+            var messages = await emailAgent.GetMessagesAsync(configuration.SubjectTag!, cancellationToken);
             if (!messages.Any())
             {
                 return;
@@ -83,7 +82,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
                     {
                         var message = messageTemplate.CreateMessage(accountsWithError);
                         await logger.LogWarningAsync($"Resending capital gain e-mail for missing accounts.", cancellationToken);
-                        await emailAgent.SendHtmlMessageAsync(configuration.Email, GetSubject(), message);
+                        await emailAgent.SendHtmlMessageAsync(configuration.Email!, GetSubject(), message);
                     }
                 }
                 catch(Exception ex)

@@ -2,7 +2,7 @@
 {
     class CapitalGainConfiguration
     {
-        public string Email { get; set; }
-        public string SubjectTag { get; set; }
+        public string? Email { get; set; }
+        public string? SubjectTag { get; set; }
     }
 }
