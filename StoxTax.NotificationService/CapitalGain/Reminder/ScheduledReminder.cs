@@ -55,7 +55,7 @@ namespace StoxTax.NotificationService.CapitalGain.Reminder
 
         public bool IsDue(DateTime now)
         {
-            return !IsSameDay(lastExecution, now) && now.TimeOfDay.Hours >= 20;
+            return !IsSameDay(lastExecution, now) && now.TimeOfDay.Hours >= configuration.DailyReminderTime;
         }
 
         private bool IsSameDay(DateTime lastExecution, DateTime now)
