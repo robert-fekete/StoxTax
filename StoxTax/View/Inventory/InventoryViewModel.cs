@@ -4,6 +4,7 @@ using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
+using StoxTax.Core.StockPrice;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,16 +22,19 @@ namespace StoxTax.View.Inventory
 
         private readonly IDatabaseComponent<Transaction> transactionsComponent;
         private readonly InventoryCalculator calculator;
+        private readonly StockPriceProvider stockPriceProvider;
         private readonly InventoryItemViewModelFactory factory;
         private readonly ILogger logger;
 
         public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent,
                                   InventoryCalculator calculator,
+                                  StockPriceProvider stockPriceProvider,
                                   InventoryItemViewModelFactory factory,
                                   ILogger logger)
         {
             this.transactionsComponent = transactionsComponent;
             this.calculator = calculator;
+            this.stockPriceProvider = stockPriceProvider;
             this.factory = factory;
             this.logger = logger;
 
@@ -54,13 +58,14 @@ namespace StoxTax.View.Inventory
 
         private async Task OnLoadedAsync(object arg)
         {
-            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2)))
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
             {
                 try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
                     var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
                     var transactions = await loadingDialog.ShowDialogAsync(task);
+                    
                     RefreshCollectionView(transactions);
                 }
                 catch (TaskCanceledException)

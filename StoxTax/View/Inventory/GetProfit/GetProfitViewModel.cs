@@ -1,5 +1,6 @@
 ﻿using Common.UserInterface.Utils;
 using StoxTax.Core.Accounting;
+using StoxTax.Core.StockPrice;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
@@ -62,7 +63,7 @@ namespace StoxTax.View.Inventory.GetProfit
             try
             {
                 exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency);
-                CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol, inventoryItem.StockExchange);
+                CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol);
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentStockPrice)));
 
                 IsLoaded = true;

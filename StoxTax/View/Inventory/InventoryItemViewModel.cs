@@ -1,6 +1,7 @@
 ﻿using Common.Primitives.Log;
 using Common.UserInterface.Utils;
 using StoxTax.Core.Accounting;
+using StoxTax.Core.StockPrice;
 using StoxTax.View.Alarms;
 using StoxTax.View.Inventory.GetProfit;
 using System.ComponentModel;

@@ -27,12 +27,12 @@ namespace StoxTax.Core.Accounting
         public string StockExchange { get; }
         public Price StockPrice { get; }
 
-        internal static InventoryItem FromTransaction(Transaction transaction, int amount, decimal stockPrice, decimal stockPriceOriginalCurrency)
+        internal static InventoryItem FromTransaction(Transaction transaction, string stockSymbol, int amount, decimal stockPrice, decimal stockPriceOriginalCurrency)
         {
             return new InventoryItem(transaction.Name,
                                      transaction.DepotNumber,
                                      amount,
-                                     transaction.Symbol,
+                                     stockSymbol,
                                      transaction.StockExchange,
                                      new Price(stockPrice, stockPriceOriginalCurrency, transaction.OriginalCurrency));
         }
