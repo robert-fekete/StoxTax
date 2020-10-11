@@ -3,6 +3,7 @@ using StoxTax.Core.Accounting;
 using StoxTax.Core.StockPrice;
 using System;
 using System.ComponentModel;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -62,12 +63,21 @@ namespace StoxTax.View.Inventory.GetProfit
 
             try
             {
-                exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency);
-                CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol);
+                using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(20)))
+                {
+                    exchangeRate = await exchangeRateProvider.GetExchangeRateAsync(inventoryItem.StockPrice.Currency, HomeCurrency, tokenSource.Token);
+                    CurrentStockPrice = await stockPriceProvider.GetStockPrice(inventoryItem.Symbol, tokenSource.Token);
+                }
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CurrentStockPrice)));
 
                 IsLoaded = true;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoaded)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
+            }
+            catch (TaskCanceledException)
+            {
+                ErrorMessage = "Request timed out";
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ErrorMessage)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoading)));
             }
             catch(NotSupportedException ex)

@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace StoxTax.Core.StockPrice
@@ -14,11 +15,12 @@ namespace StoxTax.Core.StockPrice
             this.httpClient = httpClient;
         }
 
-        public async Task<decimal> GetExchangeRateAsync(string sourceCurrency, string targetCurrency)
+        public async Task<decimal> GetExchangeRateAsync(string sourceCurrency, string targetCurrency, CancellationToken cancellationToken)
         {
             var url = GetUrl(sourceCurrency, targetCurrency, 1M);
 
-            var rawExchangeRate = await httpClient.GetStringAsync(url);
+            var response = await httpClient.GetAsync(url, cancellationToken);
+            var rawExchangeRate = await response.Content.ReadAsStringAsync();
             var exchangeRate = decimal.Parse(rawExchangeRate, CultureInfo.InvariantCulture);
             return exchangeRate;
         }

@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace StoxTax.Core.StockPrice
@@ -15,11 +16,12 @@ namespace StoxTax.Core.StockPrice
             this.httpClient = httpClient;
         }
 
-        public async Task<decimal> GetStockPrice(string symbol)
+        public async Task<decimal> GetStockPrice(string symbol, CancellationToken cancellationToken)
         {
             var url = string.Format(UrlTemplate, symbol);
-            var respone = await httpClient.GetStringAsync(url);
-            var stockPrice = ParseStockPrice(respone);
+            var response = await httpClient.GetAsync(url, cancellationToken);
+            var body = await response.Content.ReadAsStringAsync();
+            var stockPrice = ParseStockPrice(body);
 
             return stockPrice;
         }
