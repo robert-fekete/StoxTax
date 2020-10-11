@@ -5,7 +5,12 @@ namespace StoxTax.Core.Accounting
 {
     class SalesCalculator
     {
-        private readonly TransactionAggregator aggregator = new TransactionAggregator();
+        private readonly TransactionAggregator aggregator;
+
+        public SalesCalculator(TransactionAggregator aggregator)
+        {
+            this.aggregator = aggregator;
+        }
 
         public IReadOnlyCollection<SalesItem> GetSales(IEnumerable<Transaction> transactions)
         {

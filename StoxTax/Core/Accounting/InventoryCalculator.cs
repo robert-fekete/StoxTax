@@ -5,7 +5,12 @@ namespace StoxTax.Core.Accounting
 {
     class InventoryCalculator
     {
-        private readonly TransactionAggregator aggregator = new TransactionAggregator();
+        private readonly TransactionAggregator aggregator;
+
+        public InventoryCalculator(TransactionAggregator aggregator)
+        {
+            this.aggregator = aggregator;
+        }
 
         public InventoryItem? GetCurrentInventory(IEnumerable<Transaction> transactions)
         {

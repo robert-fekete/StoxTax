@@ -5,10 +5,13 @@ using Common.UserInterface.Log;
 using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using StoxTax.Apis;
+using StoxTax.Configuration;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
 using StoxTax.Core.Import;
+using StoxTax.Core.StockPrice;
 using StoxTax.Database;
 using StoxTax.View.Alarms;
 using StoxTax.View.CapitalGain;
@@ -75,8 +78,6 @@ namespace StoxTax
             services.AddSingleton<InventoryCalculator>();
             services.AddSingleton<InventoryItemViewModelFactory>();
             services.AddSingleton<ExchangeRateProvider>();
-            services.AddSingleton<StockPriceProvider>();
-            services.AddSingleton<HttpClient>();
 
             services.AddSingleton<SalesMenuViewModel>();
             services.AddSingleton<SalesCalculator>();
@@ -90,6 +91,13 @@ namespace StoxTax
             services.RegisterDatabaseComponent<Transaction>();
             services.AddSingleton<IDatabaseSerializer<Transaction>, TransactionDatabaseSerializer>();
             services.AddSingleton<ITableDefinition<Transaction>, TransactionTableDefinition>();
+
+            services.Configure<StockSymbolMappingConfiguration>(configuration.GetSection("StockSymbolMapping"));
+            services.AddSingleton(sp => sp.GetRequiredService<IOptions<StockSymbolMappingConfiguration>>().Value);
+            services.AddSingleton<IStockSymbolMapping, StockSymbolMapping>();
+            services.AddSingleton<TransactionAggregator>();
+            services.AddSingleton<StockPriceProvider>();
+            services.AddSingleton<HttpClient>();
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using StoxTax.View.Inventory;
-using StoxTax.View.Sales;
+﻿using StoxTax.Core.StockPrice;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -8,6 +7,12 @@ namespace StoxTax.Core.Accounting
     class TransactionAggregator
     {
         private readonly List<PriceGroup> priceGroup = new List<PriceGroup>();
+        private readonly IStockSymbolMapping stockSymbolMapping;
+
+        public TransactionAggregator(IStockSymbolMapping stockSymbolMapping)
+        {
+            this.stockSymbolMapping = stockSymbolMapping;
+        }
 
         public (InventoryItem?, IReadOnlyCollection<SalesItem>) Aggregate(IEnumerable<Transaction> transactions)
         {
@@ -57,7 +62,9 @@ namespace StoxTax.Core.Accounting
 
             var stockPrice = finalPriceGroup.TotalPrice / finalPriceGroup.Amount;
             var stockPriceOriginalCurrency = finalPriceGroup.TotalPriceOriginalCurrency / finalPriceGroup.Amount;
+            var stockSymbol = stockSymbolMapping.GetRealSymbol(sampleTransaction.Symbol);
             var inventoryItem = InventoryItem.FromTransaction(sampleTransaction,
+                                                              stockSymbol,
                                                               finalPriceGroup.Amount,
                                                               stockPrice,
                                                               stockPriceOriginalCurrency);
