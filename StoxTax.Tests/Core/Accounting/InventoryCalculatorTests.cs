@@ -1,8 +1,10 @@
 ﻿using AutoFixture;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
+using StoxTax.Core.StockPrice;
 using StoxTax.Tests.Utils;
 using System;
 
@@ -25,6 +27,10 @@ namespace StoxTax.Tests.Core.Accounting
             name = fixture.Create<string>();
             currency = fixture.Create<string>();
             exchangeRate = 6.73451M;
+
+            var mapping = fixture.Freeze<Mock<IStockSymbolMapping>>();
+            mapping.Setup(x => x.GetRealSymbol(It.IsAny<string>())).Returns<string>(s => s);
+            fixture.Register(() => fixture.Create<Mock<IStockSymbolMapping>>().Object);
         }
 
         [TestMethod]
@@ -36,7 +42,7 @@ namespace StoxTax.Tests.Core.Accounting
             {
                 CreateTransaction(amount, price, TransactionType.Buy, fixture.Create<DateTime>()),
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -54,7 +60,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(250, 200, TransactionType.Sell, sellDate),
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -75,7 +81,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -93,7 +99,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -115,7 +121,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1))
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -139,7 +145,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
                 CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -161,7 +167,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -185,7 +191,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 
@@ -206,7 +212,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1500, 350, TransactionType.Sell, date.AddDays(-1)),
                 CreateTransaction(500, 400, TransactionType.Buy, date)
             };
-            var subjectUnderTest = new InventoryCalculator();
+            var subjectUnderTest = fixture.Create<InventoryCalculator>();
 
             var actual = subjectUnderTest.GetCurrentInventory(transactions);
 

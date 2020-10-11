@@ -10,3 +10,4 @@ using System.Windows;
                                               // app, or any theme specific resource dictionaries)
 )]
 [assembly: InternalsVisibleTo("StoxTax.Tests")]
+[assembly: InternalsVisibleTo("DynamicProxyGenAssembly2")]

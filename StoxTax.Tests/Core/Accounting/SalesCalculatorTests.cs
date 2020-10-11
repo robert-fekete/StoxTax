@@ -1,8 +1,10 @@
 ﻿using AutoFixture;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
+using StoxTax.Core.StockPrice;
 using StoxTax.Tests.Utils;
 using StoxTax.View.Sales;
 using System;
@@ -19,6 +21,10 @@ namespace StoxTax.Tests.Core.Accounting
         public void Initialize()
         {
             fixture = new Fixture();
+
+            var mapping = fixture.Freeze<Mock<IStockSymbolMapping>>();
+            mapping.Setup(x => x.GetRealSymbol(It.IsAny<string>())).Returns<string>(s => s);
+            fixture.Register(() => fixture.Create<Mock<IStockSymbolMapping>>().Object);
         }
 
         [TestMethod]
@@ -30,7 +36,7 @@ namespace StoxTax.Tests.Core.Accounting
             {
                 CreateTransaction(amount, price, TransactionType.Buy, fixture.Create<DateTime>()),
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions);
 
@@ -47,7 +53,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(250, 200, TransactionType.Sell, sellDate),
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
@@ -70,7 +76,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
@@ -93,8 +99,8 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new SalesCalculator();
-            
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
+
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
@@ -117,7 +123,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1))
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
@@ -143,7 +149,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
                 CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
@@ -168,7 +174,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
@@ -194,7 +200,7 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
             };
-            var subjectUnderTest = new SalesCalculator();
+            var subjectUnderTest = fixture.Create<SalesCalculator>();
 
             var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
 
