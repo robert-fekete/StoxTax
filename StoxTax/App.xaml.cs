@@ -39,7 +39,8 @@ namespace StoxTax
         {
             var builder = new ConfigurationBuilder()
                              .SetBasePath(Directory.GetCurrentDirectory())
-                             .AddJsonFile("appconfig.json", optional: false, reloadOnChange: true);
+                             .AddJsonFile("appconfig.json", optional: false, reloadOnChange: false)
+                             .AddJsonFile("stockSymbolMapping.json", optional: false, reloadOnChange: false);
 
             configuration = builder.Build();
 

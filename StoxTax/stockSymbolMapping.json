@@ -1,0 +1,31 @@
+﻿{
+  "StockSymbolMapping": {
+    "Identicals": ["GPS", "URBN", "BA", "AAL", "UAL", "DAL", "FB", "MSFT", "AAPL", "GOOGL", "TSLA", "ABT", "KODK"],
+    "Mapping": [
+      {
+        "From": "AIR",
+        "To": "AIR.PA"
+      },
+      {
+        "From": "LHAG",
+        "To": "LHA.DE"
+      },
+      {
+        "From": "HMb",
+        "To": "HM-B.ST"
+      },
+      {
+        "From": "SECUb",
+        "To": "SECU-B.ST"
+      },
+      {
+        "From": "DAIGn",
+        "To": "DAI.DE"
+      },
+      {
+        "From": "NORR",
+        "To": "NAS.OL"
+      }
+    ]
+  }
+}
