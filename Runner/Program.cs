@@ -1,10 +1,4 @@
-﻿using Common.Core.Email;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using StoxTax.NotificationService;
-using StoxTax.NotificationService.CapitalGain;
-using System;
-using System.IO;
+﻿using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,52 +9,23 @@ namespace Runner
     {
         static async Task Main(string[] args)
         {
-            await Task.Delay(500);
-            var builder = new ConfigurationBuilder()
-                             .SetBasePath(Directory.GetCurrentDirectory())
-                             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+            var directSql = new DirectSql("E:\\StoxTax\\Data_Debug.db");
 
-            var configuration = builder.Build();
-
-            var serviceCollection = new ServiceCollection();
-
-            var startup = new Startup(configuration);
-            startup.ConfigureServices(serviceCollection);
-
-            var serviceProvider = serviceCollection.BuildServiceProvider();
-            var emailAgent = serviceProvider.GetRequiredService<IEmailAgent>();
-            var subject = "[CapitalGain]";
-            //var accountNames = new[]
-            //{
-            //    "Min-konto",
-            //    "Plus-konto",
-            //    "Aktiesprog-konto"
-            //};
-
-            await emailAgent.SendHtmlMessageAsync("rofekete@gmail.com", $"{subject} Test", "hello");
-            while (true)
+            using (var tokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(40)))
             {
-                var messages = await emailAgent.GetMessagesAsync(new CancellationToken());
-                if (messages.Any())
+                var transactions = await directSql.ExecuteQueryAsync<string>("Select id, blob from t_Transaction", tokenSource.Token);
+                var depots = transactions.Select(t => t.Item2.Split("DepotNumber\":\"")[1].Split('"')[0]).Distinct();
+                foreach(var depot in depots)
                 {
-                    foreach (var m in messages)
-                    {
-                        Console.WriteLine($"{m.TimeStamp}");
-                        Console.WriteLine();
-                    }
-
-                    //await emailAgent.DeleteMessageAsync(messages.Select(m => m.Id), new CancellationToken());
-                    break;
+                    Console.WriteLine(depot);
                 }
-                else
-                {
-                    await Task.Delay(2000);
-                }
+                //foreach(var t in transactions)
+                //{
+                //    Console.WriteLine($"{t.Item1} = {t.Item2}");
+                //    var newBlob = t.Item2.Replace("275712", "0000 275 712").Replace("681656", "6292 765 825");
+                //    await directSql.ExecuteNonQueryAsync($"UPDATE t_Transaction SET Blob='{newBlob}' WHERE ID={t.Item1}", tokenSource.Token);
+                //}
             }
-
-            //var reminder = serviceProvider.GetRequiredService<CapitalGainReminder>();
-
-            //await reminder.ExecuteAsync(new CancellationToken());
         }
     }
 }
