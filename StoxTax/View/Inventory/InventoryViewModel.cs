@@ -20,21 +20,15 @@ namespace StoxTax.View.Inventory
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private readonly IDatabaseComponent<Transaction> transactionsComponent;
-        private readonly InventoryCalculator calculator;
-        private readonly StockPriceProvider stockPriceProvider;
+        private readonly InventoryProvider inventoryProvider;
         private readonly InventoryItemViewModelFactory factory;
         private readonly ILogger logger;
 
-        public InventoryViewModel(IDatabaseComponent<Transaction> transactionsComponent,
-                                  InventoryCalculator calculator,
-                                  StockPriceProvider stockPriceProvider,
+        public InventoryViewModel(InventoryProvider inventoryProvider,
                                   InventoryItemViewModelFactory factory,
                                   ILogger logger)
         {
-            this.transactionsComponent = transactionsComponent;
-            this.calculator = calculator;
-            this.stockPriceProvider = stockPriceProvider;
+            this.inventoryProvider = inventoryProvider;
             this.factory = factory;
             this.logger = logger;
 
@@ -63,26 +57,26 @@ namespace StoxTax.View.Inventory
                 try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
-                    var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
-                    var transactions = await loadingDialog.ShowDialogAsync(task);
+                    var task = Task.Run(async () => await inventoryProvider.CalculateInventoryAsync(tokenSource.Token), tokenSource.Token);
+                    var inventoryItems = await loadingDialog.ShowDialogAsync(task);
                     
-                    RefreshCollectionView(transactions);
+                    RefreshCollectionView(inventoryItems);
                 }
                 catch (TaskCanceledException)
                 {
-                    await logger.LogErrorAsync("Transaction query has timed out.", tokenSource.Token);
+                    await logger.LogErrorAsync("Inventory query has timed out.", tokenSource.Token);
                 }
                 catch (Exception ex)
                 {
-                    await logger.LogErrorAsync("Error during querying transactions", ex, tokenSource.Token);
+                    await logger.LogErrorAsync("Error during calculating inventory", ex, tokenSource.Token);
                 }
-                await logger.LogDebugAsync("Loaded transactions for inventory", tokenSource.Token);
+                await logger.LogDebugAsync("Loaded inventory", tokenSource.Token);
             }
         }
 
-        private void RefreshCollectionView(IReadOnlyCollection<Transaction> transactions)
+        private void RefreshCollectionView(IReadOnlyCollection<InventoryItem> transactions)
         {
-            var inventoryItems = CalculateInventory(transactions);
+            var inventoryItems = transactions.Select(i => factory.Create(i));
             // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
             InventoryItems = CollectionViewSource.GetDefaultView(inventoryItems);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(InventoryItems)));
@@ -110,29 +104,6 @@ namespace StoxTax.View.Inventory
             {
                 InventoryItems.SortDescriptions.Add(DefaultSorting);
             }
-        }
-
-        private IReadOnlyCollection<InventoryItemViewModel> CalculateInventory(IReadOnlyCollection<Transaction> transactions)
-        {
-            var groups = transactions.Where(t => t.Type != TransactionType.Dividend)
-                                     .GroupBy(t => (t.DepotNumber, t.Name));
-
-            var inventory = new List<InventoryItemViewModel>();
-            foreach (var group in groups)
-            {
-                if (!group.Any())
-                {
-                    continue;
-                }
-
-                var item = calculator.GetCurrentInventory(group);
-                if (item != null)
-                {
-                    inventory.Add(factory.Create(item));
-                }
-            }
-
-            return inventory;
         }
     }
 }

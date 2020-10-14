@@ -76,6 +76,7 @@ namespace StoxTax
 
             services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<InventoryCalculator>();
+            services.AddSingleton<InventoryProvider>();
             services.AddSingleton<InventoryItemViewModelFactory>();
             services.AddSingleton<ExchangeRateProvider>();
 
