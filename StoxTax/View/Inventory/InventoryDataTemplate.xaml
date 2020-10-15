@@ -4,14 +4,16 @@
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
                     xmlns:dialogs="clr-namespace:Common.UserInterface.ModalWindows;assembly=Common.UserInterface"
                     xmlns:view="clr-namespace:StoxTax.View"
-                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime"
+                    xmlns:local="clr-namespace:StoxTax.View.Alarms.AddAlarm"
+                    xmlns:getprofit="clr-namespace:StoxTax.View.Inventory.GetProfit">
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Tables/TableStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ToggleButtonStyles.xaml"/>
         <ResourceDictionary Source="GetProfit/GetProfitDataTemplate.xaml"/>
-        <ResourceDictionary Source="../Alarms/AddAlarmDataTemplate.xaml"/>
+        <ResourceDictionary Source="../Alarms/AddAlarm/AddAlarmDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="SeparatorColorBrush" Color="{StaticResource ThemeColor}"/>
@@ -31,11 +33,13 @@
         </Style.Triggers>
     </Style>
 
+    <getprofit:InventoryItemToGetProfitConverter x:Key="GetProfitConverter" />
+    <local:InventoryItemToAlarmConverter x:Key="AlarmConverter"/>
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
     <system:String x:Key="DKK">DKK</system:String>
 
     <DataTemplate x:Key="InventoryDataTemplate">
-        <Grid>
+        <Grid x:Name="Root">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded" >
                     <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
@@ -84,11 +88,11 @@
                           SelectedItem="{Binding SelectedTransaction}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Name"
-                                            Binding="{Binding Data.Name}"
+                                            Binding="{Binding Name}"
                                             IsReadOnly="True"
                                             Width="250"/>
                         <DataGridTextColumn Header="Amount"
-                                            Binding="{Binding Data.Amount}"
+                                            Binding="{Binding Amount}"
                                             IsReadOnly="True"
                                             Width="100"/>
                         <DataGridTextColumn Header="Price"
@@ -96,7 +100,7 @@
                                             Width="120">
                             <DataGridTextColumn.Binding>
                                 <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                                    <Binding Path="Data.StockPrice.Value"/>
+                                    <Binding Path="StockPrice.Value"/>
                                     <Binding Source="{StaticResource DKK}"/>
                                 </MultiBinding>
                             </DataGridTextColumn.Binding>
@@ -107,13 +111,13 @@
 
                             <DataGridTextColumn.Binding>
                                 <MultiBinding Converter="{StaticResource CurrencyConverter}">
-                                    <Binding Path="Data.StockPrice.ValueOriginalCurrency"/>
-                                    <Binding Path="Data.StockPrice.Currency"/>
+                                    <Binding Path="StockPrice.ValueOriginalCurrency"/>
+                                    <Binding Path="StockPrice.Currency"/>
                                 </MultiBinding>
                             </DataGridTextColumn.Binding>
                         </DataGridTextColumn>
                         <DataGridTextColumn Header="Depot"
-                                            Binding="{Binding Data.DepotNumber}"
+                                            Binding="{Binding DepotNumber}"
                                             IsReadOnly="True"
                                             Width="100"/>
                         <DataGridTemplateColumn Header="Current profit"
@@ -123,9 +127,18 @@
                                 <DataTemplate>
                                     <Button>
                                         <Button.Command>
-                                            <dialogs:ModalWindowCommand Title="{Binding Data.Name}"
-                                                                        Content="{Binding GetProfitViewModel}"
-                                                                        ContentTemplate="{StaticResource GetProfitDataTemplate}"/>
+                                            <dialogs:ModalWindowCommand Title="{Binding Name}"
+                                                                        ContentTemplate="{StaticResource GetProfitDataTemplate}">
+                                                <dialogs:ModalWindowCommand.Content>
+                                                    <MultiBinding Converter="{StaticResource GetProfitConverter}">
+                                                        <Binding Path="."/>
+                                                        <Binding Path="DataContext.StockPriceProvider" 
+                                                                 ElementName="Root"/>
+                                                        <Binding Path="DataContext.ExchangeRateProvider" 
+                                                                 ElementName="Root"/>
+                                                    </MultiBinding>
+                                                </dialogs:ModalWindowCommand.Content>
+                                            </dialogs:ModalWindowCommand>
                                         </Button.Command>
                                         <Button.Template>
                                             <ControlTemplate>
@@ -146,10 +159,9 @@
                                     <Button>
                                         <Button.Command>
                                             <dialogs:ModalWindowCommand Title="Add alarm"
-                                                                        Content="{Binding Alarm}"
+                                                                        Content="{Binding Converter={StaticResource AlarmConverter}}"
                                                                         ContentTemplate="{StaticResource AddAlarmDataTemplate}"
-                                                                        OkCommand="{Binding AddAlarmSuccessCommand}"
-                                                                        CancelCommand="{Binding AddAlarmFailureCommand}"
+                                                                        OkCommand="{Binding DataContext.AddAlarmCommand, ElementName=Root}"
                                                                         ButtonType="OkCancelButtons"/>
                                         </Button.Command>
                                         <Button.Template>

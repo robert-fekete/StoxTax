@@ -18,7 +18,6 @@ using StoxTax.View.CapitalGain;
 using StoxTax.View.History;
 using StoxTax.View.Import;
 using StoxTax.View.Inventory;
-using StoxTax.View.Inventory.GetProfit;
 using StoxTax.View.Overview;
 using StoxTax.View.Sales;
 using System;
@@ -77,7 +76,6 @@ namespace StoxTax
             services.AddSingleton<InventoryViewModel>();
             services.AddSingleton<InventoryCalculator>();
             services.AddSingleton<InventoryProvider>();
-            services.AddSingleton<InventoryItemViewModelFactory>();
             services.AddSingleton<ExchangeRateProvider>();
 
             services.AddSingleton<SalesMenuViewModel>();

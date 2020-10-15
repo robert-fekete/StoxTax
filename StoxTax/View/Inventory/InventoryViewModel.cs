@@ -5,6 +5,7 @@ using Common.UserInterface.Utils;
 using StoxTax.Core;
 using StoxTax.Core.Accounting;
 using StoxTax.Core.StockPrice;
+using StoxTax.View.Alarms.AddAlarm;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,16 +22,19 @@ namespace StoxTax.View.Inventory
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly InventoryProvider inventoryProvider;
-        private readonly InventoryItemViewModelFactory factory;
         private readonly ILogger logger;
 
         public InventoryViewModel(InventoryProvider inventoryProvider,
-                                  InventoryItemViewModelFactory factory,
+                                  AddAlarmCommand addAlarmCommand,
+                                  StockPriceProvider stockPriceProvider,
+                                  ExchangeRateProvider exchangeRateProvider,
                                   ILogger logger)
         {
             this.inventoryProvider = inventoryProvider;
-            this.factory = factory;
             this.logger = logger;
+            AddAlarmCommand = addAlarmCommand;
+            StockPriceProvider = stockPriceProvider;
+            ExchangeRateProvider = exchangeRateProvider;
 
             InventoryItems = new CollectionViewSource().View;
 
@@ -38,6 +42,9 @@ namespace StoxTax.View.Inventory
         }
 
         public ICommand LoadedCommand { get; }
+        public AddAlarmCommand AddAlarmCommand { get; }
+        public StockPriceProvider StockPriceProvider { get; }
+        public ExchangeRateProvider ExchangeRateProvider { get; }
         public ICollectionView InventoryItems { get; private set; }
 
         public bool IsGrouped
@@ -48,7 +55,8 @@ namespace StoxTax.View.Inventory
             }
         }
 
-        private SortDescription DefaultSorting => new SortDescription("Data.Name", ListSortDirection.Ascending);
+        private SortDescription DefaultSorting => new SortDescription(nameof(InventoryItem.Name), ListSortDirection.Ascending);
+
 
         private async Task OnLoadedAsync(object arg)
         {
@@ -74,9 +82,8 @@ namespace StoxTax.View.Inventory
             }
         }
 
-        private void RefreshCollectionView(IReadOnlyCollection<InventoryItem> transactions)
+        private void RefreshCollectionView(IReadOnlyCollection<InventoryItem> inventoryItems)
         {
-            var inventoryItems = transactions.Select(i => factory.Create(i));
             // Has to fire before setting the sorting, otherwise SortingDescription becomes empty when PropertyChanged is fired...
             InventoryItems = CollectionViewSource.GetDefaultView(inventoryItems);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(InventoryItems)));
@@ -96,8 +103,8 @@ namespace StoxTax.View.Inventory
             InventoryItems.SortDescriptions.Clear();
             if (isGrouped)
             {
-                InventoryItems.GroupDescriptions.Add(new PropertyGroupDescription($"{nameof(InventoryItemViewModel.Data)}.{nameof(InventoryItem.DepotNumber)}"));
-                InventoryItems.SortDescriptions.Add(new SortDescription($"{nameof(InventoryItemViewModel.Data)}.{nameof(InventoryItem.DepotNumber)}", ListSortDirection.Ascending));
+                InventoryItems.GroupDescriptions.Add(new PropertyGroupDescription(nameof(InventoryItem.DepotNumber)));
+                InventoryItems.SortDescriptions.Add(new SortDescription(nameof(InventoryItem.DepotNumber), ListSortDirection.Ascending));
                 InventoryItems.SortDescriptions.Add(DefaultSorting);
             }
             else
