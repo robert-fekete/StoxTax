@@ -36,7 +36,7 @@ namespace StoxTax
             {
                 return HistoryTemplate;
             }
-            else if (item is InventoryViewModel)
+            else if (item is InventoryMenuViewModel)
             {
                 return InventoryTemplate;
             }

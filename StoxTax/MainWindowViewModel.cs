@@ -16,7 +16,7 @@ namespace StoxTax
         public MainWindowViewModel(OverviewMenuViewModel overviewViewModel,
                                    ImportViewModel importViewModel,
                                    HistoryViewModel historyViewModel,
-                                   InventoryViewModel inventoryViewModel,
+                                   InventoryMenuViewModel inventoryViewModel,
                                    SalesMenuViewModel salesViewModel,
                                    AlarmsMenuViewModel alarmsViewModel,
                                    CapitalGainMenuViewModel capitalDataViewModel,

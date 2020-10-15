@@ -38,7 +38,7 @@
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
     <system:String x:Key="DKK">DKK</system:String>
 
-    <DataTemplate x:Key="InventoryDataTemplate">
+    <DataTemplate x:Key="InventoryMenuDataTemplate">
         <Grid x:Name="Root">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded" >

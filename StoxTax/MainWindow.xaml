@@ -24,7 +24,7 @@
                 <ResourceDictionary Source="View/Overview/OverviewMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Import/ImportDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/History/HistoryDataTemplate.xaml"/>
-                <ResourceDictionary Source="View/Inventory/InventoryDataTemplate.xaml"/>
+                <ResourceDictionary Source="View/Inventory/InventoryMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Sales/SalesMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/Alarms/AlarmsMenuDataTemplate.xaml"/>
                 <ResourceDictionary Source="View/CapitalGain/CapitalGainDataTemplate.xaml"/>
@@ -34,7 +34,7 @@
                                             OverviewTemplate="{StaticResource OverviewMenuDataTemplate}"
                                             ImportTemplate="{StaticResource ImportDataTemplate}"
                                             HistoryTemplate="{StaticResource HistoryDataTemplate}"
-                                            InventoryTemplate="{StaticResource InventoryDataTemplate}"
+                                            InventoryTemplate="{StaticResource InventoryMenuDataTemplate}"
                                             SalesMenuTemplate="{StaticResource SalesMenuDataTemplate}"
                                             AlarmsTemplate="{StaticResource AlarmsMenuDataTemplate}"
                                             CapitalDataTemplate="{StaticResource CapitalGainDataTemplate}"

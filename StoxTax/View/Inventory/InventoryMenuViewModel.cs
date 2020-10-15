@@ -17,14 +17,14 @@ using System.Windows.Input;
 
 namespace StoxTax.View.Inventory
 {
-    class InventoryViewModel : INotifyPropertyChanged
+    class InventoryMenuViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly InventoryProvider inventoryProvider;
         private readonly ILogger logger;
 
-        public InventoryViewModel(InventoryProvider inventoryProvider,
+        public InventoryMenuViewModel(InventoryProvider inventoryProvider,
                                   AddAlarmCommand addAlarmCommand,
                                   StockPriceProvider stockPriceProvider,
                                   ExchangeRateProvider exchangeRateProvider,
