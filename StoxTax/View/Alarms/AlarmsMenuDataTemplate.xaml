@@ -11,7 +11,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
-        <ResourceDictionary Source="AddAlarmDataTemplate.xaml"/>
+        <ResourceDictionary Source="AddAlarm/AddAlarmDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     
     <view:CurrencyConverter x:Key="CurrencyConverter"/>
@@ -29,7 +29,7 @@
         </Label>
     </DataTemplate>
 
-    <DataTemplate x:Key="AlarmsDataTemplate">
+    <DataTemplate x:Key="AlarmsMenuDataTemplate">
         <Grid>
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="Loaded" >
@@ -52,8 +52,7 @@
                         <dialogs:ModalWindowCommand Title="Add alarm"
                                                     Content="{Binding NewAlarm}"
                                                     ContentTemplate="{StaticResource AddAlarmDataTemplate}"
-                                                    OkCommand="{Binding AddAlarmSuccessCommand}"
-                                                    CancelCommand="{Binding AddAlarmFailureCommand}"
+                                                    OkCommand="{Binding AddAlarmCommand}"
                                                     ButtonType="OkCancelButtons"/>
                     </Button.Command>
                 </Button>

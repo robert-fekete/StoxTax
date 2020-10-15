@@ -44,7 +44,7 @@ namespace StoxTax
             {
                 return SalesMenuTemplate;
             }
-            else if (item is AlarmsViewModel)
+            else if (item is AlarmsMenuViewModel)
             {
                 return AlarmsTemplate;
             }

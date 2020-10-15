@@ -18,7 +18,7 @@ namespace StoxTax
                                    HistoryViewModel historyViewModel,
                                    InventoryViewModel inventoryViewModel,
                                    SalesMenuViewModel salesViewModel,
-                                   AlarmsViewModel alarmsViewModel,
+                                   AlarmsMenuViewModel alarmsViewModel,
                                    CapitalGainMenuViewModel capitalDataViewModel,
                                    LoggerViewModel logger)
         {

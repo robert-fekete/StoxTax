@@ -1,27 +1,13 @@
-﻿using Common.UserInterface.ModalWindows;
-using StoxTax.Apis.Alarms;
-using System;
-using System.ComponentModel;
+﻿using StoxTax.Apis.Alarms;
+using StoxTax.View.Alarms.AddAlarm;
 
 namespace StoxTax.View.Alarms
 {
-    class AlarmViewModel : INotifyPropertyChanged, IValidatable
+    class AlarmViewModel
     {
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        private long id = -1;
-        private string? name;
-        private string? stockSymbol;
-        private string? thresholdString;
-        private AlarmType type;
-        private string? currency;
-
-        public AlarmViewModel()
-        { }
-
         public AlarmViewModel(Alarm alarm)
         {
-            id = alarm.Id;
+            ID = alarm.Id;
             Name = alarm.Name;
             StockSymbol = alarm.StockSymbol;
             Threshold = alarm.Threshold;
@@ -29,101 +15,20 @@ namespace StoxTax.View.Alarms
             Currency = alarm.Currency;
         }
 
-        public long ID
+        public AlarmViewModel(AddAlarmViewModel addAlarmViewModel)
         {
-            get
-            {
-                if (id == -1)
-                {
-                    throw new InvalidOperationException();
-                }
-                return id;
-            }
+            Name = addAlarmViewModel.Name!;
+            StockSymbol = addAlarmViewModel.StockSymbol!;
+            Threshold = addAlarmViewModel.Threshold;
+            Type = addAlarmViewModel.Type!;
+            Currency = addAlarmViewModel.Currency!;
         }
 
-        public string? Name
-        {
-            get => name;
-            set
-            {
-                name = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
-            }
-        }
-
-        public string? StockSymbol
-        {
-            get => stockSymbol;
-            set
-            {
-                stockSymbol = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(StockSymbol)));
-            }
-        }
-
-        public decimal? Threshold
-        {
-            get => decimal.TryParse(ThresholdString, out var threshold) ? (decimal?)threshold : null;
-            set => ThresholdString = value.ToString();
-        }
-
-        public string? ThresholdString
-        {
-            get => thresholdString;
-            set
-            {
-                thresholdString = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ThresholdString)));
-            }
-        }
-
-        public AlarmType Type
-        {
-            get => type;
-            set
-            {
-                type = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Type)));
-            }
-        }
-
-        public string? Currency
-        {
-            get => currency;
-            set
-            {
-                currency = value;
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Currency)));
-            }
-        }
-
-        public bool IsValid(out string message)
-        {
-            if (string.IsNullOrEmpty(Name))
-            {
-                message = "Alarm name has to be set.";
-                return false;
-            }
-            else if (string.IsNullOrEmpty(StockSymbol))
-            {
-                message = "Alarm stock symbol has to be set.";
-                return false;
-            }
-            else if (!decimal.TryParse(ThresholdString, out var threshold) || threshold <= 0)
-            {
-                message = "Alarm threshold is invalid.";
-                return false;
-            }
-            else if (string.IsNullOrEmpty(Currency))
-            {
-                message = "Alarm threshold currency has to be set.";
-                return false;
-            }
-            else
-            {
-                message = string.Empty;
-                return true;
-            }
-        }
+        public long ID { get; }
+        public string Name { get; }
+        public string StockSymbol { get; }
+        public object Threshold { get; }
+        public object Currency { get; }
+        public AlarmType Type { get; }
     }
 }

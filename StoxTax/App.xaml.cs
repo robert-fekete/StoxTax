@@ -1,6 +1,5 @@
 ﻿using Common.Core.Log;
 using Common.Database;
-using Common.Primitives.Log;
 using Common.UserInterface.Log;
 using Common.UserInterface.SplashScreen;
 using Microsoft.Extensions.Configuration;
@@ -14,6 +13,7 @@ using StoxTax.Core.Import;
 using StoxTax.Core.StockPrice;
 using StoxTax.Database;
 using StoxTax.View.Alarms;
+using StoxTax.View.Alarms.AddAlarm;
 using StoxTax.View.CapitalGain;
 using StoxTax.View.History;
 using StoxTax.View.Import;
@@ -83,8 +83,8 @@ namespace StoxTax
             services.AddSingleton<SalesMenuViewModel>();
             services.AddSingleton<SalesCalculator>();
 
-            services.AddSingleton<AlarmsViewModel>();
-            services.AddSingleton<AddAlarmViewModel>();
+            services.AddSingleton<AlarmsMenuViewModel>();
+            services.AddSingleton<AddAlarmCommand>();
 
             services.AddSingleton<CapitalGainMenuViewModel>();
 

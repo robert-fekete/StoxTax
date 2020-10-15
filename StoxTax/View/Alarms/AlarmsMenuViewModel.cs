@@ -2,6 +2,7 @@
 using Common.UserInterface.ModalWindows;
 using Common.UserInterface.Utils;
 using StoxTax.Apis.Alarms;
+using StoxTax.View.Alarms.AddAlarm;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,36 +14,34 @@ using System.Windows.Input;
 
 namespace StoxTax.View.Alarms
 {
-    class AlarmsViewModel : INotifyPropertyChanged
+    class AlarmsMenuViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private readonly AlarmsApiClient client;
-        private readonly AddAlarmViewModel addAlarmViewModel;
         private readonly ILogger logger;
 
+        private AddAlarmCommand addAlarmCommand;
         private List<AlarmViewModel> alarms = new List<AlarmViewModel>();
 
-        public AlarmsViewModel(AlarmsApiClient client, AddAlarmViewModel addAlarmViewModel, ILogger logger)
+        public AlarmsMenuViewModel(AlarmsApiClient client, AddAlarmCommand addAlarmCommand, ILogger logger)
         {
             this.client = client;
-            this.addAlarmViewModel = addAlarmViewModel;
             this.logger = logger;
+            this.addAlarmCommand = addAlarmCommand;
 
             AlarmsView = new CollectionViewSource().View;
 
             LoadedCommand = new CustomCommand(OnLoadAsync, logger);
-            AddAlarmSuccessCommand = new CustomCommand(AddAlarmSuccessAsync, logger);
-            AddAlarmFailureCommand = new CustomCommand(AddAlarmFailureAsync, logger);
+            AddAlarmCommand = new CustomCommand(AddAlarmAsync, logger);
             DeleteAlarmCommand = new CustomCommand(DeleteAlarmAsync, logger);
         }
 
         public ICommand LoadedCommand { get; }
-        public ICommand AddAlarmSuccessCommand { get; }
-        public ICommand AddAlarmFailureCommand { get; }
+        public ICommand AddAlarmCommand { get; }
         public ICommand DeleteAlarmCommand { get; }
         public ICollectionView AlarmsView { get; private set; }
-        public AlarmViewModel NewAlarm => new AlarmViewModel();
+        public AddAlarmViewModel NewAlarm { get; } = new AddAlarmViewModel();
 
         private async Task OnLoadAsync(object arg)
         {
@@ -91,29 +90,14 @@ namespace StoxTax.View.Alarms
             }
         }
 
-        private async Task AddAlarmSuccessAsync(object arg)
+        private async Task AddAlarmAsync(object arg)
         {
-            if (!(arg is AlarmViewModel alarm))
+            if (arg is AddAlarmViewModel)
             {
-                return;
+                await addAlarmCommand.AddAlarmSuccessAsync(arg);
+
+                await OnLoadAsync(arg);
             }
-
-            await addAlarmViewModel.AddAlarmAsync(alarm);
-
-            alarms.Add(alarm);
-            AlarmsView.Refresh();
-            ResetAlarm();
-        }
-
-        private Task AddAlarmFailureAsync(object arg)
-        {
-            ResetAlarm();
-            return Task.CompletedTask;
-        }
-
-        private void ResetAlarm()
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NewAlarm)));
         }
     }
 }
