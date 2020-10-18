@@ -1,5 +1,6 @@
 ﻿using Common.Database;
 using StoxTax.Core.Accounting.InventoryEvents;
+using StoxTax.Core.StockPrice;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,10 +12,13 @@ namespace StoxTax.Core.Accounting
     class AccountingProvider
     {
         private readonly IDatabaseComponent<Transaction> transactionComponent;
+        private readonly IStockSymbolMapping stockSymbolMapping;
 
-        public AccountingProvider(IDatabaseComponent<Transaction> transactionComponent)
+        public AccountingProvider(IDatabaseComponent<Transaction> transactionComponent,
+                                  IStockSymbolMapping stockSymbolMapping)
         {
             this.transactionComponent = transactionComponent;
+            this.stockSymbolMapping = stockSymbolMapping;
         }
 
         public async Task<IReadOnlyCollection<InventoryItem>> CalculateInventoryAsync(CancellationToken cancellationToken)
@@ -22,7 +26,12 @@ namespace StoxTax.Core.Accounting
             var inventory = new List<InventoryItem>();
             await AggregateAsync((visitor, transaction) =>
             {
-                var inventoryItem = visitor.CreateInventoryItem(transaction.Symbol, transaction.OriginalCurrency);
+                // This symbol conversion should not be done here, but I wanted to keep the symbol mapping config 
+                // on the client side, and alarms will aslo fetch stock prices based on symbols on the server side, 
+                // so AddAlarms and GetStock price both should get the real symbols in the inventory view model
+                var yahooCompatibleSymbol = stockSymbolMapping.GetRealSymbol(transaction.Symbol);
+
+                var inventoryItem = visitor.CreateInventoryItem(yahooCompatibleSymbol, transaction.OriginalCurrency);
                 if (inventoryItem.Amount > 0)
                 {
                     inventory.Add(inventoryItem);

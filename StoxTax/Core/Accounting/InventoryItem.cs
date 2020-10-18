@@ -1,7 +1,4 @@
-﻿using StoxTax.Core;
-using System;
-
-namespace StoxTax.Core.Accounting
+﻿namespace StoxTax.Core.Accounting
 {
     class InventoryItem
     {
@@ -23,14 +20,5 @@ namespace StoxTax.Core.Accounting
         public int Amount { get; }
         public string Symbol { get; }
         public Price StockPrice { get; }
-
-        internal static InventoryItem FromTransaction(Transaction transaction, string stockSymbol, int amount, decimal stockPrice, decimal stockPriceOriginalCurrency)
-        {
-            return new InventoryItem(transaction.Name,
-                                     transaction.DepotNumber,
-                                     amount,
-                                     stockSymbol,
-                                     new Price(stockPrice, stockPriceOriginalCurrency, transaction.OriginalCurrency));
-        }
     }
 }

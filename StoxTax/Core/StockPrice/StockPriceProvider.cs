@@ -33,10 +33,17 @@ namespace StoxTax.Core.StockPrice
             {
                 throw new InvalidOperationException("Failed to load stock price");
             }
-            string rawStockPrice = jsonResponse["spark"]["result"][0]["response"][0]["meta"]["regularMarketPrice"].Value.ToString();
+            try
+            {
+                string rawStockPrice = jsonResponse["spark"]["result"][0]["response"][0]["meta"]["regularMarketPrice"].Value.ToString();
 
-            var stockPrice = decimal.Parse(rawStockPrice);
-            return stockPrice;
+                var stockPrice = decimal.Parse(rawStockPrice);
+                return stockPrice;
+            }
+            catch(Exception ex)
+            {
+                throw new InvalidOperationException("Failed to load stock price", ex);
+            }
         }
     }
 }
