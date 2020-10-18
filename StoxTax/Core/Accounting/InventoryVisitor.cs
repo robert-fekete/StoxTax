@@ -38,6 +38,11 @@ namespace StoxTax.Core.Accounting
             priceGroup.Remove(stockSellEvent.Amount);
         }
 
+        public void Visit(StockSplitEvent stockSplitEvent)
+        {
+            priceGroup.Split(stockSplitEvent.From, stockSplitEvent.To);
+        }
+
         public InventoryItem CreateInventoryItem(string stockSymbol, string currency)
         {
             var stockPrice = priceGroup.ToStockPrice(currency);

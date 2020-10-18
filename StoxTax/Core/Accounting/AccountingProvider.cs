@@ -12,12 +12,15 @@ namespace StoxTax.Core.Accounting
     class AccountingProvider
     {
         private readonly IDatabaseComponent<Transaction> transactionComponent;
+        private readonly StockSplitProvider stockSplitProvider;
         private readonly IStockSymbolMapping stockSymbolMapping;
 
         public AccountingProvider(IDatabaseComponent<Transaction> transactionComponent,
+                                  StockSplitProvider stockSplitProvider,
                                   IStockSymbolMapping stockSymbolMapping)
         {
             this.transactionComponent = transactionComponent;
+            this.stockSplitProvider = stockSplitProvider;
             this.stockSymbolMapping = stockSymbolMapping;
         }
 
@@ -69,7 +72,8 @@ namespace StoxTax.Core.Accounting
                 var transaction = group.First();
                 var visitor = new InventoryVisitor(transaction.Name, transaction.DepotNumber);
 
-                var inventoryEvents = GetInventoryEvents(group);
+                var stockSplits = stockSplitProvider.GetStockSplits(transaction.IsinCode);
+                var inventoryEvents = GetInventoryEvents(group, stockSplits);
                 foreach (var inventoryEvent in inventoryEvents.OrderBy(e => e.TimeStamp))
                 {
                     inventoryEvent.Process(visitor);
@@ -81,9 +85,9 @@ namespace StoxTax.Core.Accounting
             return inventory;
         }
 
-        private IEnumerable<IInventoryEvent> GetInventoryEvents(IEnumerable<Transaction> transactions)
+        private IEnumerable<IInventoryEvent> GetInventoryEvents(IEnumerable<Transaction> transactions, IEnumerable<IInventoryEvent> stockSplits)
         {
-            var events = new List<IInventoryEvent>();
+            var events = new List<IInventoryEvent>(stockSplits);
             foreach(var transaction in transactions)
             {
                 switch (transaction.Type)

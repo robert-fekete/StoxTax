@@ -1,4 +1,6 @@
-﻿namespace StoxTax.Core.Accounting
+﻿using System;
+
+namespace StoxTax.Core.Accounting
 {
     class PriceGroup
     {
@@ -21,6 +23,17 @@
             decimal keptRatio = ((decimal)newAmount) / Amount;
             totalPrice *= keptRatio;
             totalPriceOriginalCurrency *= keptRatio;
+            Amount = newAmount;
+        }
+
+        internal void Split(int from, int to)
+        {
+            if ((Amount % from) != 0)
+            {
+                throw new InvalidOperationException($"Don't know how to split stocks in this ratio. {to}-to-{from}");
+            }
+
+            var newAmount = Amount / from * to;
             Amount = newAmount;
         }
 

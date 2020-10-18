@@ -42,7 +42,8 @@ namespace StoxTax
             var builder = new ConfigurationBuilder()
                              .SetBasePath(Directory.GetCurrentDirectory())
                              .AddJsonFile("appconfig.json", optional: false, reloadOnChange: false)
-                             .AddJsonFile("stockSymbolMapping.json", optional: false, reloadOnChange: false);
+                             .AddJsonFile("stockSymbolMapping.json", optional: false, reloadOnChange: false)
+                             .AddJsonFile("StockSplitConfig.json", optional: false, reloadOnChange: false);
 
             configuration = builder.Build();
 
@@ -73,9 +74,10 @@ namespace StoxTax
 
             services.AddSingleton<HistoryViewModel>();
 
-            services.AddSingleton<InventoryMenuViewModel>();
+            services.AddSingleton<StockSplitProvider>();
             services.AddSingleton<AccountingProvider>();
             services.AddSingleton<ExchangeRateProvider>();
+            services.AddSingleton<InventoryMenuViewModel>();
 
             services.AddSingleton<SalesMenuViewModel>();
 
@@ -89,11 +91,15 @@ namespace StoxTax
             services.AddSingleton<IDatabaseSerializer<Transaction>, TransactionDatabaseSerializer>();
             services.AddSingleton<ITableDefinition<Transaction>, TransactionTableDefinition>();
 
+            services.AddSingleton<HttpClient>();
+            services.AddSingleton<StockPriceProvider>();
+            services.AddSingleton<IStockSymbolMapping, StockSymbolMapping>();
+
             services.Configure<StockSymbolMappingConfiguration>(configuration.GetSection("StockSymbolMapping"));
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<StockSymbolMappingConfiguration>>().Value);
-            services.AddSingleton<IStockSymbolMapping, StockSymbolMapping>();
-            services.AddSingleton<StockPriceProvider>();
-            services.AddSingleton<HttpClient>();
+
+            services.Configure<StockSplitConfiguration>(configuration.GetSection("StockSplits"));
+            services.AddSingleton(sp => sp.GetRequiredService<IOptions<StockSplitConfiguration>>().Value);
         }
     }
 }

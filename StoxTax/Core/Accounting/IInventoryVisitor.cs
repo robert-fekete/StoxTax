@@ -6,5 +6,6 @@ namespace StoxTax.Core.Accounting
     {
         void Visit(StockBuyEvent stockBuyEvent);
         void Visit(StockSellEvent stockSellEvent);
+        void Visit(StockSplitEvent stockSplitEvent);
     }
 }

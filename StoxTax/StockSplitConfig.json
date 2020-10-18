@@ -1,0 +1,20 @@
+﻿{
+    "StockSplits": {
+        "StockSplits": [
+          {
+            // Tesla
+            "IsinCode": "US88160R1014",
+            "SplitDate": "2020-08-31T00:00:00",
+            "From": 1,
+            "To": 5
+          },
+          {
+            // Apple
+            "IsinCode": "US0378331005",
+            "SplitDate": "2020-08-28T00:00:00",
+            "From": 1,
+            "To": 4
+          }
+        ]
+    }
+}
