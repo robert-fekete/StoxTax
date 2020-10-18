@@ -9,14 +9,12 @@ namespace StoxTax.Core.Accounting
                              string depotNumber,
                              int amount,
                              string symbol,
-                             string stockExchange,
                              Price stockPrice)
         {
             Name = name;
             DepotNumber = depotNumber;
             Amount = amount;
             Symbol = symbol;
-            StockExchange = stockExchange;
             StockPrice = stockPrice;
         }
 
@@ -24,7 +22,6 @@ namespace StoxTax.Core.Accounting
         public string DepotNumber { get; }
         public int Amount { get; }
         public string Symbol { get; }
-        public string StockExchange { get; }
         public Price StockPrice { get; }
 
         internal static InventoryItem FromTransaction(Transaction transaction, string stockSymbol, int amount, decimal stockPrice, decimal stockPriceOriginalCurrency)
@@ -33,7 +30,6 @@ namespace StoxTax.Core.Accounting
                                      transaction.DepotNumber,
                                      amount,
                                      stockSymbol,
-                                     transaction.StockExchange,
                                      new Price(stockPrice, stockPriceOriginalCurrency, transaction.OriginalCurrency));
         }
     }
