@@ -1,4 +1,5 @@
 ﻿using AutoFixture;
+using Common.Database;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -6,9 +7,11 @@ using StoxTax.Core;
 using StoxTax.Core.Accounting;
 using StoxTax.Core.StockPrice;
 using StoxTax.Tests.Utils;
-using StoxTax.View.Sales;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace StoxTax.Tests.Core.Accounting
 {
@@ -16,46 +19,56 @@ namespace StoxTax.Tests.Core.Accounting
     public class SalesCalculatorTests
     {
         private IFixture fixture;
+        private string isinCode;
+        private string depot;
+        private IReadOnlyCollection<Transaction> transactions;
 
         [TestInitialize]
         public void Initialize()
         {
             fixture = new Fixture();
+            depot = fixture.Create<string>();
+            isinCode = fixture.Create<string>();
 
             var mapping = fixture.Freeze<Mock<IStockSymbolMapping>>();
             mapping.Setup(x => x.GetRealSymbol(It.IsAny<string>())).Returns<string>(s => s);
             fixture.Register(() => fixture.Create<Mock<IStockSymbolMapping>>().Object);
+
+            var transactionComponent = fixture.Freeze<Mock<IDatabaseComponent<Transaction>>>();
+            transactionComponent.Setup(x => x.GetAllItemsAsync(It.IsAny<CancellationToken>()))
+                                .Returns<CancellationToken>(_ => Task.FromResult(transactions));
+            fixture.Register(() => fixture.Create<Mock<IDatabaseComponent<Transaction>>>().Object);
         }
 
         [TestMethod]
-        public void GetSales_WithSingleBuyTransaction()
+        public async Task GetSales_WithSingleBuyTransaction()
         {
             var amount = fixture.Create<int>();
             var price = fixture.Create<decimal>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(amount, price, TransactionType.Buy, fixture.Create<DateTime>()),
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions);
+            var actual = await subjectUnderTest.CalculateSalesAsync(CancellationToken.None);
 
             var expected = new SalesItem[0];
             actual.Should().BeEquivalentTo(expected);
         }
 
         [TestMethod]
-        public void GetSales_WithSingleBuyAndSellTransaction()
+        public async Task GetSales_WithSingleBuyAndSellTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(250, 200, TransactionType.Sell, sellDate),
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -66,19 +79,19 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithMultipleBuyAndCompleteSellTransaction()
+        public async Task GetSales_WithMultipleBuyAndCompleteSellTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
                 CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -89,19 +102,19 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithMultipleBuyAndPartialSellTransaction()
+        public async Task GetSales_WithMultipleBuyAndPartialSellTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
                 CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -112,10 +125,10 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithBuyAfterSellTransaction()
+        public async Task GetSales_WithBuyAfterSellTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
                 CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
@@ -123,9 +136,9 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1))
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -136,11 +149,11 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithMultipleBuyAndMultipleSellTransaction()
+        public async Task GetSales_WithMultipleBuyAndMultipleSellTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
             var sellDate2 = sellDate.AddDays(10);
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
                 CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-2)),
@@ -149,9 +162,9 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
                 CreateTransaction(500, 200, TransactionType.Sell, sellDate2),
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -163,10 +176,10 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithDividendTransaction()
+        public async Task GetSales_WithDividendTransaction()
         {
             var sellDate = fixture.Create<DateTime>();
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-4)),
                 CreateTransaction(1000, 200, TransactionType.Buy, sellDate.AddDays(-3)),
@@ -174,9 +187,9 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(500, 150, TransactionType.Buy, sellDate.AddDays(-1)),
                 CreateTransaction(2000, 400M / 1.5M, TransactionType.Sell, sellDate)
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -187,11 +200,11 @@ namespace StoxTax.Tests.Core.Accounting
         }
 
         [TestMethod]
-        public void GetSales_WithMultipleBuyAndMultipleSellTransaction_WithMixedOrder()
+        public async Task GetSales_WithMultipleBuyAndMultipleSellTransaction_WithMixedOrder()
         {
             var sellDate = fixture.Create<DateTime>();
             var sellDate2 = sellDate.AddDays(10);
-            var transactions = new Transaction[]
+            transactions = new Transaction[]
             {
                 CreateTransaction(1500, 400M / 1.5M, TransactionType.Sell, sellDate),
                 CreateTransaction(500, 180, TransactionType.Buy, sellDate.AddDays(-1)),
@@ -200,9 +213,9 @@ namespace StoxTax.Tests.Core.Accounting
                 CreateTransaction(1000, 340, TransactionType.Buy, sellDate.AddDays(1)),
                 CreateTransaction(500, 300, TransactionType.Buy, sellDate.AddDays(-3)),
             };
-            var subjectUnderTest = fixture.Create<SalesCalculator>();
+            var subjectUnderTest = fixture.Create<AccountingProvider>();
 
-            var actual = subjectUnderTest.GetSales(transactions).Select(i => (i.TradingTime, i.Value));
+            var actual = (await subjectUnderTest.CalculateSalesAsync(CancellationToken.None)).Select(i => (i.TradingTime, i.Value));
 
             var expected = new[]
             {
@@ -220,9 +233,9 @@ namespace StoxTax.Tests.Core.Accounting
                                    fixture.Create<string>(),
                                    type,
                                    fixture.Create<string>(),
+                                   depot,
                                    fixture.Create<string>(),
-                                   fixture.Create<string>(),
-                                   fixture.Create<string>(),
+                                   isinCode,
                                    fixture.Create<string>(),
                                    amount,
                                    date,

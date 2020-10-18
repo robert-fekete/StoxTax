@@ -74,12 +74,10 @@ namespace StoxTax
             services.AddSingleton<HistoryViewModel>();
 
             services.AddSingleton<InventoryMenuViewModel>();
-            services.AddSingleton<InventoryCalculator>();
-            services.AddSingleton<InventoryProvider>();
+            services.AddSingleton<AccountingProvider>();
             services.AddSingleton<ExchangeRateProvider>();
 
             services.AddSingleton<SalesMenuViewModel>();
-            services.AddSingleton<SalesCalculator>();
 
             services.AddSingleton<AlarmsMenuViewModel>();
             services.AddSingleton<AddAlarmCommand>();
@@ -94,7 +92,6 @@ namespace StoxTax
             services.Configure<StockSymbolMappingConfiguration>(configuration.GetSection("StockSymbolMapping"));
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<StockSymbolMappingConfiguration>>().Value);
             services.AddSingleton<IStockSymbolMapping, StockSymbolMapping>();
-            services.AddSingleton<TransactionAggregator>();
             services.AddSingleton<StockPriceProvider>();
             services.AddSingleton<HttpClient>();
         }

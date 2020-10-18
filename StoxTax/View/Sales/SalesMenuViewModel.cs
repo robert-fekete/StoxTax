@@ -19,18 +19,15 @@ namespace StoxTax.View.Sales
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private readonly IDatabaseComponent<Transaction> transactionsComponent;
-        private readonly SalesCalculator calculator;
+        private readonly AccountingProvider accountingProvider;
         private readonly ILogger logger;
 
         private HomogenousTabItem<SalesViewModel>? selectedTab;
 
-        public SalesMenuViewModel(IDatabaseComponent<Transaction> transactionsComponent,
-                                  SalesCalculator calculator,
+        public SalesMenuViewModel(AccountingProvider accountingProvider,
                                   ILogger logger)
         {
-            this.transactionsComponent = transactionsComponent;
-            this.calculator = calculator;
+            this.accountingProvider = accountingProvider;
             this.logger = logger;
 
             Tabs = new HomogenousTabItem<SalesViewModel>[0];
@@ -71,26 +68,25 @@ namespace StoxTax.View.Sales
                 try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
-                    var task = Task.Run(async () => await transactionsComponent.GetAllItemsAsync(tokenSource.Token), tokenSource.Token);
-                    var transactions = await loadingDialog.ShowDialogAsync(task);
-                    InitializeTabs(transactions);
+                    var task = Task.Run(async () => await accountingProvider.CalculateSalesAsync(tokenSource.Token), tokenSource.Token);
+                    var salesItem = await loadingDialog.ShowDialogAsync(task);
+                    InitializeTabs(salesItem);
                 }
                 catch (TaskCanceledException)
                 {
-                    await logger.LogErrorAsync("Transaction query has timed out.", tokenSource.Token);
+                    await logger.LogErrorAsync("Sales item query has timed out.", tokenSource.Token);
                 }
                 catch (Exception ex)
                 {
-                    await logger.LogErrorAsync("Error during querying transactions", ex, tokenSource.Token);
+                    await logger.LogErrorAsync("Error during querying sales items", ex, tokenSource.Token);
                 }
-                await logger.LogDebugAsync("Loaded transactions for sales", tokenSource.Token);
+                await logger.LogDebugAsync("Loaded sale items", tokenSource.Token);
             }
         }
 
-        private void InitializeTabs(IReadOnlyCollection<Transaction> transactions)
+        private void InitializeTabs(IReadOnlyCollection<SalesItem> salesItems)
         {
             var tabs = new List<HomogenousTabItem<SalesViewModel>>();
-            var salesItems = CalculateSalesItems(transactions);
             var groups = salesItems.GroupBy(t => t.TradingTime.Year).OrderBy(g => g.Key);
             foreach (var group in groups)
             {
@@ -103,24 +99,6 @@ namespace StoxTax.View.Sales
 
             SelectedTab = Tabs.LastOrDefault();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedTab)));
-        }
-
-        private IReadOnlyCollection<SalesItem> CalculateSalesItems(IEnumerable<Transaction> transactions)
-        {
-            var groups = transactions.Where(t => t.Type != TransactionType.Dividend)
-                                     .GroupBy(t => (t.DepotNumber, t.Name));
-
-            var sales = new List<SalesItem>();
-            foreach (var group in groups)
-            {
-                var item = calculator.GetSales(group);
-                if (item.Any())
-                {
-                    sales.AddRange(item);
-                }
-            }
-
-            return sales;
         }
     }
 }

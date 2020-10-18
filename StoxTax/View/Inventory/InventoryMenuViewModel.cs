@@ -21,16 +21,16 @@ namespace StoxTax.View.Inventory
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private readonly InventoryProvider inventoryProvider;
+        private readonly AccountingProvider accountingProvider;
         private readonly ILogger logger;
 
-        public InventoryMenuViewModel(InventoryProvider inventoryProvider,
-                                  AddAlarmCommand addAlarmCommand,
-                                  StockPriceProvider stockPriceProvider,
-                                  ExchangeRateProvider exchangeRateProvider,
-                                  ILogger logger)
+        public InventoryMenuViewModel(AccountingProvider accountingProvider,
+                                      AddAlarmCommand addAlarmCommand,
+                                      StockPriceProvider stockPriceProvider,
+                                      ExchangeRateProvider exchangeRateProvider,
+                                      ILogger logger)
         {
-            this.inventoryProvider = inventoryProvider;
+            this.accountingProvider = accountingProvider;
             this.logger = logger;
             AddAlarmCommand = addAlarmCommand;
             StockPriceProvider = stockPriceProvider;
@@ -65,7 +65,7 @@ namespace StoxTax.View.Inventory
                 try
                 {
                     var loadingDialog = new LoadingWindow("Loading...");
-                    var task = Task.Run(async () => await inventoryProvider.CalculateInventoryAsync(tokenSource.Token), tokenSource.Token);
+                    var task = Task.Run(async () => await accountingProvider.CalculateInventoryAsync(tokenSource.Token), tokenSource.Token);
                     var inventoryItems = await loadingDialog.ShowDialogAsync(task);
                     
                     RefreshCollectionView(inventoryItems);
